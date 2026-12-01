@@ -39,13 +39,13 @@ Un gráfico se compone de capas, que se pintan siempre en el mismo orden, sea cu
 | --- | --- |
 | `members` | las barras, con las rótulas como pequeños círculos |
 | `supports` | un símbolo para cada apoyo, girado si el apoyo es inclinado |
-| `loads` | las cargas nodales y de barra, las cargas térmicas y los asientos, con sus valores |
+| `loads` | las cargas nodales y de barra, las cargas térmicas y los asientos, con sus valores; y las masas, una bola en un nodo y una fila de puntos a lo largo de una barra |
 | `reactions` | las reacciones, como flechas rectas y curvas con sus valores; o, con `reactionLabels: 'names'`, como las [incógnitas con nombre](#reactions-as-unknowns) de un ejercicio |
 | `nodes` | cada nodo como un pequeño círculo |
 | `nodeLabels` | los nombres de los nodos |
 | `dimensions` | cotas encadenadas, como en el enunciado de un ejercicio: cada tramo entre nodos y cargas puntuales debajo de la estructura, cada planta a su derecha y la cota total en una segunda línea |
 | `N`, `V`, `M` | los diagramas de axiles, cortantes y momentos flectores |
-| `w` | la deformada |
+| `w` | la deformada, o la forma de un modo de vibración |
 
 Si omites `layers`, el gráfico dibuja barras, apoyos, cargas y reacciones, más un resultado elegido según la estructura: `M` para vigas y pórticos, `N` para una celosía y `w` cuando ninguna barra transmite esfuerzos, como en una viga que puede dilatarse libremente bajo una carga térmica.
 
@@ -108,6 +108,47 @@ Los nombres no necesitan resultados, así que un modelo sin resolver también se
 ```
 
 La [galería de ejemplos](/es/examples/) de este sitio está dibujada así.
+
+## Un modo de vibración {#a-vibration-mode}
+
+Un `ModalSolver` de @edubeam/fem da frecuencias naturales y formas modales. La prop `solver` dibuja sus masas, pero no un modo: lee el modo en un [modelo de dibujo](/es/plot/model#a-vibration-mode) con `modelFromSolver(modal, { mode })` y pásalo como `model`. El tamaño de un modo es arbitrario, así que omite su mayor desplazamiento con `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // el modo más bajo
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Una masa de 500 kg en un voladizo de 3 m, su primer modo: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+La frecuencia no forma parte del dibujo: escríbela en el pie o en el título. [Vibración libre](/es/solver/vibration) construye y lee modelos modales.
 
 ## Tamaño {#size}
 

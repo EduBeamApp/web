@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | 弹性模量 $E$ | Pa | 始终需要 |
 | `g` | 剪切模量 $G$ | Pa | 始终需要，除非 `k` 极大（不计剪切变形） |
 | `alpha` | 线膨胀系数 $\alpha$ | 1/K | 温度荷载 |
-| `d` | 密度 $\rho$ | kg/m³ | 静力分析中不使用 |
+| `d` | 密度 $\rho$ | kg/m³ | 不使用：[`ModalSolver`](/zh/solver/vibration#masses) 也不读取它 |
 
 省略的参数取值为 **1**，而不是某个典型值，而且没有任何警告。在快速入门的梁中漏掉 `g`，挠度就成了 22 700 km。
 

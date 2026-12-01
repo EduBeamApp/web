@@ -1,6 +1,6 @@
 ---
 title: API 레퍼런스
-description: "@edubeam/fem 0.3의 모든 클래스, 메서드, 인수를 단위, 기본값, 반환 형태와 함께 정리했습니다."
+description: "@edubeam/fem 0.4의 모든 클래스, 메서드, 인수를 단위, 기본값, 반환 형태와 함께 정리했습니다."
 order: 16
 group: API 레퍼런스
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # API 레퍼런스 {#api-reference}
 
-`@edubeam/fem` 0.3이 내보내는 항목을 용도별로 묶었습니다. 단위는 모두 SI(m, N, N·m, N/m, Pa, K, rad)입니다. 레이블(`LabelType`)은 `string | number`이며 문자열로 저장됩니다. 여기에 없는 메서드는 내부용입니다. 솔버 자신의 클래스가 호출하기 때문에 TypeScript에서 public일 뿐입니다.
+`@edubeam/fem` 0.4가 내보내는 항목을 용도별로 묶었습니다. 단위는 모두 SI(m, N, N·m, N/m, Pa, K, rad, kg, kg/m, Hz)입니다. 레이블(`LabelType`)은 `string | number`이며 문자열로 저장됩니다. 여기에 없는 메서드는 내부용입니다. 솔버 자신의 클래스가 호출하기 때문에 TypeScript에서 public일 뿐입니다.
 
 ## 내보내는 항목 {#exports}
 
 | 항목 | 종류 | 절 |
 | --- | --- | --- |
-| `LinearStaticSolver` | 클래스 | [해석](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | 클래스 | [해석](#analyses) |
 | `Solver` | 추상 클래스 | [해석](#analyses) |
 | `Domain` | 클래스 | [Domain](#domain) |
 | `Node` | 클래스 | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | 클래스 | [재료 및 단면](#materials-and-sections) |
 | `LoadCase` | 클래스 | [하중](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | 클래스 | [하중](#loads) |
+| `NodalMass`, `BeamMass` | 클래스 | [질량](#masses) |
 | `DofID` | 열거형 | [DofID](#dofid) |
+| `Mode` | 타입 | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | 타입 | |
 
 ## 해석 {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | 조립된 전체 강성 행렬, 해석 후 |
 | `getNodeDofIDs(label)` | `number[]` | 절점의 자유도, 해석 후 |
 
-`EigenValueDynamicSolver`는 소스 코드에는 있지만 내보내지 않습니다.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+`loadCases[0]`의 질량으로 고유진동수와 모드 형상 $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$를 구합니다: [고유진동](/ko/solver/vibration). `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq`, `getNodeDofIDs`는 `LinearStaticSolver`와 같고, 지점, 힌지, 번호 다시 매기기도 똑같이 작동합니다.
+
+| 멤버 | 타입 | 설명 |
+| --- | --- | --- |
+| `solve()` | `void` | 필요하면 방정식에 번호를 매기고, 강성과 질량을 조립하고, 질량 없는 자유도를 축약한 다음 모든 모드를 구함. 질량이 없는 메커니즘이면 `RangeError`를 던짐. |
+| `modes` | `Mode[]` | 낮은 것부터, 질량이 있는 자유 자유도마다 하나. 질량이 없거나 해석 전에는 `[]` |
+
+| `Mode` | 단위 | 설명 |
+| --- | --- | --- |
+| `omega` | rad/s | 원진동수 $\omega$. 메커니즘이면 0 |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$. 메커니즘이면 `Infinity` |
+| `shape` | `number[]` | `lc.r`처럼 방정식 번호마다 값 하나, 구속된 자유도는 0. $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$로 정규화, 최대 성분은 양수 |
+
+이전 버전에 남아 있던, 내보내지 않았거나 작동하지 않던 고유치 관련 코드는 0.4.0에서 삭제되었습니다: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers`와 `eigenVectors`, `Node.getEigenValueUnknowns`, `Beam2D`의 `…EigenMode` 메서드와 `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -71,6 +93,7 @@ const solver = new LinearStaticSolver()
 | `hasLcs()` | `boolean` | 좌표축을 돌렸는지 여부 |
 | `getUnknowns(lc, dofs)` | `Matrix`, 자유도 하나면 `number` | 변위(m)와 회전각(rad), 절점의 좌표축 기준 |
 | `getReactions(lc, global?)` | `{ dofs, values }` | 구속된 자유도의 반력, `bcs` 순서: N, N·m. `values`는 여러 개면 mathjs `Matrix`, 하나면 원소 하나짜리 배열, 자유 절점이면 `[]`. 좌표축을 돌린 절점에 `global`을 `true`로 주면 전체 좌표계의 자유도 3개 모두: `dofs`는 `[0, 2, 4]`, `values`는 구속하지 않은 자유도에 0을 넣은 배열. [반력 읽기](/ko/solver/results#reactions) |
+| `getModeDisplacements(mode, dofs)` | `number[]` | 절점에서 [모드](#modalsolver)의 변위와 회전각, 절점의 좌표축 기준 |
 
 ## 요소 {#elements}
 
@@ -97,6 +120,8 @@ x–z 평면의 2절점 Timoshenko 보로, 절점마다 자유도가 3개(`Dx`, 
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: 국부 좌표계의 6 × 6 강성 행렬, 힌지는 축약됨 |
 | `computeStiffness()` | `Matrix` | 전체 좌표계의 6 × 6 강성 행렬 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | n + 1개 점에서 [모드](#modalsolver)의 형상, 전체 좌표계의 x와 z |
+| `computeMassMatrix(mu)` | `Matrix` | `mu` kg/m에 대한 전체 좌표계의 6 × 6 일관 질량 행렬, 힌지는 축약됨 |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 집중하중 위치에서 `…At` 메서드는 하중을 막 지난 쪽의 값을 반환합니다. `Element`는 `Beam2D`의 추상 기반 클래스이며, `domain.elements`와 `getElement`가 쓰는 타입입니다.
@@ -108,7 +133,7 @@ x–z 평면의 2절점 Timoshenko 보로, 절점마다 자유도가 3개(`Dx`, 
 | `e` | Pa | 1 | 강성 |
 | `g` | Pa | 1 | 전단강성 |
 | `alpha` | 1/K | 1 | 온도하중 |
-| `d` | kg/m³ | 1 | 정적 해석에서는 쓰지 않음 |
+| `d` | kg/m³ | 1 | 쓰지 않음. 질량에도 쓰지 않음 |
 
 | `CrossSectionParameters` | 단위 | 기본값 | 용도 |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ x–z 평면의 2절점 Timoshenko 보로, 절점마다 자유도가 3개(`Dx`, 
 | `elementLoadList` | `BeamElementLoad[]` | 부재하중과 온도하중 |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | 해석에 성공하면 `true` |
+| `nodalMassList` | `NodalMass[]` | 절점의 [질량](#masses) |
+| `elementMassList` | `BeamMass[]` | 부재를 따른 [질량](#masses) |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | 부재 하나에 작용하는 하중 |
 
 하중 객체는 값을 public 속성에 담고 있으며, 다시 풀기 전에 이를 바꿀 수 있습니다. `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad`, `BeamTemperatureLoad`에는 `values`(와 `lcs`), `BeamElementTrapezoidalEdgeLoad`에는 `startValues`와 `endValues`, `PrescribedDisplacement`에는 `prescribedValues`가 있습니다. 모든 하중에는 작용 대상의 레이블인 `target`이 있습니다.
+
+### 질량 {#masses}
+
+`ModalSolver`만 질량을 읽습니다. `LinearStaticSolver`는 무시합니다.
+
+| 메서드 | 반환값 | 값 |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, x와 z 방향에 같음. 회전 관성 없음 |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, 부재 전체에, 일관 질량 행렬로 |
+
+둘 다 레이블인 `target`과 `mass`를 가지며, 다시 풀기 전에 바꿀 수 있습니다.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ x–z 평면의 2절점 Timoshenko 보로, 절점마다 자유도가 3개(`Dx`, 
 | 변형 형상(m) | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | 단부력(N, N·m) | `beam.computeEndForces(lc)` |
 | 이 모든 것의 그림 | [@edubeam/plot](/ko/solver/drawing)의 `StructurePlot` 또는 `structureSvg` |
+| 모드, `ModalSolver.solve()` 후 | `modal.modes[i]`, 그다음 `node.getModeDisplacements(mode, dofs)`와 `beam.computeGlobalModeShape(mode, n)` |

@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Charge thermique",
         "blurb": "Poutre sur appuis simples de 8 m soumise à une charge thermique uniforme et non uniforme."
+      },
+      "massOnCantilever": {
+        "title": "Masse sur une console",
+        "blurb": "Une masse de 500 kg au bout d'une console légère de 3 m : un mode transversal à vérifier à la main, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Portique à deux niveaux",
+        "blurb": "Planchers rigides de 4 t sur des poteaux souples : au 1er mode les étages oscillent ensemble, au 2e en opposition."
+      },
+      "beamOwnMass": {
+        "title": "Poutre avec sa masse propre",
+        "blurb": "Poutre simplement appuyée de 6 m de 50 kg/m : ses modes sont des demi-sinusoïdes, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Unités SI ou américaines, axe z vers le bas ou axe y vers le haut des manuels."
         }
       }
+    },
+    "modal": {
+      "title": "Fréquences propres et déformées modales",
+      "lede": "Passez le calcul de Statique linéaire à Modale, et le même modèle donne ses fréquences propres et ses déformées modales. Au lieu de charges, vous lui donnez des masses.",
+      "items": {
+        "masses": {
+          "title": "Des masses placées comme des charges",
+          "body": "Une masse nodale en kg sur un nœud, une masse d’élément en kg/m le long d’un élément, placées avec l’outil de charge ou depuis le menu d’un nœud ou d’un élément. La masse volumique du matériau n’est pas utilisée : c’est vous qui décidez de ce qui a une masse."
+        },
+        "modes": {
+          "title": "Parcourir les modes",
+          "body": "La barre des modes donne pour chaque mode sa fréquence f, sa période T et sa pulsation ω. Parcourez les modes, du plus bas au plus haut, et animez celui qui est affiché."
+        },
+        "results": {
+          "title": "Dans les tableaux et le rapport",
+          "body": "L’onglet Résultats liste tous les modes et leur déformée aux nœuds. Le rapport reprend le modèle avec ses masses et jusqu’à six modes."
+        }
+      },
+      "link": "Comment fonctionne l’analyse modale",
+      "examplesLink": "Trois exemples de vibrations",
+      "modeOf": "Mode {n} sur {count}",
+      "prevMode": "Mode précédent",
+      "nextMode": "Mode suivant",
+      "caption": "Le portique à deux niveaux de l’application, calculé sur cette page : des planchers de 4 t sur des poteaux souples."
     },
     "heritage": {
       "title": "Open source, né dans l’enseignement",

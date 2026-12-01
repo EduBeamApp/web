@@ -77,6 +77,6 @@ Error: Linear system cannot be solved since matrix is singular
 
 構造力学の授業で扱う演習問題、ラーメン、トラスなら、どれも余裕で解けます。数千本の部材からなるモデルは想定していません。
 
-## ほかの解析は未対応 {#no-other-analyses}
+## ほかの解析 {#other-analyses}
 
-このバージョンで解けるのは、線形静的解析だけです。ソースコードには固有振動数を求める固有値ソルバーがありますが、公開パッケージには含まれていません。`EigenValueDynamicSolver` は `@edubeam/fem` から import できません。
+0.4.0 では、線形静的解析に加えて、`ModalSolver` で固有振動数とモード形を求められます：[固有振動](/ja/solver/vibration)。座屈解析、2 次解析、時刻歴解析はありません。以前のソースにあった、エクスポートされたことのない `EigenValueDynamicSolver` は、それが `LoadCase`、`Node`、`Beam2D` に残していたものとともに削除されました。

@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Böylece şekli gösteren sayfa hiçbir şey çözmez: iş bir kez, siz build ederken yapılır. Bileşen tarafını [Sayfalara gömme](/tr/plot/embedding#ship-the-drawing-not-the-solver), veri biçimini [Çizim modeli](/tr/plot/model) sayfası anlatır.
 
+Bir `ModalSolver`'ın mod şekli, kütlelerle birlikte `modelFromSolver(modal, { mode: 0 })` ile çizilir: bkz. [Bir titreşim modu](/tr/plot/structure-plot#a-vibration-mode).
+
 Renklerden imleçle değer okumaya ve sürüklenebilir yüklere kadar geri kalan her şey [@edubeam/plot belgelerinde](/tr/plot/getting-started) anlatılıyor.

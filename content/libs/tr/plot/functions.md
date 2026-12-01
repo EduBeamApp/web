@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Arka planı `paper` rengiyle boyar; `false` saydam bırakır |
 | `title` | yok | SVG'nin `<title>` öğesi olarak yazılır |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | yok | Çizilenlerin yanı sıra yer ayrılacak katmanlar, etiket biçimleri ve mesnet tepkisi etiket biçimleri; böylece adım adım oluşan bir şeklin dosyaları üst üste oturur: [Beamer'da adım adım oluşan şekil](/tr/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | `StructurePlot` ile aynı | Bileşenin prop'larıyla aynı anlamda |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | `StructurePlot` ile aynı | Bileşenin prop'larıyla aynı anlamda |
 
 `PRINT_COLORS`, beyaz zemin üzerinde EduBeam uygulamasının renkleridir: mürekkep `#16182b`, normal kuvvet `#2222ff`, kesme kuvveti `#00af00`, eğilme momenti `#ff2222`, yükler `#ff8700`, mesnet tepkileri `#a020f0`. Her etiket iki kez yazılır, metnin altında arka plan renginde bir hale olarak, çünkü `paint-order` özelliğini anlamayan SVG programları da vardır. Mesnet tepkisi adlarındaki *A<sub>x</sub>* gibi bir alt simge ise Word ve Inkscape'in okuyabildiği, düz sayılar içeren bir `tspan` öğesidir. `reserve` verilmezse dosya çizdiği katmanlara göre boyutlandırılır.
 
@@ -51,12 +51,12 @@ Dosyayı kullanmak için:
 
 [Alıştırmalar ve sınavlar](/tr/plot/exercises#figures-for-latex-and-word) sayfası her öğrencinin sorusu ve cevap anahtarı için bir dosya yazar.
 
-## Çözücüden {#a-standalone-svg-file}
+## Çözücüden {#from-a-solver}
 
 | Dışa aktarım | İmza | Ne yapar |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Bir çözücüyü düz [çizim modeline](/tr/plot/model) dönüştürür; sonuçlar yalnızca çözülmüş bir yükleme durumu için |
-| `FromSolverOptions` | tip | `{ loadCase?: number }`, `solver.loadCases` içindeki indis |
+| `FromSolverOptions` | tip | `{ loadCase?: number; mode?: number }`: `solver.loadCases` içindeki indis ve çözülmüş bir `ModalSolver` için `solver.modes` içindeki indis; sonuçlar bu durumda o modun şeklini taşır: [Bir titreşim modu](/tr/plot/model#a-vibration-mode) |
 
 ## Parçalı polinomlar {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Tipler: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSeg
 | `formatNumber` | `(value, format?) => string` | Sayıyı gerçek bir eksi işaretiyle yazar, hiçbir zaman −0 yazmaz |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: bir SI değerini, araya dar bir bölünmez boşluk koyarak bir birimde yazar |
 
-Bir `Unit`, `{ symbol, scale }` biçimindedir; gösterilen değer = SI değeri × `scale`. `Units`, her `UnitKind` için bir birim içerir: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` ve `temperature`.
+Bir `Unit`, `{ symbol, scale }` biçimindedir; gösterilen değer = SI değeri × `scale`. `Units`, her `UnitKind` için bir birim içerir: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature` ve 0.4.0'dan itibaren `mass` ile `massPerLength`; bunlar hem `KN_UNITS` hem de `SI_UNITS` içinde kg ve kg/m'dir. Tamamını kendiniz yazdığınız bir `Units` nesnesinin bu iki kütle birimini de içermesi gerekir; `resolveUnits` onları kendisi tamamlar.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

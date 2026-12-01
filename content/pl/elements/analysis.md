@@ -1,5 +1,5 @@
 ---
-description: "Macierzowa metoda przemieszczeń tak, jak liczy ją EduBeam, ręcznie na belce jednostronnie utwierdzonej: numeracja, agregacja, podpory, reakcje i wyniki."
+description: "Macierzowa metoda przemieszczeń tak, jak liczy ją EduBeam, ręcznie na belce jednostronnie utwierdzonej: numeracja, agregacja, podpory, reakcje i wyniki, a także analiza modalna częstotliwości drgań własnych."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Konstrukcja, która może się poruszać bez odkształcania, ma osobliwą macier
 3. **Po obliczeniach** przemieszczenie lub obrót większy niż $10^6$ m lub rad oznacza, że macierz była osobliwa z dokładnością do błędów zaokrągleń. EduBeam podaje węzły i kierunki, w których konstrukcja się przemieszcza: *Konstrukcja jest niestateczna – praktycznie bez oporu przemieszcza się: …* Tu trafisz też wtedy, gdy materiał lub przekrój zadasz jako zero albo w złych jednostkach.
 
 Obrót, z którym nic nie jest połączone, w węźle, w którym wszystkie pręty mają przeguby, nie jest mechanizmem: solver pozostawia go równym zeru. Wszystkie komunikaty i sposoby ich usunięcia opisuje strona [Rozwiązywanie problemów](/pl/reference/troubleshooting#no-results-are-drawn).
+
+## Drgania własne {#modal-analysis}
+
+[Analiza modalna](/pl/essentials/modal-analysis) używa tej samej numeracji, tych samych macierzy sztywności elementów i tego samego podziału na swobodne i podparte stopnie swobody. Zamiast wektora obciążeń agreguje **macierz mas** $\mathbf{M}$, a zamiast układu równań rozwiązuje zagadnienie własne. Swobodna, nietłumiona konstrukcja, która porusza się jako $\mathbf{r}(t) = \mathbf{x}\sin\omega t$, spełnia $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, czyli
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Każde rozwiązanie to jedna postać: jej częstość kołowa $\omega$, częstotliwość $f = \omega/2\pi$, okres $T = 1/f$ i kształt $\mathbf{x}$. Podpory utrzymują swoje stopnie swobody na zerze, więc udział biorą tylko bloki swobodne; obciążenia nie odgrywają żadnej roli.
+
+**Macierz mas.** Masa węzłowa $m$ dodaje $m$ na przekątnej w miejscu $u$ i $w$ węzła, a nic w miejscu $\varphi$: masa skupiona nie ma bezwładności obrotowej. Masa elementu $\mu$ [kg/m] dodaje **konsystentną** macierz mas elementu, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, zbudowaną z tych samych funkcji kształtu $\mathbf{N}$ co ugięcie i przekształconą do osi globalnych tak jak sztywność. Dla pręta smukłego jej część giętna to klasyczna macierz
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+dla $(w_1, \varphi_1, w_2, \varphi_2)$, ze znakami [osi EduBeamu, z w dół i obroty przeciwnie do ruchu wskazówek zegara](/pl/elements/beam#local-stiffness-matrix), a jej część osiowa to $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ dla $(u_1, u_2)$. Przegub końcowy jest kondensowany tak jak w sztywności. W przeciwieństwie do sztywności ta macierz nie jest dokładna: kształt sześcienny dobrze opisuje najniższą postać pręta, a wyższe, z falami krótszymi od pręta, coraz gorzej. Dlatego analiza modalna, w odróżnieniu od statycznej, daje lepsze wyniki, gdy pręt [podzielisz na kilka elementów](/pl/essentials/modal-analysis#divide-members).
+
+**Stopnie swobody bez masy.** Stopień swobody, na którym nie ma masy, np. obrót pod masą skupioną, nie ma bezwładności: w każdej chwili przyjmuje położenie, które wynika z jego sztywności. Jeśli podzielimy swobodne stopnie swobody na te z masą, $m$, i te bez masy, $s$, wiersze stopni bez masy mówią, że $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Kondensuje się je tak jak przegub końcowy:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Postaci jest więc tyle, ile stopni swobody z masą. Dla [masy na wsporniku](/pl/essentials/modal-analysis#check-by-hand) kondensacja obrotu końca z bloku końcowego belki zostawia dla ugięcia końca $3EI/L^3$, a jedyna postać giętna to $\omega^2 = 3EI/(mL^3)$.
+
+**Rozwiązanie.** $\mathbf{M}_{mm}$ jest symetryczna i dodatnio określona, więc jej czynnik Choleskiego $\mathbf{L}$ zamienia zagadnienie w zwykłe zagadnienie symetryczne, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ z $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, rozwiązywane dla wszystkich wartości własnych naraz redukcją Householdera i iteracjami QL. Postacie są uporządkowane od najniższej, a każdy kształt jest przeskalowany tak, aby $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; jego wielkość nic więcej nie znaczy. Mechanizm, który niesie masę, daje $\omega = 0$, czyli postać o częstotliwości 0 Hz. Mechanizm bez masy sprawia, że $\mathbf{K}_{ss}$ jest osobliwa, i jest zgłaszany jako błąd.
 
 ## Uruchom solver samodzielnie {#library}
 

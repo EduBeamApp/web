@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Modulo elastico (di Young) $E$ | Pa | sempre |
 | `g` | Modulo di taglio $G$ | Pa | sempre, a meno che `k` sia enorme (nessuna deformazione a taglio) |
 | `alpha` | Coefficiente di dilatazione termica $\alpha$ | 1/K | carichi termici |
-| `d` | Densità $\rho$ | kg/m³ | niente, in un’analisi statica |
+| `d` | Densità $\rho$ | kg/m³ | niente: non la legge nemmeno [`ModalSolver`](/it/solver/vibration#masses) |
 
 Un parametro omesso vale **1**, non un valore tipico, e nessun avviso te lo segnala. Se dimentichi `g` nella trave della pagina [Per iniziare](/it/solver/getting-started), la sua freccia risulta di 22 700 km.
 

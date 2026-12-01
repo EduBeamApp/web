@@ -39,13 +39,13 @@ Bir şekil katmanlardan oluşur. Katmanlar, onları hangi sırayla listelediğin
 | --- | --- |
 | `members` | çubuklar; mafsallar küçük dairelerle |
 | `supports` | her mesnet için bir sembol; eğik mesnetlerde döndürülmüş |
-| `loads` | düğüm ve çubuk yükleri, sıcaklık yüklemeleri ve mesnet çökmeleri, değerleriyle |
+| `loads` | düğüm ve çubuk yükleri, sıcaklık yüklemeleri ve mesnet çökmeleri, değerleriyle; ayrıca kütleler: düğümde bir top, çubuk boyunca bir sıra nokta |
 | `reactions` | mesnet tepkileri, değerleriyle birlikte oklar ve eğri oklar olarak; ya da `reactionLabels: 'names'` ile bir sorunun [adlandırılmış bilinmeyenleri](#reactions-as-unknowns) olarak |
 | `nodes` | her düğüm küçük bir daire olarak |
 | `nodeLabels` | düğüm etiketleri |
 | `dimensions` | bir föydeki gibi zincir ölçüler: yapının altında düğümler ve tekil yükler arasındaki her açıklık, sağında her kat yüksekliği ve ikinci bir satırda toplam boyut |
 | `N`, `V`, `M` | normal kuvvet, kesme kuvveti ve eğilme momenti diyagramları |
-| `w` | deforme şekil |
+| `w` | deforme şekil veya bir titreşim modunun şekli |
 
 `layers` verilmezse şekil çubukları, mesnetleri, yükleri ve mesnet tepkilerini, ayrıca yapıya göre seçilen bir sonucu çizer: kirişler ve çerçeveler için `M`, kafes sistem için `N`; sıcaklık yüklemesi altında serbestçe uzayabilen bir kiriş gibi hiçbir çubuk kuvvet taşımıyorsa `w`.
 
@@ -108,6 +108,47 @@ Adlar sonuç gerektirmez; bu yüzden henüz çözülmemiş bir model de föy ola
 ```
 
 Bu sitedeki [örnekler galerisi](/tr/examples/) bu şekilde çizilir.
+
+## Bir titreşim modu {#a-vibration-mode}
+
+@edubeam/fem'in `ModalSolver` sınıfı doğal frekansları ve mod şekillerini verir. `solver` prop'u kütlelerini çizer, ama bir modu çizmez: modu `modelFromSolver(modal, { mode })` ile bir [çizim modeline](/tr/plot/model#a-vibration-mode) okuyun ve onu `model` olarak verin. Bir modun büyüklüğü keyfîdir; bu yüzden en büyük yer değiştirmesini `:displacement-values="false"` ile yazdırmayın:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // en düşük mod
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="3 m'lik konsolda 500 kg'lık kütle, birinci modu: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Frekans şeklin bir parçası değildir: onu şekil yazısına veya başlığa yazın. Modal modellerin kurulması ve okunması [Doğal titreşim](/tr/solver/vibration) sayfasında anlatılır.
 
 ## Boyut {#size}
 

@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Khi đó trang hiển thị hình không phải giải gì cả: việc tính toán chỉ làm một lần, lúc bạn build trang. Trang [Nhúng vào trang web](/vi/plot/embedding#ship-the-drawing-not-the-solver) trình bày phía component, còn trang [Mô hình vẽ](/vi/plot/model) mô tả định dạng dữ liệu.
 
+Dạng dao động của `ModalSolver` được vẽ từ `modelFromSolver(modal, { mode: 0 })`, kèm các khối lượng: xem [Một dạng dao động](/vi/plot/structure-plot#a-vibration-mode).
+
 Mọi thứ khác, từ màu sắc đến giá trị hiện khi di chuột và tải trọng kéo thả được, có trong [tài liệu @edubeam/plot](/vi/plot/getting-started).

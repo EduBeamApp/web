@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | ชิ้นส่วน โดยแสดงจุดหมุนเป็นวงกลมเล็ก ๆ |
 | `supports` | สัญลักษณ์ของจุดรองรับทุกจุด โดยหมุนตามมุมสำหรับจุดรองรับแบบเอียง |
-| `loads` | แรงกระทำที่โหนดและบนชิ้นส่วน อุณหภูมิ และการทรุดตัวของจุดรองรับ พร้อมค่า |
+| `loads` | แรงกระทำที่โหนดและบนชิ้นส่วน อุณหภูมิ และการทรุดตัวของจุดรองรับ พร้อมค่า และมวล เป็นลูกกลมบนโหนดและแถวของจุดตามชิ้นส่วน |
 | `reactions` | แรงปฏิกิริยาเป็นลูกศรตรงและลูกศรโค้งพร้อมค่า หรือเมื่อใช้ `reactionLabels: 'names'` จะวาดเป็น [ตัวไม่ทราบค่าที่มีชื่อกำกับ](#reactions-as-unknowns) แบบในโจทย์ |
 | `nodes` | โหนดทุกโหนดเป็นวงกลมเล็ก ๆ |
 | `nodeLabels` | ชื่อโหนด |
 | `dimensions` | เส้นบอกขนาดต่อเนื่องแบบในโจทย์แบบฝึกหัด: ระยะทุกช่วงระหว่างโหนดและแรงกระทำเป็นจุดอยู่ใต้โครงสร้าง ความสูงแต่ละชั้นอยู่ทางขวา และขนาดรวมอยู่ในบรรทัดที่สอง |
 | `N`, `V`, `M` | แผนภาพแรงตามแนวแกน แรงเฉือน และโมเมนต์ดัด |
-| `w` | รูปร่างที่เสียรูป |
+| `w` | รูปร่างที่เสียรูป หรือรูปร่างของโหมดการสั่น |
 
 ถ้าไม่ระบุ `layers` ภาพจะวาดชิ้นส่วน จุดรองรับ แรงกระทำ และแรงปฏิกิริยา บวกผลลัพธ์หนึ่งอย่างที่เลือกตามชนิดของโครงสร้าง: `M` สำหรับคานและโครงข้อแข็ง `N` สำหรับโครงถัก และ `w` เมื่อไม่มีชิ้นส่วนใดรับแรงเลย เช่น คานที่ขยายตัวได้อิสระภายใต้แรงกระทำเนื่องจากอุณหภูมิ
 
@@ -110,6 +110,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 ภาพในหน้า [ตัวอย่าง](/th/examples/) ของเว็บไซต์นี้วาดด้วยวิธีนี้
+
+## โหมดการสั่น {#a-vibration-mode}
+
+`ModalSolver` ของ @edubeam/fem ให้ความถี่ธรรมชาติและรูปร่างโหมด prop `solver` วาดมวลของมันได้ แต่ไม่วาดโหมด: ให้อ่านโหมดออกมาเป็น[โมเดลสำหรับวาดภาพ](/th/plot/model#a-vibration-mode) ด้วย `modelFromSolver(modal, { mode })` แล้วส่งเป็น `model` ขนาดของโหมดเป็นค่าใดก็ได้ จึงไม่เขียนค่าการกระจัดที่มากที่สุดด้วย `:displacement-values="false"`
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // โหมดต่ำสุด
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="มวล 500 kg บนคานยื่นยาว 3 m โหมดที่ 1: f = 9.939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+ความถี่ไม่ได้เป็นส่วนหนึ่งของภาพ: ให้เขียนไว้ในคำบรรยายภาพหรือชื่อเรื่อง หน้า [การสั่นอิสระ](/th/solver/vibration) อธิบายการสร้างและอ่านโมเดลโหมด
 
 ## ขนาด {#size}
 

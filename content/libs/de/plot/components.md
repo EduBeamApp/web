@@ -38,6 +38,7 @@ Zeichnet ein ebenes Tragwerk und seine Ergebnisse. Anleitung: [StructurePlot](/d
 | `fontSize` | `number` | `13`, kompakt `11.5` | Schriftgröße |
 | `diagramSize` | `number` | `48`, kompakt `26` | Länge der größten Ordinate eines Verlaufs |
 | `deformedSize` | `number` | `30`, kompakt `18` | Größte Verschiebung in der Verformungsfigur |
+| `displacementValues` | `boolean` | `true` | Die größte Verschiebung der Verformungsfigur anschreiben; `false` für eine [Eigenform](/de/plot/structure-plot#a-vibration-mode), deren Größe keine Bedeutung hat |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Fester Maßstab in px pro SI-Einheit für ein Ergebnis, ersetzt `diagramSize` bzw. `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M auf der Zugseite; `false` für die Druckseite |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Werte aufrecht oder entlang ihrer Ordinate gedreht |

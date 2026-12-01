@@ -1,6 +1,6 @@
 ---
 title: เอกสารอ้างอิง API
-description: "ทุกคลาส เมธอด และอาร์กิวเมนต์ของ @edubeam/fem 0.3 พร้อมหน่วย ค่าเริ่มต้น และรูปแบบของค่าที่แต่ละตัวคืน"
+description: "ทุกคลาส เมธอด และอาร์กิวเมนต์ของ @edubeam/fem 0.4 พร้อมหน่วย ค่าเริ่มต้น และรูปแบบของค่าที่แต่ละตัวคืน"
 order: 16
 group: เอกสารอ้างอิง API
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # เอกสารอ้างอิง API {#api-reference}
 
-สิ่งที่ `@edubeam/fem` 0.3 export จัดกลุ่มตามการใช้งาน ใช้หน่วย SI ทั้งหมด: m, N, N·m, N/m, Pa, K และ rad ชื่อ (`LabelType`) เป็น `string | number` และเก็บเป็นสตริง เมธอดที่ไม่อยู่ในหน้านี้เป็นเมธอดภายใน ที่เป็น public ใน TypeScript ก็เพียงเพราะคลาสของตัวคำนวณเองเรียกใช้
+สิ่งที่ `@edubeam/fem` 0.4 export จัดกลุ่มตามการใช้งาน ใช้หน่วย SI ทั้งหมด: m, N, N·m, N/m, Pa, K, rad, kg, kg/m และ Hz ชื่อ (`LabelType`) เป็น `string | number` และเก็บเป็นสตริง เมธอดที่ไม่อยู่ในหน้านี้เป็นเมธอดภายใน ที่เป็น public ใน TypeScript ก็เพียงเพราะคลาสของตัวคำนวณเองเรียกใช้
 
 ## สิ่งที่ export {#exports}
 
 | Export | ประเภท | หัวข้อ |
 | --- | --- | --- |
-| `LinearStaticSolver` | คลาส | [การวิเคราะห์](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | คลาส | [การวิเคราะห์](#analyses) |
 | `Solver` | คลาส abstract | [การวิเคราะห์](#analyses) |
 | `Domain` | คลาส | [Domain](#domain) |
 | `Node` | คลาส | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | คลาส | [วัสดุและหน้าตัด](#materials-and-sections) |
 | `LoadCase` | คลาส | [แรงกระทำ](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | คลาส | [แรงกระทำ](#loads) |
+| `NodalMass`, `BeamMass` | คลาส | [มวล](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | type | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | type | |
 
 ## การวิเคราะห์ {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | เมทริกซ์ความแข็งรวมที่ประกอบแล้ว หลังคำนวณ |
 | `getNodeDofIDs(label)` | `number[]` | DOF ที่โหนดมี หลังคำนวณ |
 
-`EigenValueDynamicSolver` มีอยู่ในซอร์สโค้ดแต่ไม่ได้ export
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+ความถี่ธรรมชาติและรูปร่างโหมด $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$ จากมวลใน `loadCases[0]`: [การสั่นอิสระ](/th/solver/vibration) `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` และ `getNodeDofIDs` ของคลาสนี้เหมือนของ `LinearStaticSolver` จุดรองรับ จุดหมุน และการกำหนดหมายเลขใหม่ทำงานแบบเดียวกัน
+
+| สมาชิก | ชนิด | คำอธิบาย |
+| --- | --- | --- |
+| `solve()` | `void` | กำหนดหมายเลขสมการถ้าจำเป็น ประกอบเมทริกซ์ความแข็งและเมทริกซ์มวล ลดรูป DOF ที่ไม่มีมวลออก แล้วหาทุกโหมด throw `RangeError` เมื่อเป็นกลไกที่ไม่มีมวล |
+| `modes` | `Mode[]` | เรียงจากต่ำสุด หนึ่งโหมดต่อ DOF อิสระที่มีมวลหนึ่งตัว เป็น `[]` เมื่อไม่มีมวลหรือก่อนคำนวณ |
+
+| `Mode` | หน่วย | คำอธิบาย |
+| --- | --- | --- |
+| `omega` | rad/s | ความถี่เชิงมุม $\omega$ เป็น 0 สำหรับกลไก |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$ เป็น `Infinity` สำหรับกลไก |
+| `shape` | `number[]` | หนึ่งค่าต่อหมายเลขสมการแบบเดียวกับ `lc.r` DOF ที่ถูกยึดเป็น 0 ปรับมาตราส่วนให้ $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$ และองค์ประกอบที่มากที่สุดเป็นบวก |
+
+ส่วนที่เหลือของการหาค่าลักษณะเฉพาะจากเวอร์ชันก่อน ๆ ซึ่งไม่เคย export หรือไม่เคยทำงาน ถูกลบออกใน 0.4.0: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` และ `eigenVectors`, `Node.getEigenValueUnknowns`, เมธอด `…EigenMode` ของ `Beam2D` และ `Beam2D.diagonalMassMatrix`
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | หมุนแกนของโหนด: `locx` คือแกน x ของโหนดเป็นองค์ประกอบในแกนรวม `locy` คือ `[0, 1, 0]` ถ้าไม่ใส่อาร์กิวเมนต์จะรีเซ็ตแกน |
 | `hasLcs()` | `boolean` | แกนของโหนดหมุนอยู่หรือไม่ |
 | `getUnknowns(lc, dofs)` | `Matrix` หรือ `number` เมื่อขอ DOF เดียว | การกระจัด (m) และการหมุน (rad) ในแกนของโหนด |
+| `getModeDisplacements(mode, dofs)` | `number[]` | การกระจัดและการหมุนของ[โหมด](#modalsolver)ที่โหนด ในแกนของโหนด |
 | `getReactions(lc, global?)` | `{ dofs, values }` | แรงปฏิกิริยาที่ DOF ที่ยึดไว้ ตามลำดับใน `bcs` หน่วย N, N·m `values` เป็น `Matrix` ของ mathjs เมื่อมีหลายค่า เป็นอาร์เรย์หนึ่งสมาชิกเมื่อมีค่าเดียว และเป็น `[]` สำหรับโหนดอิสระ ถ้า `global` เป็น `true` บนโหนดที่หมุนแกน: ได้ครบทั้งสาม DOF ในแกนรวม `dofs` เป็น `[0, 2, 4]` และ `values` เป็นอาร์เรย์ที่มี 0 ที่ DOF ที่ไม่ได้ยึด [การอ่านแรงปฏิกิริยา](/th/solver/results#reactions) |
 
 ## เอลิเมนต์ {#elements}
@@ -97,6 +120,8 @@ const solver = new LinearStaticSolver()
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: เมทริกซ์ความแข็ง 6 × 6 ในแกนท้องถิ่น หลังลดรูปแบบสถิต (static condensation) ที่จุดหมุนแล้ว |
 | `computeStiffness()` | `Matrix` | เมทริกซ์ความแข็ง 6 × 6 ในแกนรวม |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | รูปร่างของ[โหมด](#modalsolver)ที่ n + 1 จุด ในแกน x และ z รวม |
+| `computeMassMatrix(mu)` | `Matrix` | เมทริกซ์มวลแบบสอดคล้อง 6 × 6 ในแกนรวม สำหรับ `mu` kg/m หลังลดรูปจุดหมุนแล้ว |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 ที่ตำแหน่งแรงกระทำเป็นจุด เมธอด `…At` คืนค่าที่อยู่ถัดจากแรงไปเล็กน้อย `Element` เป็นคลาสฐานแบบ abstract ของ `Beam2D` และเป็นชนิดที่ `domain.elements` และ `getElement` ใช้
@@ -108,7 +133,7 @@ const solver = new LinearStaticSolver()
 | `e` | Pa | 1 | ความแข็งเกร็ง |
 | `g` | Pa | 1 | ความแข็งเกร็งต่อแรงเฉือน |
 | `alpha` | 1/K | 1 | แรงกระทำเนื่องจากอุณหภูมิ |
-| `d` | kg/m³ | 1 | ไม่ใช้ในการวิเคราะห์สถิต |
+| `d` | kg/m³ | 1 | ไม่ใช้ แม้แต่สำหรับมวล |
 
 | `CrossSectionParameters` | หน่วย | ค่าเริ่มต้น | ใช้สำหรับ |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ const solver = new LinearStaticSolver()
 | `elementLoadList` | `BeamElementLoad[]` | แรงกระทำบนชิ้นส่วนและแรงกระทำเนื่องจากอุณหภูมิ |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` หลังคำนวณสำเร็จ |
+| `nodalMassList` | `NodalMass[]` | [มวล](#masses)ที่โหนด |
+| `elementMassList` | `BeamMass[]` | [มวล](#masses)ตามชิ้นส่วน |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | แรงกระทำบนชิ้นส่วนหนึ่งชิ้น |
 
 ออบเจกต์แรงกระทำเก็บค่าไว้ใน property แบบ public ซึ่งเปลี่ยนได้ก่อนคำนวณใหม่: `values` (และ `lcs`) บน `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` และ `BeamTemperatureLoad` ส่วน `startValues` และ `endValues` อยู่บน `BeamElementTrapezoidalEdgeLoad` และ `prescribedValues` อยู่บน `PrescribedDisplacement` แต่ละตัวมี `target` คือชื่อของโหนดหรือชิ้นส่วนที่รับแรงกระทำนั้น
+
+### มวล {#masses}
+
+มีเพียง `ModalSolver` ที่อ่านมวล `LinearStaticSolver` ไม่สนใจมวล
+
+| เมธอด | คืนค่า | ค่า |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg เท่ากันในทิศ x และ z ไม่มีความเฉื่อยต่อการหมุน |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m ตลอดทั้งชิ้นส่วน ใช้เมทริกซ์มวลแบบสอดคล้อง |
+
+ทั้งสองเก็บ `target` คือชื่อ และ `mass` ซึ่งเปลี่ยนได้ก่อนคำนวณใหม่
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ const solver = new LinearStaticSolver()
 | รูปร่างที่เสียรูป หน่วย m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | แรงปลาย หน่วย N และ N·m | `beam.computeEndForces(lc)` |
 | รูปของผลลัพธ์ทั้งหมด | `StructurePlot` หรือ `structureSvg` จาก [@edubeam/plot](/th/solver/drawing) |
+| โหมด หลัง `ModalSolver.solve()` | `modal.modes[i]` แล้ว `node.getModeDisplacements(mode, dofs)` และ `beam.computeGlobalModeShape(mode, n)` |

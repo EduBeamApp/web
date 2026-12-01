@@ -34,7 +34,7 @@ Európai és amerikai szelvénykönyvtárak, vagy bármilyen általad rajzolt so
 **N**, **V** és **M** ábrák, deformált alak, támaszerők, csomóponti elmozdulások, rúdvégi erők és az elemek merevségi mátrixai.
 :::
 :::card{title="Számítás" icon="lucide:calculator" to="/hu/elements/analysis"}
-Lineáris statika, a lineáris modellre pontos: nincs finomítandó háló. Ha a szerkezet labilis, az EduBeam elmagyarázza, miért, és animálja a mozgását.
+Lineáris statika, a lineáris modellre pontos: nincs finomítandó háló. Ha a szerkezet labilis, az EduBeam elmagyarázza, miért, és animálja a mozgását. A [modális analízis](/hu/essentials/modal-analysis) sajátfrekvenciákat és rezgésalakokat határoz meg.
 :::
 :::card{title="Fájlok" icon="lucide:folder-open" to="/hu/essentials/import-export"}
 Projektek JSON-ban, teljes modellek linkként, rajzok PNG vagy SVG formátumban, eredmények CSV-ben. A lecserélt modellek nem vesznek el, és semmi sem hagyja el az eszközödet.
@@ -50,7 +50,7 @@ Ha az elején ismered a korlátokat, időt spórolsz:
 
 ::div{.limits}
 - **Csak síkbeli.** A szerkezet csak a saját síkjában dolgozik, térbeli kereteket nem modellezhetsz.
-- **Csak lineáris statika.** Nincs másodrendű (P–Δ) hatás, kihajlás, dinamika és képlékenység.
+- **Csak lineáris statika és szabad rezgés.** Nincs másodrendű (P–Δ) hatás, kihajlás, időben változó terhekre adott válasz és képlékenység.
 - **Egy terhelési eset.** Nincsenek teherkombinációk és burkolóábrák: minden esetet ments külön fájlba vagy linkbe.
 - **Nincs önsúly.** Add meg vonalmenti teherként.
 - **Nincs méretezés.** Az EduBeam igénybevételeket és elmozdulásokat ad; a szabvány szerinti ellenőrzés a te feladatod.

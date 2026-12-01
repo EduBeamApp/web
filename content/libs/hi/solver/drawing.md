@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 तब चित्र दिखाने वाला पेज कुछ भी हल नहीं करता: काम एक ही बार होता है, जब आप उसे build करते हैं। [एम्बेड करना](/hi/plot/embedding#ship-the-drawing-not-the-solver) कंपोनेंट वाला पक्ष दिखाता है, और [प्लॉट मॉडल](/hi/plot/model) डेटा का format।
 
+`ModalSolver` का मोड आकार द्रव्यमानों के साथ `modelFromSolver(modal, { mode: 0 })` से बनाया जाता है: देखें [कंपन का मोड](/hi/plot/structure-plot#a-vibration-mode)।
+
 बाकी सब, रंगों से लेकर होवर पर दिखने वाले मानों और खींचे जा सकने वाले भारों तक, [@edubeam/plot के दस्तावेज़ों](/hi/plot/getting-started) में है।

@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | 杆件，铰画成小圆圈 |
 | `supports` | 每个支座的符号，斜支座的符号随之旋转 |
-| `loads` | 节点荷载和杆件荷载、温度变化和支座沉降，并标出数值 |
+| `loads` | 节点荷载和杆件荷载、温度变化和支座沉降，并标出数值；以及质量，节点上画一个圆球，沿杆件画一排圆点 |
 | `reactions` | 支反力，画成箭头和弧形箭头并标出数值；设置 `reactionLabels: 'names'` 时，画成习题中带名称的[未知量](#reactions-as-unknowns) |
 | `nodes` | 每个节点画成小圆圈 |
 | `nodeLabels` | 节点标签 |
 | `dimensions` | 连续尺寸标注，和习题单上的标法一样：结构下方标出节点之间和集中荷载之间的每一段，右侧标出每一层的层高，第二道尺寸线标出总尺寸 |
 | `N`、`V`、`M` | 轴力图、剪力图和弯矩图 |
-| `w` | 变形图 |
+| `w` | 变形图，或振型 |
 
 省略 `layers` 时，图会画出杆件、支座、荷载和支反力，再加上一个按结构选择的结果：梁和刚架画 `M`，桁架画 `N`；如果没有任何杆件受力，就画 `w`，例如在温度荷载作用下可以自由伸长的梁。
 
@@ -108,6 +108,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 本站的[示例](/zh/examples/)页面就是这样绘制的。
+
+## 振型 {#a-vibration-mode}
+
+@edubeam/fem 的 `ModalSolver` 给出自振频率和振型。`solver` 属性会画出它的质量，但不画振型：用 `modelFromSolver(modal, { mode })` 把振型读入[绘图模型](/zh/plot/model#a-vibration-mode)，再作为 `model` 传入。振型的大小是任意的，所以用 `:displacement-values="false"` 省去其最大位移的标注：
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // 最低阶振型
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="3 m 悬臂梁上的 500 kg 质量，第一振型：f = 9.939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+频率不属于图形的一部分：请写在图注或标题中。[自由振动](/zh/solver/vibration)介绍如何建立和读取模态模型。
 
 ## 尺寸 {#size}
 

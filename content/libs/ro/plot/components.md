@@ -39,6 +39,7 @@ Desenează o structură plană și rezultatele ei. Ghid: [StructurePlot](/ro/plo
 | `fontSize` | `number` | `13`, compact `11.5` | Mărimea textului |
 | `diagramSize` | `number` | `48`, compact `26` | Lungimea celei mai mari ordonate a diagramei |
 | `deformedSize` | `number` | `30`, compact `18` | Cea mai mare deplasare pe deformată |
+| `displacementValues` | `boolean` | `true` | Scrie cea mai mare deplasare de pe deformată; `false` pentru un [mod propriu de vibrație](/ro/plot/structure-plot#a-vibration-mode), a cărui mărime nu înseamnă nimic |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Număr fix de px pe unitate SI pentru un rezultat; înlocuiește `diagramSize` sau `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M de partea fibrei întinse; `false` de partea fibrei comprimate |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Valori scrise orizontal sau rotite de-a lungul ordonatei |

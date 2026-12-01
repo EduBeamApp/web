@@ -1,5 +1,5 @@
 ---
-description: "Tek tıkla EduBeam'de açılan altı çözülmüş kiriş, çerçeve ve kafes sistem; her birinde alıştırmalar, dikkat edilecek noktalar ve el hesabı için cevaplar."
+description: "Tek tıkla EduBeam'de açılan, altısı statik, üçü titreşen dokuz çözülmüş kiriş, çerçeve ve kafes sistem; her birinde alıştırmalar, dikkat edilecek noktalar ve el hesabı için cevaplar."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Aşağıdaki her kart canlı, çözülmüş bir modeldir. Birine tıkladığın�
 
 Aynı modeller uygulamada **☰ → Örnekler** altında da bulunur; [run.edubeam.app/?panel=examples&lang=tr](https://run.edubeam.app/?panel=examples&lang=tr){target="_blank"} bağlantısı bu galeriyi doğrudan açar.
 
-::callout{type="info" title="Altı örnekte de aynı çubuk"}
-Bütün örnekler aynı çelik çubuğu kullanır: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (dolayısıyla $EI = 17\,548$ kNm²), $1\ \text{m}^2$ alan ve eksenel ile kayma şekil değiştirmelerini ihmal edilebilir kılacak kadar büyük bir kayma rijitliği. Bu yüzden narin kirişler için ders kitabı formülleri, uygulamanın gösterdiği her basamakta aynı sonucu verir. Kesit yüksekliği $1$ m'dir; bu yalnızca sıcaklık yüklemesinde önemlidir.
+::callout{type="info" title="Bütün örneklerde aynı çubuk"}
+Bütün örnekler aynı çelik çubuğu kullanır: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (dolayısıyla $EI = 17\,548$ kNm²), $1\ \text{m}^2$ alan ve eksenel ile kayma şekil değiştirmelerini ihmal edilebilir kılacak kadar büyük bir kayma rijitliği. Bu yüzden narin kirişler için ders kitabı formülleri, uygulamanın gösterdiği her basamakta aynı sonucu verir. Kesit yüksekliği $1$ m'dir; bu yalnızca sıcaklık yüklemesinde önemlidir. Kayma çerçevesinin döşemeleri ise eğilmede yüz kat daha rijittir; titreşim örnekleri de kütlelerini yalnızca üzerlerine yerleştirilen kütlelerden alır: malzemenin yoğunluğu kullanılmaz.
 ::
 
 ## Önerilen alıştırmalar {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - İzostatik bir kiriş serbestçe uzayıp eğilebilir, bu yüzden iç kuvvet oluşmaz. B, $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm dışarı kayar. Daha soğuk olan alt yüz kısalır; bu yüzden kiriş $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m eğrilikle yukarı doğru kavislenir: uçlar $\kappa L/2 = 0{,}48$ mrad döner, açıklık ortası $\kappa L^2/8 = 0{,}96$ mm yükselir.
 - İki ucu x doğrultusunda tutulursa: $N = -EA\alpha\Delta T_c = -50\,400$ kN, basınç. Bu büyüklük, örnekteki 1 m²'lik temsilî alandan gelir; 28,48 cm² alanlı bir IPE 200'de kuvvet 143,5 kN olurdu.
 - İki ucu ankastreyse: kirişin tüm boyunca sabit $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm moment.
+::
+
+## Titreşim {#vibration}
+
+Son üç örnek [modal analizde](/tr/essentials/modal-analysis) açılır: yükler yerine kütle taşırlar ve çizimin altındaki mod çubuğu her modun frekansını $f$, periyodunu $T$ ve açısal frekansını $\omega$ verir. Cevapları frekanslardır; bu yüzden onları mod çubuğunda veya *Sonuçlar* sekmesinde kontrol ediniz.
+
+### Konsolda kütle {#exercise-mass-on-a-cantilever}
+
+A'da ankastre, 3 m'lik bir konsol; serbest ucu B'de 500 kg'lık bir kütle var. Kirişin kendisinin kütlesi yoktur.
+
+::model-figure{caption="A'da ankastre, B'de 500 kg: birinci mod"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Ucun rijitliğini, yani ucu 1 m eğen kuvveti, ardından aşağı yukarı salınan kütlenin $\omega$, $f$ ve $T$ değerlerini bulunuz. Bunları 1. modla karşılaştırınız.
+2. Kütleyi iki katına, 1000 kg'a çıkarınız. Frekans ne kadar değişiyor?
+3. Kütle yine 500 kg iken konsolu 6 m uzunluğa getiriniz: B'yi sürükleyiniz veya *Düğümler* sekmesinde x koordinatını değiştiriniz.
+
+**Dikkat edin:** çok daha yüksek frekanstaki 2. moda: kütle orada ne yapıyor ve onu hangi rijitlik tutuyor?
+
+::callout{type="details" title="Cevaplar"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, dolayısıyla $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz ve $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: iki kat kütle $9{,}939/\sqrt{2} = 7{,}028$ Hz verir.
+- $f \propto L^{-3/2}$: iki kat uzunluk $9{,}939/2^{3/2} = 3{,}514$ Hz verir.
+- 2. mod kütleyi kiriş boyunca hareket ettirir; buna yalnızca eksenel rijitlik $EA/L = 7 \cdot 10^7$ kN/m direnç gösterir: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, eğilme modunun çok üzerinde.
+::
+
+### İki katlı kayma çerçevesi {#exercise-two-storey-shear-frame}
+
+Her biri 3 m yüksekliğinde ve 5 m genişliğinde iki kat; kolonları A ve B'de ankastre. Döşemeler eğilmede kolonlardan yüz kat daha rijittir ve her biri 4 t, iki ucunda 2000'er kg taşır.
+
+::model-figure{caption="Esnek kolonlar üzerinde 4 t'luk döşemeler: birinci mod, iki kat aynı yöne salınıyor"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Döşemeleri rijit kabul ediniz: her kat, iki ucu ankastre iki kolonuyla, rijitliği $k = 2 \cdot 12EI/h^3$ olan bir yay, her döşeme de bir $m$ kütlesidir. İki hareket denklemini yazınız ve $f_1$ ile $f_2$'yi bulunuz.
+2. Mod şekillerini bulunuz: her modda birinci kat 1 m hareket ettiğinde üst kat ne kadar hareket eder? Bunları 1. ve 2. modla karşılaştırınız.
+3. Döşemeleri kolonlar kadar esnek yapınız: *Kesitler* sekmesinde 2 numaralı kesite 1 numaralı kesitle aynı $I_y$'yi veriniz.
+
+**Dikkat edin:** iki moda: birincisinde iki döşeme aynı yöne, ikincisinde birbirine karşı salınır. Bunların üzerindeki, yüzlerce hertz'deki altı mod, kolonları ve döşemeleri eksenleri boyunca uzatıp kısaltır.
+
+::callout{type="details" title="Cevaplar"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m ve $m = 4000$ kg. $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ ve $m\ddot{x}_2 - kx_1 + kx_2 = 0$ denklemleri $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$ verir; dolayısıyla $f_1 = 6{,}142$ Hz ve $f_2 = 16{,}08$ Hz. Uygulama 6,087 ve 16,03 Hz verir; biraz daha düşüktür, çünkü döşemeler rijit değil, yalnızca çok rijittir.
+- Üst kat, 1. modda birinci katın $x_2/x_1 = 1{,}618$ katı kadar (uygulamada 1,630), 2. modda $-0{,}618$ katı kadar (uygulamada $-0{,}613$) hareket eder.
+- Esnek döşemelerde kolon başları döner ve katlar çok daha yumuşak olur: 3,922 Hz ve 13,66 Hz. Kayma çerçevesi modeli artık geçerli değildir.
+::
+
+### Kendi kütlesi olan kiriş {#exercise-beam-with-its-own-mass}
+
+Kütlesi kendisine ait, 50 kg/m olan, 2 m'lik üç elemana yayılmış 6 m'lik basit mesnetli bir kiriş.
+
+::model-figure{caption="Basit mesnetli, 50 kg/m: birinci mod, bir yarım sinüs dalgası"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. İlk üç doğal frekansı elle bulunuz: $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Bunları 1.–3. modlarla karşılaştırınız. Model hangi modu iyi tanımlıyor, hangisini tanımlamıyor?
+3. Her elemanı ikiye bölünüz: elemana tıklayınız → **Ortadan böl**. İki yarı da 50 kg/m'yi korur. Yeniden karşılaştırınız.
+
+**Dikkat edin:** mod şekillerine: bir, iki ve üç yarım sinüs dalgası; yüksek olanlar dalga başına giderek daha az elemanla çizilir.
+
+::callout{type="details" title="Cevaplar"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, dolayısıyla $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz ve $f_3 = 9f_1 = 232{,}6$ Hz.
+- Üç eleman: 25,87 Hz, 104,6 Hz ve 258,2 Hz. Birinci mod %0,1 içinde, ikincisi %1 yüksek, üçüncüsü %11: üç yarım dalga için üç eleman varken eleman başına kübik bir şekil onu izleyemez.
+- Altı eleman: 25,85 Hz, 103,5 Hz ve 233,6 Hz; üçüncüsü artık %0,4 içinde. Eleman boyunca yayılı bir kütle, statik analizdeki her şeyden farklı olarak kesin değildir; bu yüzden çubukları bölmek işe yarar. Bkz. [Yüksek modlar için çubukları bölün](/tr/essentials/modal-analysis#divide-members).
 ::
 
 ## Çözümlü eğitimler {#worked-tutorials}

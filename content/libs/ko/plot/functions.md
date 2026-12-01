@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | 배경을 `paper` 색으로 칠함. `false`이면 투명 |
 | `title` | none | SVG의 `<title>`로 씀 |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | 그리는 것 외에 자리를 잡아 둘 레이어, 레이블 방식, 반력 레이블 방식. 단계별 파일의 위치가 맞도록: [Beamer에서 단계별로 쌓기](/ko/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | 컴포넌트의 프롭과 같은 의미 |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | 컴포넌트의 프롭과 같은 의미 |
 
 `PRINT_COLORS`는 흰 바탕에 쓰는 EduBeam 앱의 색입니다. 잉크 `#16182b`, 축력 `#2222ff`, 전단력 `#00af00`, 휨모멘트 `#ff2222`, 하중 `#ff8700`, 반력 `#a020f0`입니다. 모든 SVG 프로그램이 `paint-order`를 이해하지는 않으므로, 레이블은 모두 두 번 쓰입니다. 아래에 배경색 테두리(halo)를, 그 위에 글자를 씁니다. 반력 이름 *A<sub>x</sub>* 같은 아래 첨자는 Word와 Inkscape가 읽을 수 있도록 일반 숫자를 쓴 `tspan`입니다. `reserve`가 없으면 파일은 그리는 레이어에 맞춰 크기가 정해집니다.
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [연습 문제와 시험](/ko/plot/exercises#figures-for-latex-and-word)에서는 학생별 문제와 정답지를 파일로 씁니다.
 
-## 솔버에서 {#a-standalone-svg-file}
+## 솔버에서 {#from-a-solver}
 
 | 내보내기 | 시그니처 | 하는 일 |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | 솔버를 일반 데이터인 [그림 모델](/ko/plot/model)로 읽어 옴. 결과는 풀린 하중조건에서만 |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, `solver.loadCases`의 인덱스 |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: `solver.loadCases`의 인덱스, 그리고 풀린 `ModalSolver`에서는 `solver.modes`의 인덱스. 이때 결과에는 그 모드의 형상이 담김: [진동 모드](/ko/plot/model#a-vibration-mode) |
 
 ## 구간별 다항식 {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `formatNumber` | `(value, format?) => string` | 진짜 빼기 기호를 쓴 숫자. −0은 나오지 않음 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: SI 값을 주어진 단위로, 좁은 줄바꿈 없는 공백과 함께 |
 
-`Unit`은 `{ symbol, scale }`이고, 표시값 = SI 값 × `scale`입니다. `Units`에는 `UnitKind`마다 하나씩 있습니다: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`.
+`Unit`은 `{ symbol, scale }`이고, 표시값 = SI 값 × `scale`입니다. `Units`에는 `UnitKind`마다 하나씩 있습니다: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, 그리고 0.4.0부터 `mass`와 `massPerLength`가 있으며, 이 둘은 `KN_UNITS`와 `SI_UNITS` 모두에서 kg과 kg/m입니다. `Units` 객체를 직접 모두 쓸 때는 두 질량 단위도 필요하며, `resolveUnits`는 이를 채워 줍니다.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

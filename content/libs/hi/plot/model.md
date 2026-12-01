@@ -13,13 +13,14 @@ source: site
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // या modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // ModalSolver का सबसे निचला मोड
 ```
 
-`results` तभी होता है जब लोड केस हल हो चुका हो। इसके बिना कंपोनेंट केवल मॉडल बनाते हैं, और [`reactionLabels: 'names'`](/hi/plot/structure-plot#reactions-as-unknowns) के साथ फिर भी अज्ञात प्रतिक्रियाएँ बनाते हैं, इसलिए बिना हल किया मॉडल भी अभ्यास पत्रक बन सकता है।
+`results` तभी होता है जब लोड केस हल हो चुका हो, या, `mode` के साथ, जब मोडल सॉल्वर में वह मोड हो। इसके बिना कंपोनेंट केवल मॉडल बनाते हैं, और [`reactionLabels: 'names'`](/hi/plot/structure-plot#reactions-as-unknowns) के साथ फिर भी अज्ञात प्रतिक्रियाएँ बनाते हैं, इसलिए बिना हल किया मॉडल भी अभ्यास पत्रक बन सकता है।
 
 ## मॉडल का स्वरूप {#the-format}
 
-सब कुछ SI इकाइयों (m, N, N·m, N/m, K, rad) में और सॉल्वर के अक्षों में है: x दाईं ओर, z नीचे की ओर, घूर्णन स्क्रीन पर वामावर्त धनात्मक।
+सब कुछ SI इकाइयों (m, N, N·m, N/m, K, rad, kg, kg/m) में और सॉल्वर के अक्षों में है: x दाईं ओर, z नीचे की ओर, घूर्णन स्क्रीन पर वामावर्त धनात्मक।
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-भार सात प्रकारों में से एक होता है, जिन्हें `kind` से पहचाना जाता है:
+भार नौ प्रकारों में से एक होता है, जिन्हें `kind` से पहचाना जाता है:
 
 | `kind` | Fields | क्या है |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ interface PlotReaction {
 | `'pointMoment'` | `member`, `at`, `my` | सदस्य पर बल-युग्म |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: केंद्रक पर तापमान परिवर्तन, और नीचे व ऊपर के तापमान का अंतर (नीचे − ऊपर) |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | नोड के अक्षों में सपोर्ट का विस्थापन, m और rad |
+| `'nodalMass'` | `node`, `mass` | नोड पर बिंदु द्रव्यमान, kg, कंपन की समस्या के लिए; भरी हुई गेंद के रूप में बनता है |
+| `'memberMass'` | `member`, `mass` | सदस्य के अनुदिश समान रूप से फैला द्रव्यमान, kg/m; बिंदुओं की पंक्ति के रूप में बनता है |
 
 `local` तब `true` होता है जब घटक वैश्विक अक्षों के बजाय सदस्य के स्थानीय x और z के अनुदिश हों।
+
+द्रव्यमान @edubeam/fem 0.4 के लोड केस के `nodalMassList` और `elementMassList` से आते हैं, जिन्हें केवल उसका `ModalSolver` पढ़ता है; वे `loads` लेयर पर बनते हैं और अपनी इकाई, kg या kg/m, बनाए रखते हैं, वहाँ भी जहाँ [`units`](/hi/plot/functions#units-and-numbers) भारों को केवल संख्याएँ छोड़ देती हैं।
+
+### कंपन का मोड {#a-vibration-mode}
+
+`mode` के साथ, जो हल किए गए `ModalSolver` के `modes` (सबसे निचला पहले) में index है, `results` किसी लोड केस के परिणामों के बजाय उस मोड का आकार रखता है: `u` और `w` आकार हैं, `N`, `V` और `M` शून्य हैं और `reactions` ख़ाली है। आकार का स्केल मनमाना है, इसलिए उसे `w` लेयर और [`displacementValues: false`](/hi/plot/structure-plot#a-vibration-mode) के साथ बनाएँ। जो मोड मौजूद नहीं, या जो सॉल्वर `ModalSolver` नहीं, वह `results` के बिना मॉडल देता है।
 
 ## खंडशः बहुपद {#piecewise-polynomials}
 

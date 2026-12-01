@@ -1,6 +1,6 @@
 ---
 title: API başvurusu
-description: "@edubeam/fem 0.3'ün bütün sınıfları, metotları ve argümanları; birimleri, varsayılan değerleri ve her birinin döndürdüğü verinin yapısıyla."
+description: "@edubeam/fem 0.4'ün bütün sınıfları, metotları ve argümanları; birimleri, varsayılan değerleri ve her birinin döndürdüğü verinin yapısıyla."
 order: 16
 group: API başvurusu
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # API başvurusu {#api-reference}
 
-`@edubeam/fem` 0.3'ün dışa aktardıkları, ne için kullanıldıklarına göre gruplanmış hâlde. Birimler her yerde SI'dır: m, N, N·m, N/m, Pa, K ve rad. Etiketler (`LabelType`) `string | number` tipindedir ve metin olarak saklanır. Burada listelenmeyen metotlar iç kullanım içindir: TypeScript'te yalnızca çözücünün kendi sınıfları onları çağırdığı için public görünürler.
+`@edubeam/fem` 0.4'ün dışa aktardıkları, ne için kullanıldıklarına göre gruplanmış hâlde. Birimler her yerde SI'dır: m, N, N·m, N/m, Pa, K, rad, kg, kg/m ve Hz. Etiketler (`LabelType`) `string | number` tipindedir ve metin olarak saklanır. Burada listelenmeyen metotlar iç kullanım içindir: TypeScript'te yalnızca çözücünün kendi sınıfları onları çağırdığı için public görünürler.
 
 ## Dışa aktarılanlar {#exports}
 
 | Dışa aktarılan | Türü | Bölüm |
 | --- | --- | --- |
-| `LinearStaticSolver` | sınıf | [Analizler](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | sınıflar | [Analizler](#analyses) |
 | `Solver` | soyut sınıf | [Analizler](#analyses) |
 | `Domain` | sınıf | [Domain](#domain) |
 | `Node` | sınıf | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | sınıflar | [Malzemeler ve kesitler](#materials-and-sections) |
 | `LoadCase` | sınıf | [Yükler](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | sınıflar | [Yükler](#loads) |
+| `NodalMass`, `BeamMass` | sınıflar | [Kütleler](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | tip | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | tipler | |
 
 ## Analizler {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | Birleştirilmiş global rijitlik matrisi, çözümden sonra |
 | `getNodeDofIDs(label)` | `number[]` | Bir düğümün serbestlik dereceleri, çözümden sonra |
 
-`EigenValueDynamicSolver` kaynak kodda vardır, ama dışa aktarılmaz.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+`loadCases[0]`'ın kütlelerinden doğal frekanslar ve mod şekilleri, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$: [Doğal titreşim](/tr/solver/vibration). `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` ve `getNodeDofIDs` üyeleri `LinearStaticSolver`'ınkilerle aynıdır; mesnetler, mafsallar ve yeniden numaralama da aynı şekilde çalışır.
+
+| Üye | Tip | Açıklama |
+| --- | --- | --- |
+| `solve()` | `void` | Gerekirse denklemleri numaralandırır, rijitlik ve kütleyi birleştirir, kütlesiz serbestlik derecelerini statik yoğunlaştırmayla çıkarır ve bütün modları bulur. Kütle taşımayan bir mekanizmada `RangeError` fırlatır. |
+| `modes` | `Mode[]` | En düşükten başlayarak, kütleli her serbest serbestlik derecesi için bir tane; kütle yoksa veya çözümden önce `[]` |
+
+| `Mode` | Birim | Açıklama |
+| --- | --- | --- |
+| `omega` | rad/s | Açısal frekans $\omega$; mekanizmada 0 |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; mekanizmada `Infinity` |
+| `shape` | `number[]` | `lc.r` gibi her denklem numarası için bir değer, tutulu serbestlik dereceleri 0; $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$ olacak şekilde ölçeklenmiş, en büyük bileşeni pozitif |
+
+Önceki sürümlerden kalan, hiç dışa aktarılmamış veya hiç çalışmamış özdeğer kalıntıları 0.4.0'da kaldırıldı: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` ve `eigenVectors`, `Node.getEigenValueUnknowns`, `Beam2D`'nin `…EigenMode` metotları ve `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Kullanımdaki bir etiketle nesne oluşturursanız eski nesnenin yerini yenisi al
 | `updateLcs({ locx, locy }?)` | `void` | Düğümün eksenlerini döndürür: `locx` düğümün x ekseninin global bileşenleri, `locy` `[0, 1, 0]`. Argümansız çağrı eksenleri sıfırlar. |
 | `hasLcs()` | `boolean` | Eksenlerin döndürülüp döndürülmediği |
 | `getUnknowns(lc, dofs)` | `Matrix`, tek bir serbestlik derecesi için `number` | Yer değiştirmeler (m) ve dönmeler (rad), düğümün eksenlerinde |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Bir [modun](#modalsolver) düğümdeki yer değiştirmeleri ve dönmeleri, düğümün eksenlerinde |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Tutulu serbestlik derecelerindeki mesnet tepkileri, `bcs` sırasıyla: N, N·m. `values` birden fazla tepki için mathjs `Matrix`, tek tepki için tek elemanlı bir dizi, serbest düğüm için `[]` olur. Döndürülmüş bir düğümde `global` `true` ise: global eksenlerde üç serbestlik derecesinin hepsi, `dofs` `[0, 2, 4]`, `values` tutulmayanlar için 0 içeren bir dizi. [Nasıl okunur](/tr/solver/results#reactions). |
 
 ## Elemanlar {#elements}
@@ -97,6 +120,8 @@ x–z düzleminde iki düğümlü bir Timoshenko kirişi; düğüm başına üç
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: 6 × 6 yerel rijitlik matrisi, mafsallar statik yoğunlaştırmayla çıkarılmış |
 | `computeStiffness()` | `Matrix` | 6 × 6 global rijitlik matrisi |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | Bir [modun](#modalsolver) şekli, n + 1 noktada, global x ve z doğrultusunda |
+| `computeMassMatrix(mu)` | `Matrix` | `mu` kg/m için global eksenlerde 6 × 6 tutarlı kütle matrisi, mafsallar statik yoğunlaştırmayla çıkarılmış |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 Tekil yükün olduğu noktada `…At` metotları yükün hemen sonrasındaki değeri döndürür. `Element`, `Beam2D`'nin soyut taban sınıfıdır; `domain.elements` ve `getElement` bu tipi kullanır.
@@ -108,7 +133,7 @@ Tekil yükün olduğu noktada `…At` metotları yükün hemen sonrasındaki de�
 | `e` | Pa | 1 | rijitlik |
 | `g` | Pa | 1 | kayma rijitliği |
 | `alpha` | 1/K | 1 | sıcaklık yüklemeleri |
-| `d` | kg/m³ | 1 | statikte kullanılmaz |
+| `d` | kg/m³ | 1 | kullanılmaz, kütleler için bile |
 
 | `CrossSectionParameters` | Birim | Varsayılan | Ne için kullanılır |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Eksik bir malzeme parametresi tipik bir değer değil, 1 olur; eksik bir `a`, `i
 | `elementLoadList` | `BeamElementLoad[]` | Çubuk ve sıcaklık yükleri |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | Başarılı bir çözümden sonra `true` |
+| `nodalMassList` | `NodalMass[]` | Düğümlerdeki [kütleler](#masses) |
+| `elementMassList` | `BeamMass[]` | Çubuklar boyunca [kütleler](#masses) |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Tek bir çubuğa etkiyen yükler |
 
 Yük nesneleri değerlerini public özelliklerde tutar; bunları yeniden çözmeden önce değiştirebilirsiniz: `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` ve `BeamTemperatureLoad` üzerinde `values` (ve `lcs`); `BeamElementTrapezoidalEdgeLoad` üzerinde `startValues` ve `endValues`; `PrescribedDisplacement` üzerinde `prescribedValues`. Her birinin, etkidiği nesnenin etiketini tutan bir `target` özelliği vardır.
+
+### Kütleler {#masses}
+
+Onları yalnızca `ModalSolver` okur; `LinearStaticSolver` yok sayar.
+
+| Metot | Döndürdüğü | Değerler |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, x ve z doğrultusunda aynı; dönme ataleti yok |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, bütün çubuk boyunca, tutarlı kütle matrisiyle |
+
+İkisi de etiketi tutan `target` ve yeniden çözmeden önce değiştirebileceğiniz `mass` özelliğine sahiptir.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ Sonuçlar, `solve()` çağrısından sonra, her zaman belirli bir `LoadCase` iç
 | Elastik eğri, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Çubuk uç kuvvetleri, N ve N·m | `beam.computeEndForces(lc)` |
 | Hepsini gösteren bir şekil | [@edubeam/plot](/tr/solver/drawing) kütüphanesinden `StructurePlot` veya `structureSvg` |
+| Bir mod, `ModalSolver.solve()` çağrısından sonra | `modal.modes[i]`, ardından `node.getModeDisplacements(mode, dofs)` ve `beam.computeGlobalModeShape(mode, n)` |

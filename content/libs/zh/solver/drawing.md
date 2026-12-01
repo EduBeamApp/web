@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 这样，显示插图的页面完全不用求解：计算在构建时只做一次。组件这一侧的用法见[嵌入](/zh/plot/embedding#ship-the-drawing-not-the-solver)，数据格式见[绘图模型](/zh/plot/model)。
 
+`ModalSolver` 的振型用 `modelFromSolver(modal, { mode: 0 })` 绘制，并带有质量：参见[振型](/zh/plot/structure-plot#a-vibration-mode)。
+
 颜色、悬停读数、可拖动的荷载等其他一切，见 [@edubeam/plot 文档](/zh/plot/getting-started)。

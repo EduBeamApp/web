@@ -39,6 +39,7 @@ Düzlem bir yapıyı ve sonuçlarını çizer. Kılavuz: [StructurePlot](/tr/plo
 | `fontSize` | `number` | `13`, compact `11.5` | Metin boyutu |
 | `diagramSize` | `number` | `48`, compact `26` | En büyük diyagram ordinatının uzunluğu |
 | `deformedSize` | `number` | `30`, compact `18` | Deforme şekildeki en büyük yer değiştirme |
+| `displacementValues` | `boolean` | `true` | Deforme şeklin en büyük yer değiştirmesini yazar; büyüklüğü anlamsız olan bir [titreşim modu](/tr/plot/structure-plot#a-vibration-mode) için `false` |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Bir sonuç için SI birimi başına sabit piksel; `diagramSize` veya `deformedSize` yerine geçer |
 | `momentOnTensionSide` | `boolean` | `true` | M çekme tarafında; basınç tarafı için `false` |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Değerler dik mi yazılır, yoksa ordinatları boyunca mı döndürülür |

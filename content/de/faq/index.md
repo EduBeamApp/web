@@ -11,7 +11,7 @@ Kurze Antworten, jeweils mit einem Link auf die Seite, die das Thema ausführlic
 
 ### Was ist EduBeam? {#what-is-edubeam}
 
-Ein kostenloses Open-Source-Programm für die lineare statische Berechnung ebener Balken, Rahmen und Fachwerke, gemacht für Studierende, Lehrende sowie Ingenieurinnen und Ingenieure, die sofortige Rückmeldung wollen. Es läuft im Browser. Die [Einführung](/de/guide/introduction) zeigt, was es kann und was nicht.
+Ein kostenloses Open-Source-Programm für die lineare statische Berechnung ebener Balken, Rahmen und Fachwerke und für ihre Eigenfrequenzen und Eigenformen, gemacht für Studierende, Lehrende sowie Ingenieurinnen und Ingenieure, die sofortige Rückmeldung wollen. Es läuft im Browser. Die [Einführung](/de/guide/introduction) zeigt, was es kann und was nicht.
 
 ### Ist es wirklich kostenlos? Brauche ich ein Konto? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Für ein Lager setzen Sie mit der Maus einen Knoten auf den Balken (die Schaltfl
 
 ### Kann ich Eigengewicht ansetzen? {#can-i-apply-self-weight}
 
-Nicht automatisch: Die Dichte des Materials geht in die statische Berechnung nicht ein. Setzen Sie das Eigengewicht als Gleichlast $f_z = \rho g A$ an, für einen IPE 200 zum Beispiel $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, also 0,22 kN/m.
+Nicht automatisch: Die Dichte des Materials geht in die statische Berechnung nicht ein. Setzen Sie das Eigengewicht als Gleichlast $f_z = \rho g A$ an, für einen IPE 200 zum Beispiel $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, also 0,22 kN/m. Für die [Modalanalyse](/de/essentials/modal-analysis#what-a-mass-means) setzen Sie die Eigenmasse des Stabs auf dieselbe Weise an, als Elementmasse $\rho A = 22{,}4$ kg/m.
 
 ### Kann ich schräge Lager modellieren? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam verwendet Timoshenko-Balkenelemente; eine Durchbiegung enthält also die
 
 ### Wie genau sind die Ergebnisse? Brauche ich mehr Elemente? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-In der linearen Statik ist das Balkenelement für jede Lastart, die EduBeam anbietet, exakt. Ein Element je Stab genügt also, und es gibt kein Netz zu verfeinern. Zusätzliche Knoten brauchen Sie nur dort, wo Sie ein Lager, ein Gelenk, einen Querschnittswechsel, eine Knotenlast oder eine abzulesende Verschiebung haben. Siehe [Genauigkeit](/de/essentials/results#precision-and-accuracy).
+In der linearen Statik ist das Balkenelement für jede Lastart, die EduBeam anbietet, exakt. Ein Element je Stab genügt also, und es gibt kein Netz zu verfeinern. Zusätzliche Knoten brauchen Sie nur dort, wo Sie ein Lager, ein Gelenk, einen Querschnittswechsel, eine Knotenlast oder eine abzulesende Verschiebung haben. Siehe [Genauigkeit](/de/essentials/results#precision-and-accuracy). Die [Modalanalyse](/de/essentials/modal-analysis#divide-members) ist die Ausnahme: Bei einer Masse entlang eines Stabs beschreiben mehr Elemente die höheren Eigenformen besser.
 
 ### Wie berechnet EduBeam die Ergebnisse? {#how-does-edubeam-compute-the-results}
 

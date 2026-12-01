@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Obciążenie termiczne",
         "blurb": "Belka swobodnie podparta o rozpiętości 8 m z równomiernym i nierównomiernym obciążeniem termicznym."
+      },
+      "massOnCantilever": {
+        "title": "Masa na wsporniku",
+        "blurb": "Masa 500 kg na lekkim wsporniku 3 m: jedna postać poprzeczna do sprawdzenia ręcznie, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Rama dwukondygnacyjna",
+        "blurb": "Sztywne stropy po 4 t na podatnych słupach: w 1. postaci kondygnacje drgają razem, w 2. przeciwnie."
+      },
+      "beamOwnMass": {
+        "title": "Belka z masą własną",
+        "blurb": "Belka swobodnie podparta 6 m o masie 50 kg/m: jej postacie to półfale sinusoidy, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Jednostki SI lub amerykańskie, oś z w dół albo podręcznikowa oś y w górę."
         }
       }
+    },
+    "modal": {
+      "title": "Częstotliwości i postacie drgań własnych",
+      "lede": "Przełącz analizę ze statyki liniowej na modalną, a ten sam model poda swoje częstotliwości i postacie drgań własnych. Zamiast obciążeń podajesz mu masy.",
+      "items": {
+        "masses": {
+          "title": "Masy umieszczane jak obciążenia",
+          "body": "Masa węzłowa w kg w węźle, masa elementu w kg/m wzdłuż elementu, umieszczane narzędziem obciążeń albo z menu węzła lub elementu. Gęstość materiału nie jest używana, więc to Ty decydujesz, co ma masę."
+        },
+        "modes": {
+          "title": "Kolejne postacie drgań",
+          "body": "Pasek postaci podaje dla każdej postaci częstotliwość f, okres T i częstość kołową ω. Przechodź między postaciami od najniższej i animuj tę, która jest pokazana."
+        },
+        "results": {
+          "title": "W tabelach i w sprawozdaniu",
+          "body": "Zakładka Wyniki wymienia wszystkie postacie i ich kształt w węzłach. Sprawozdanie drukuje model z masami i najwyżej sześć postaci."
+        }
+      },
+      "link": "Jak działa analiza modalna",
+      "examplesLink": "Trzy przykłady drgań",
+      "modeOf": "Postać {n} z {count}",
+      "prevMode": "Poprzednia postać",
+      "nextMode": "Następna postać",
+      "caption": "Rama dwukondygnacyjna z aplikacji, rozwiązana na tej stronie: stropy po 4 t na podatnych słupach."
     },
     "heritage": {
       "title": "Otwarte oprogramowanie wyrosłe z dydaktyki",

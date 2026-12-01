@@ -1,5 +1,5 @@
 ---
-description: "Sechs berechnete Träger, Rahmen und Fachwerke, die sich mit einem Klick in EduBeam öffnen, jeweils mit Übungen, Hinweisen und Lösungen für Ihre Handrechnung."
+description: "Neun berechnete Träger, Rahmen und Fachwerke, sechs statische und drei schwingende, die sich mit einem Klick in EduBeam öffnen, jeweils mit Übungen, Hinweisen und Lösungen für Ihre Handrechnung."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Jede Kachel unten ist ein interaktives, fertig berechnetes Modell. Ein Klick öf
 
 Dieselben Modelle finden Sie in der App unter **☰ → Beispiele**, und [run.edubeam.app/?panel=examples&lang=de](https://run.edubeam.app/?panel=examples&lang=de){target="_blank"} öffnet diese Galerie direkt.
 
-::callout{type="info" title="Ein Stabtyp für alle sechs"}
-Alle Beispiele verwenden denselben Stahlstab: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (also $EI = 17\,548$ kNm²), eine Querschnittsfläche von $1\ \text{m}^2$ und eine so große Schubsteifigkeit, dass Längs- und Schubverformung vernachlässigbar sind. Die Lehrbuchformeln für schlanke Träger stimmen deshalb in jeder angezeigten Stelle mit der App überein. Die Querschnittshöhe beträgt $1$ m; sie spielt nur bei der Temperaturlast eine Rolle.
+::callout{type="info" title="Ein Stabtyp für alle"}
+Alle Beispiele verwenden denselben Stahlstab: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (also $EI = 17\,548$ kNm²), eine Querschnittsfläche von $1\ \text{m}^2$ und eine so große Schubsteifigkeit, dass Längs- und Schubverformung vernachlässigbar sind. Die Lehrbuchformeln für schlanke Träger stimmen deshalb in jeder angezeigten Stelle mit der App überein. Die Querschnittshöhe beträgt $1$ m; sie spielt nur bei der Temperaturlast eine Rolle. Nur die Decken des zweigeschossigen Rahmens sind hundertmal biegesteifer, und die Schwingungsbeispiele erhalten ihre Masse allein aus den Massen, die auf ihnen sitzen: Die Dichte des Materials wird nicht verwendet.
 ::
 
 ## Übungsvorschläge {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Ein statisch bestimmter Träger kann sich frei ausdehnen und verbiegen, es entstehen also keine Schnittgrößen. B gleitet um $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm nach außen. Die kältere Unterseite verkürzt sich, deshalb wölbt sich der Träger mit der Krümmung $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m nach oben: Die Enden verdrehen sich um $\kappa L/2 = 0{,}48$ mrad, und die Feldmitte hebt sich um $\kappa L^2/8 = 0{,}96$ mm.
 - Mit beiden Enden in x-Richtung gehalten: $N = -EA\alpha\Delta T_c = -50\,400$ kN, Druck. Der große Betrag rührt von der Platzhalterfläche von 1 m² her; ein IPE 200 mit 28,48 cm² hätte 143,5 kN aufzunehmen.
 - Mit beiden Enden eingespannt: ein konstantes Moment $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm über den ganzen Träger.
+::
+
+## Schwingungen {#vibration}
+
+Die letzten drei Beispiele öffnen sich in der [Modalanalyse](/de/essentials/modal-analysis): Statt Lasten tragen sie Massen, und die Leiste der Eigenformen unter der Zeichnung gibt für jede Eigenform die Frequenz $f$, die Periode $T$ und die Kreisfrequenz $\omega$ an. Ihre Lösungen sind Frequenzen; prüfen Sie sie also in der Leiste der Eigenformen oder im Reiter *Ergebnisse*.
+
+### Masse am Kragträger {#exercise-mass-on-a-cantilever}
+
+Ein Kragträger von 3 m Länge, bei A eingespannt, mit einer Masse von 500 kg an seinem freien Ende B. Der Träger selbst hat keine Masse.
+
+::model-figure{caption="Eingespannt bei A, 500 kg in B: die 1. Eigenform"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Bestimmen Sie die Steifigkeit am Trägerende, also die Kraft, die es um 1 m durchbiegt, und dann $\omega$, $f$ und $T$ der auf und ab schwingenden Masse. Vergleichen Sie sie mit Eigenform 1.
+2. Verdoppeln Sie die Masse auf 1000 kg. Wie stark ändert sich die Frequenz?
+3. Wieder mit 500 kg: Machen Sie den Kragträger 6 m lang, indem Sie B ziehen oder sein x im Reiter *Knoten* ändern.
+
+**Achten Sie auf** Eigenform 2 bei einer viel höheren Frequenz: Was tut die Masse dort, und welche Steifigkeit hält sie?
+
+::callout{type="details" title="Lösungen"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, also $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz und $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: Die doppelte Masse ergibt $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: Die doppelte Länge ergibt $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- Eigenform 2 bewegt die Masse entlang des Trägers, wogegen nur die Dehnsteifigkeit $EA/L = 7 \cdot 10^7$ kN/m wirkt: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, weit über der Biegeeigenform.
+::
+
+### Zweigeschossiger Rahmen {#exercise-two-storey-shear-frame}
+
+Zwei Geschosse, jedes 3 m hoch und 5 m breit, auf Stützen, die bei A und B eingespannt sind. Die Decken sind hundertmal biegesteifer als die Stützen und tragen je 4 t, 2000 kg an jedem Ende.
+
+::model-figure{caption="Decken von 4 t auf nachgiebigen Stützen: die 1. Eigenform, beide Geschosse schwingen in dieselbe Richtung"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Betrachten Sie die Decken als starr: Jedes Geschoss ist dann eine Feder der Steifigkeit $k = 2 \cdot 12EI/h^3$, mit zwei beidseitig eingespannten Stützen, und jede Decke eine Masse $m$. Stellen Sie die beiden Bewegungsgleichungen auf und bestimmen Sie $f_1$ und $f_2$.
+2. Bestimmen Sie die Eigenformen: Um wie viel bewegt sich die obere Decke je Meter Bewegung der ersten Decke, in jeder Eigenform? Vergleichen Sie sie mit den Eigenformen 1 und 2.
+3. Machen Sie die Decken so nachgiebig wie die Stützen: Geben Sie im Reiter *Querschnitte* dem Querschnitt 2 dasselbe $I_y$ wie dem Querschnitt 1.
+
+**Achten Sie auf** die beiden Eigenformen: In der ersten schwingen beide Decken in dieselbe Richtung, in der zweiten gegeneinander. Die sechs Eigenformen darüber, bei Hunderten von Hertz, dehnen die Stützen und Decken in Längsrichtung.
+
+::callout{type="details" title="Lösungen"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m und $m = 4000$ kg. Die Gleichungen $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ und $m\ddot{x}_2 - kx_1 + kx_2 = 0$ ergeben $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, also $f_1 = 6{,}142$ Hz und $f_2 = 16{,}08$ Hz. Die App liefert 6,087 und 16,03 Hz, etwas weniger, weil die Decken steif, aber nicht starr sind.
+- Die obere Decke bewegt sich in Eigenform 1 um das $x_2/x_1 = 1{,}618$-Fache der ersten Decke (die App 1,630) und in Eigenform 2 um das $-0{,}618$-Fache (die App $-0{,}613$).
+- Mit nachgiebigen Decken verdrehen sich die Stützenköpfe, und die Geschosse sind viel weicher: 3,922 Hz und 13,66 Hz. Das Modell des Schubrahmens gilt nicht mehr.
+::
+
+### Träger mit Eigenmasse {#exercise-beam-with-its-own-mass}
+
+Ein Einfeldträger von 6 m, dessen Masse seine eigene ist, 50 kg/m, verteilt auf drei Elemente von 2 m.
+
+::model-figure{caption="Einfeldträger, 50 kg/m: die 1. Eigenform, eine Sinushalbwelle"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Bestimmen Sie die ersten drei Eigenfrequenzen von Hand, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Vergleichen Sie sie mit den Eigenformen 1 bis 3. Welche Eigenform beschreibt das Modell gut, welche nicht?
+3. Teilen Sie jedes Element in zwei: Klick darauf → **In der Mitte teilen**. Beide Hälften behalten die 50 kg/m. Vergleichen Sie erneut.
+
+**Achten Sie auf** die Eigenformen: eine, zwei und drei Sinushalbwellen, die höheren mit immer weniger Elementen je Welle gezeichnet.
+
+::callout{type="details" title="Lösungen"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, also $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz und $f_3 = 9f_1 = 232{,}6$ Hz.
+- Drei Elemente: 25,87 Hz, 104,6 Hz und 258,2 Hz. Die erste Eigenform liegt innerhalb von 0,1 %, die zweite 1 % zu hoch, die dritte 11 %: Mit drei Elementen für drei Halbwellen kann eine kubische Form je Element ihr nicht folgen.
+- Sechs Elemente: 25,85 Hz, 103,5 Hz und 233,6 Hz, die dritte jetzt innerhalb von 0,4 %. Eine Masse entlang eines Elements ist, anders als alles in der statischen Berechnung, nicht exakt; das Unterteilen von Stäben lohnt sich also, siehe [Stäbe für höhere Eigenformen unterteilen](/de/essentials/modal-analysis#divide-members).
 ::
 
 ## Durchgerechnete Tutorials {#worked-tutorials}

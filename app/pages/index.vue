@@ -8,7 +8,7 @@ import { SITE_URL } from '~/lib/site-urls'
  * the page's Markdown (`content/<lang>/index.md`) still provides the language's SEO description.
  */
 const route = useRoute()
-const { t, te, locale } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { appUrl } = useDocsNav()
 const { sitePath } = useSitePages()
@@ -156,7 +156,7 @@ const teachingIcons = {
 
     <!-- The modal analysis: natural frequencies and mode shapes, live. Shown in the languages its copy
          is written in; the others get it once it is translated, rather than a block of English. -->
-    <section v-if="te('home.modal.title', locale)" id="modal-analysis" class="border-t border-rule">
+    <section id="modal-analysis" class="border-t border-rule">
       <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
         <div v-reveal class="min-w-0 lg:col-span-5">
           <h2 class="section-title text-balance text-ink">{{ t('home.modal.title') }}</h2>

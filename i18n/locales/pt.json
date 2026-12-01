@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Carga térmica",
         "blurb": "Viga biapoiada de 8 m com carga térmica uniforme e não uniforme."
+      },
+      "massOnCantilever": {
+        "title": "Massa numa consola",
+        "blurb": "Uma massa de 500 kg numa consola leve de 3 m: um modo transversal para verificar à mão, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Pórtico de dois pisos",
+        "blurb": "Lajes rígidas de 4 t sobre pilares flexíveis: no 1.º modo os pisos oscilam juntos, no 2.º em oposição."
+      },
+      "beamOwnMass": {
+        "title": "Viga com massa própria",
+        "blurb": "Viga simplesmente apoiada de 6 m com 50 kg/m: os seus modos são meias ondas senoidais, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Unidades SI ou americanas; eixo z para baixo ou, como nos livros, y para cima."
         }
       }
+    },
+    "modal": {
+      "title": "Frequências naturais e formas modais",
+      "lede": "Mude a análise de Estática linear para Modal, e o mesmo modelo dá as suas frequências naturais e formas modais. Em vez de cargas, você lhe dá massas.",
+      "items": {
+        "masses": {
+          "title": "Massas colocadas como cargas",
+          "body": "Uma massa nodal em kg num nó, uma massa do elemento em kg/m ao longo de um elemento, colocadas com a ferramenta de cargas ou pelo menu de um nó ou de um elemento. A massa específica do material não é usada, então é você quem decide o que tem massa."
+        },
+        "modes": {
+          "title": "Percorra os modos",
+          "body": "A barra de modos dá a frequência f, o período T e a frequência circular ω de cada modo. Percorra os modos, do mais baixo para o mais alto, e anime o que está na tela."
+        },
+        "results": {
+          "title": "Nas tabelas e no relatório",
+          "body": "A aba Resultados lista todos os modos e a sua forma nos nós. O relatório traz o modelo com as suas massas e até seis modos."
+        }
+      },
+      "link": "Como funciona a análise modal",
+      "examplesLink": "Três exemplos de vibração",
+      "modeOf": "Modo {n} de {count}",
+      "prevMode": "Modo anterior",
+      "nextMode": "Próximo modo",
+      "caption": "O pórtico de dois pavimentos dos exemplos do aplicativo, resolvido nesta página: pavimentos de 4 t sobre pilares flexíveis."
     },
     "heritage": {
       "title": "Código aberto, com raízes na sala de aula",

@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Сторінка, що показує рисунок, тоді нічого не розраховує: роботу виконано один раз, під час збирання. Сторінка [Вбудовування](/uk/plot/embedding#ship-the-drawing-not-the-solver) показує бік компонента, а [Модель рисунка](/uk/plot/model) — формат даних.
 
+Форма коливань `ModalSolver` малюється з `modelFromSolver(modal, { mode: 0 })` разом із масами: див. [Форма коливань](/uk/plot/structure-plot#a-vibration-mode).
+
 Усе інше, від кольорів до значень під курсором і навантажень, які можна перетягувати, описано в [документації @edubeam/plot](/uk/plot/getting-started).

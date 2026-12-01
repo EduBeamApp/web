@@ -34,7 +34,7 @@ Biblioteki europejskie i amerykańskie albo dowolny wielokąt, który narysujes
 Wykresy **N**, **V** i **M**, postać odkształcona, reakcje, przemieszczenia węzłów, siły przywęzłowe i macierze sztywności elementów.
 :::
 :::card{title="Analiza" icon="lucide:calculator" to="/pl/elements/analysis"}
-Statyka liniowa, dokładna dla modelu liniowego: nie ma siatki do zagęszczania. Gdy konstrukcja jest mechanizmem, EduBeam wyjaśnia dlaczego i animuje jej ruch.
+Statyka liniowa, dokładna dla modelu liniowego: nie ma siatki do zagęszczania. Gdy konstrukcja jest mechanizmem, EduBeam wyjaśnia dlaczego i animuje jej ruch. [Analiza modalna](/pl/essentials/modal-analysis) wyznacza częstotliwości i postacie drgań własnych.
 :::
 :::card{title="Pliki" icon="lucide:folder-open" to="/pl/essentials/import-export"}
 Projekty jako JSON, całe modele jako linki, rysunki jako PNG lub SVG, wyniki jako CSV. Zastąpione modele nie przepadają, a nic nie opuszcza Twojego urządzenia.
@@ -50,7 +50,7 @@ Lepiej znać ograniczenia od początku – oszczędzisz sobie czasu:
 
 ::div{.limits}
 - **Tylko 2D.** Konstrukcja pracuje wyłącznie w swojej płaszczyźnie; ram przestrzennych nie zamodelujesz.
-- **Tylko statyka liniowa.** Brak efektów drugiego rzędu (P–Δ), wyboczenia, dynamiki i plastyczności.
+- **Tylko statyka liniowa i drgania swobodne.** Brak efektów drugiego rzędu (P–Δ), wyboczenia, odpowiedzi na obciążenia zmienne w czasie i plastyczności.
 - **Jeden przypadek obciążenia.** Nie ma kombinacji ani obwiedni: każdy przypadek zapisz jako osobny plik lub link.
 - **Brak ciężaru własnego.** Przyłóż go jako obciążenie liniowe.
 - **Brak wymiarowania.** EduBeam podaje siły przekrojowe i przemieszczenia; sprawdzenie nośności według norm należy do Ciebie.

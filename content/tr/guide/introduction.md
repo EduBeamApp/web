@@ -34,7 +34,7 @@ Avrupa ve ABD kesit kütüphaneleri ya da kendi çizdiğiniz herhangi bir çokge
 **N**, **V** ve **M** diyagramları, deforme şekil, mesnet tepkileri, düğüm yer değiştirmeleri, çubuk uç kuvvetleri ve eleman rijitlik matrisleri.
 :::
 :::card{title="Analiz" icon="lucide:calculator" to="/tr/elements/analysis"}
-Doğrusal statik analiz; doğrusal model için kesin sonuç verir, sıklaştırılacak bir ağ yoktur. Bir yapı ayakta duramıyorsa EduBeam bunun nedenini açıklar ve yapının hareketini animasyonla gösterir.
+Doğrusal statik analiz; doğrusal model için kesin sonuç verir, sıklaştırılacak bir ağ yoktur. Bir yapı ayakta duramıyorsa EduBeam bunun nedenini açıklar ve yapının hareketini animasyonla gösterir. [Modal analiz](/tr/essentials/modal-analysis) doğal frekansları ve mod şekillerini bulur.
 :::
 :::card{title="Dosyalar" icon="lucide:folder-open" to="/tr/essentials/import-export"}
 Projeler JSON, bütün modeller bağlantı, çizimler PNG veya SVG, sonuçlar CSV olarak. Başka bir model açtığınızda önceki model saklanır; hiçbir veri cihazınızdan çıkmaz.
@@ -50,7 +50,7 @@ Sınırları baştan bilmek zaman kazandırır:
 
 ::div{.limits}
 - **Yalnızca 2B.** Düzlem dışı davranış yok, 3B çerçeve yok.
-- **Yalnızca doğrusal statik.** İkinci mertebe (P–Δ) etkileri, burkulma, dinamik analiz ve plastisite yok.
+- **Yalnızca doğrusal statik ve serbest titreşim.** İkinci mertebe (P–Δ) etkileri, burkulma, zamanla değişen yüklere karşı davranış ve plastisite yok.
 - **Tek yükleme durumu.** Yük kombinasyonu ve zarf yok: her durumu ayrı bir dosya ya da bağlantı olarak kaydedin.
 - **Zati ağırlık yok.** Yayılı yük olarak uygulayın.
 - **Boyutlandırma kontrolü yok.** EduBeam iç kuvvetleri ve yer değiştirmeleri verir; yönetmelik kontrolleri size kalır.

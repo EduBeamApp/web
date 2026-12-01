@@ -11,7 +11,7 @@ Krótkie odpowiedzi, każda z linkiem do strony, która omawia temat w całoś
 
 ### Czym jest EduBeam? {#what-is-edubeam}
 
-To darmowa, otwartoźródłowa aplikacja do liniowej analizy statycznej płaskich belek, ram i kratownic, przeznaczona dla studentów, prowadzących zajęcia i inżynierów, którzy chcą od razu widzieć wyniki. Działa w przeglądarce. [Wprowadzenie](/pl/guide/introduction) opisuje, co potrafi, a czego nie.
+To darmowa, otwartoźródłowa aplikacja do liniowej analizy statycznej płaskich belek, ram i kratownic oraz do wyznaczania ich częstotliwości i postaci drgań własnych, przeznaczona dla studentów, prowadzących zajęcia i inżynierów, którzy chcą od razu widzieć wyniki. Działa w przeglądarce. [Wprowadzenie](/pl/guide/introduction) opisuje, co potrafi, a czego nie.
 
 ### Czy naprawdę jest darmowy? Czy potrzebuję konta? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Aby dodać podporę, wstaw węzeł na belce myszą (przycisk **Dodaj węzeł** z
 
 ### Czy można przyłożyć ciężar własny? {#can-i-apply-self-weight}
 
-Nie automatycznie: EduBeam nie wykorzystuje gęstości materiału w analizie statycznej. Dodaj ciężar własny jako obciążenie równomiernie rozłożone $f_z = \rho g A$, np. dla IPE 200 $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, czyli 0,22 kN/m.
+Nie automatycznie: EduBeam nie wykorzystuje gęstości materiału w analizie statycznej. Dodaj ciężar własny jako obciążenie równomiernie rozłożone $f_z = \rho g A$, np. dla IPE 200 $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, czyli 0,22 kN/m. W [analizie modalnej](/pl/essentials/modal-analysis#what-a-mass-means) dodaj masę własną pręta w ten sam sposób, jako masę elementu $\rho A = 22{,}4$ kg/m.
 
 ### Czy można modelować podpory ukośne? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam używa elementów belkowych Timoszenki, więc ugięcie obejmuje odkszta�
 
 ### Jak dokładne są wyniki? Czy potrzebuję więcej elementów? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-W statyce liniowej element belkowy jest dokładny dla każdego typu obciążenia dostępnego w EduBeamie, więc jeden element na pręt wystarczy i nie ma siatki do zagęszczania. Dodawaj węzły tylko tam, gdzie potrzebujesz podpory, przegubu, zmiany przekroju, obciążenia węzłowego albo przemieszczenia do odczytu. Zobacz [Precyzja i dokładność](/pl/essentials/results#precision-and-accuracy).
+W statyce liniowej element belkowy jest dokładny dla każdego typu obciążenia dostępnego w EduBeamie, więc jeden element na pręt wystarczy i nie ma siatki do zagęszczania. Dodawaj węzły tylko tam, gdzie potrzebujesz podpory, przegubu, zmiany przekroju, obciążenia węzłowego albo przemieszczenia do odczytu. Zobacz [Precyzja i dokładność](/pl/essentials/results#precision-and-accuracy). Wyjątkiem jest [analiza modalna](/pl/essentials/modal-analysis#divide-members): przy masie rozłożonej wzdłuż pręta więcej elementów lepiej opisuje wyższe postacie.
 
 ### Jak EduBeam oblicza wyniki? {#how-does-edubeam-compute-the-results}
 

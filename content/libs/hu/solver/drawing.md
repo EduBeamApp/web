@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Az ábrát megjelenítő oldal így semmit sem old meg: a számítás egyszer, buildeléskor fut le. A [Beágyazás](/hu/plot/embedding#ship-the-drawing-not-the-solver) oldal a komponens oldalát mutatja be, az [A rajz modellje](/hu/plot/model) című oldal pedig az adatformátumot.
 
+Egy `ModalSolver` rezgésalakja a `modelFromSolver(modal, { mode: 0 })` hívással rajzolható meg, a tömegekkel együtt: lásd [Rezgésalak](/hu/plot/structure-plot#a-vibration-mode).
+
 Minden más, a színektől az egérmutató alatti értékkiolvasáson át a húzható terhekig, az [@edubeam/plot dokumentációjában](/hu/plot/getting-started) található.

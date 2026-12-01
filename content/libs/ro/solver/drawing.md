@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 O pagină care afișează figura nu mai calculează nimic: munca se face o singură dată, la build. [Integrare](/ro/plot/embedding#ship-the-drawing-not-the-solver) arată partea de componentă, iar [Modelul desenului](/ro/plot/model) descrie formatul.
 
+Forma proprie a unui `ModalSolver` se desenează din `modelFromSolver(modal, { mode: 0 })`, împreună cu masele: vezi [Un mod propriu de vibrație](/ro/plot/structure-plot#a-vibration-mode).
+
 Tot restul, de la culori la valorile afișate la cursor și la încărcările care pot fi trase, se găsește în [documentația @edubeam/plot](/ro/plot/getting-started).

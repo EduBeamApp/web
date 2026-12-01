@@ -39,13 +39,13 @@ Une figure se compose de couches, peintes dans un ordre fixe, quel que soit l’
 | --- | --- |
 | `members` | les barres, avec les rotules sous forme de petits cercles |
 | `supports` | un symbole pour chaque appui, tourné pour les appuis inclinés |
-| `loads` | les charges nodales et les charges sur barre, les charges thermiques et les tassements, avec leurs valeurs |
+| `loads` | les charges nodales et les charges sur barre, les charges thermiques et les tassements, avec leurs valeurs ; et les masses, une boule sur un nœud et une rangée de points le long d’une barre |
 | `reactions` | les réactions d’appui, en flèches droites et courbes avec leurs valeurs ; ou, avec `reactionLabels: 'names'`, en [inconnues nommées](#reactions-as-unknowns) d’un exercice |
 | `nodes` | chaque nœud sous forme de petit cercle |
 | `nodeLabels` | les noms des nœuds |
 | `dimensions` | des cotes en chaîne, comme dans un énoncé d’exercice : chaque intervalle entre nœuds et charges ponctuelles sous la structure, chaque étage à sa droite, et la cote totale sur une seconde ligne |
 | `N`, `V`, `M` | les diagrammes de l’effort normal, de l’effort tranchant et du moment fléchissant |
-| `w` | la déformée |
+| `w` | la déformée, ou la déformée d’un mode de vibration |
 
 Si vous omettez `layers`, la figure dessine les barres, les appuis, les charges et les réactions, plus un résultat choisi selon la structure : `M` pour les poutres et les portiques, `N` pour un treillis, et `w` lorsqu’aucune barre n’est sollicitée, comme pour une poutre libre de se dilater sous une charge thermique.
 
@@ -108,6 +108,47 @@ Les noms n’ont pas besoin de résultats : un modèle non calculé peut être 
 ```
 
 La [galerie d’exemples](/fr/examples/) de ce site est dessinée ainsi.
+
+## Un mode de vibration {#a-vibration-mode}
+
+Un `ModalSolver` de @edubeam/fem donne les fréquences propres et les déformées modales. La prop `solver` dessine ses masses, mais pas un mode : lisez le mode dans un [modèle de dessin](/fr/plot/model#a-vibration-mode) avec `modelFromSolver(modal, { mode })` et passez-le comme `model`. La grandeur d’un mode est arbitraire : omettez son plus grand déplacement avec `:displacement-values="false"` :
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // le mode le plus bas
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Une masse de 500 kg sur une console de 3 m, son premier mode : f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+La fréquence ne fait pas partie de la figure : écrivez-la dans la légende ou le titre. [Vibrations propres](/fr/solver/vibration) construit et lit des modèles modaux.
 
 ## Taille {#size}
 

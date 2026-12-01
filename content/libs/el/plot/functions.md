@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Βάφει το φόντο με το `paper`· το `false` το αφήνει διάφανο |
 | `title` | κανένα | Γράφεται ως `<title>` του SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | κανένα | Επίπεδα, στυλ ετικετών και στυλ ετικετών αντιδράσεων για τα οποία κρατιέται χώρος εκτός από όσα σχεδιάζονται, ώστε τα αρχεία ενός σταδιακού σχήματος να ευθυγραμμίζονται: [Σταδιακό σχήμα στο Beamer](/el/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | όπως στο `StructurePlot` | Την ίδια σημασία με τα props του component |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | όπως στο `StructurePlot` | Την ίδια σημασία με τα props του component |
 
 Τα `PRINT_COLORS` είναι τα χρώματα της εφαρμογής EduBeam σε λευκό φόντο: μελάνι `#16182b`, αξονική δύναμη `#2222ff`, τέμνουσα δύναμη `#00af00`, καμπτική ροπή `#ff2222`, φορτία `#ff8700`, αντιδράσεις `#a020f0`. Κάθε ετικέτα γράφεται δύο φορές, με ένα περίγραμμα στο χρώμα του φόντου κάτω από το κείμενο, επειδή δεν υποστηρίζουν όλα τα προγράμματα SVG το `paint-order`, και ένας δείκτης, όπως στα ονόματα αντιδράσεων *A<sub>x</sub>*, είναι ένα `tspan` με απλούς αριθμούς που τους διαβάζουν σωστά το Word και το Inkscape. Χωρίς `reserve`, ένα αρχείο προσαρμόζεται στα επίπεδα που σχεδιάζει.
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 Η σελίδα [Ασκήσεις και διαγωνίσματα](/el/plot/exercises#figures-for-latex-and-word) γράφει ένα αρχείο για την άσκηση και τις λύσεις κάθε φοιτητή.
 
-## Από έναν επιλυτή {#a-standalone-svg-file}
+## Από έναν επιλυτή {#from-a-solver}
 
 | Εξαγωγή | Υπογραφή | Τι κάνει |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Μετατρέπει έναν επιλυτή στο απλό [μοντέλο σχήματος](/el/plot/model)· αποτελέσματα μόνο για επιλυμένη περίπτωση φόρτισης |
-| `FromSolverOptions` | τύπος | `{ loadCase?: number }`, δείκτης στο `solver.loadCases` |
+| `FromSolverOptions` | τύπος | `{ loadCase?: number; mode?: number }`: δείκτης στο `solver.loadCases`, και για επιλυμένο `ModalSolver` δείκτης στο `solver.modes`, του οποίου το σχήμα φέρουν τότε τα αποτελέσματα: [Μια ιδιομορφή](/el/plot/model#a-vibration-mode) |
 
 ## Τμηματικά πολυώνυμα {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `formatNumber` | `(value, format?) => string` | Ο αριθμός με πραγματικό σύμβολο μείον, ποτέ −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: μια τιμή SI σε μια μονάδα, με στενό αδιάσπαστο κενό |
 
-Μια `Unit` είναι `{ symbol, scale }`, όπου τιμή εμφάνισης = τιμή SI × `scale`. Οι `Units` έχουν μία για κάθε `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` και `temperature`.
+Μια `Unit` είναι `{ symbol, scale }`, όπου τιμή εμφάνισης = τιμή SI × `scale`. Οι `Units` έχουν μία για κάθε `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, και από την 0.4.0 `mass` και `massPerLength`, kg και kg/m τόσο στο `KN_UNITS` όσο και στο `SI_UNITS`. Ένα αντικείμενο `Units` που γράφετε πλήρως χρειάζεται και τις δύο μονάδες μάζας· η `resolveUnits` τις συμπληρώνει.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

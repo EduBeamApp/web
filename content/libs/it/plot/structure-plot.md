@@ -39,13 +39,13 @@ Una figura è composta da livelli, disegnati in un ordine fisso, qualunque sia l
 | --- | --- |
 | `members` | le aste, con le cerniere come piccoli cerchi |
 | `supports` | un simbolo per ogni vincolo, ruotato per quelli inclinati |
-| `loads` | carichi nodali e sulle aste, carichi termici e cedimenti, con i loro valori |
+| `loads` | carichi nodali e sulle aste, carichi termici e cedimenti, con i loro valori; e le masse, una sfera su un nodo e una fila di punti lungo un’asta |
 | `reactions` | le reazioni, come frecce e frecce curve con i loro valori; oppure, con `reactionLabels: 'names'`, come [incognite con nome](#reactions-as-unknowns) di un esercizio |
 | `nodes` | ogni nodo come un piccolo cerchio |
 | `nodeLabels` | le etichette dei nodi |
 | `dimensions` | quote in serie, come le riporta il testo di un esercizio: ogni tratto tra nodi e carichi concentrati sotto la struttura, ogni piano alla sua destra e la dimensione complessiva su una seconda linea |
 | `N`, `V`, `M` | i diagrammi dello sforzo normale, del taglio e del momento flettente |
-| `w` | la deformata |
+| `w` | la deformata, oppure la forma di un modo di vibrare |
 
 Se ometti `layers`, la figura disegna aste, vincoli, carichi e reazioni, più un risultato scelto in base alla struttura: `M` per travi e telai, `N` per una travatura reticolare e `w` quando nulla è sollecitato, come in una trave libera di dilatarsi sotto un carico termico.
 
@@ -98,6 +98,47 @@ Il testo di un esercizio chiede le reazioni, quindi deve mostrarle senza i loro 
 ![In alto, una trave incastrata-appoggiata come testo di esercizio: incastro in A, carrello in B, 40 kN in mezzeria, quote in serie di 3 m e 3 m con 6 m complessivi, e le reazioni disegnate come frecce con nome A_x, A_z, M_A e B_z. In basso, la stessa trave con le etichette predefinite delle reazioni: 27,5 e 12,5 verso l’alto, un momento d’incastro di 45 e il momento flettente da −45 all’incastro a 37,5 sotto il carico](/screenshots/it/p4-plot-reaction-names.webp){.shot-lg}
 
 I nomi non richiedono risultati, quindi anche un modello non risolto può essere disegnato come testo di un esercizio. Lascia `reactionLabels` a `'values'` per le soluzioni. Nomi e valori occupano spazi diversi (una reazione orizzontale nulla ha un nome nel testo ma nessuna freccia nella soluzione), quindi una figura che passa dagli uni agli altri dovrebbe lasciare spazio a entrambi con `:reserve-reaction-labels="['names', 'values']"`: il disegno resta fermo e cambiano solo le etichette. Il riquadro dell’esercizio in [Esercizi e compiti](/it/plot/exercises#the-exercise-in-a-page) passa dagli uni agli altri con una prop `answers`, come fanno gli [Esercizi di statica](/it/practice) di questo sito quando lo studente chiede la soluzione.
+
+## Un modo di vibrare {#a-vibration-mode}
+
+Un `ModalSolver` di @edubeam/fem fornisce frequenze proprie e forme modali. La prop `solver` ne disegna le masse, ma non un modo: leggi il modo in un [modello di disegno](/it/plot/model#a-vibration-mode) con `modelFromSolver(modal, { mode })` e passalo come `model`. L’ampiezza di un modo è arbitraria, quindi ometti il suo spostamento massimo con `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // il modo più basso
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Una massa di 500 kg su una mensola di 3 m, il suo primo modo: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+La frequenza non fa parte del disegno: scrivila nella didascalia o nel titolo. [Vibrazioni libere](/it/solver/vibration) costruisce e legge modelli modali.
 
 ## Miniature {#thumbnails}
 

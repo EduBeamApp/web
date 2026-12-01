@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Заливає тло кольором `paper`; `false` залишає його прозорим |
 | `title` | немає | Записується як `<title>` SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | немає | Шари, стилі підписів і стилі підписів реакцій, для яких треба залишити місце, крім намальованих, щоб файли поетапного рисунка збігалися: [Поетапний рисунок у Beamer](/uk/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | як у `StructurePlot` | Те саме значення, що й однойменні пропси компонента |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | як у `StructurePlot` | Те саме значення, що й однойменні пропси компонента |
 
 `PRINT_COLORS` — це кольори застосунку EduBeam на білому тлі: основний колір `#16182b`, поздовжня сила `#2222ff`, поперечна сила `#00af00`, згинальний момент `#ff2222`, навантаження `#ff8700`, реакції `#a020f0`. Кожен підпис записано двічі (під текстом лежить його ореол кольору тла), бо не кожна програма для SVG розуміє `paint-order`, а нижній індекс, як у назвах реакцій *A<sub>x</sub>*, — це `tspan` зі звичайними числами, які читають Word та Inkscape. Без `reserve` файл підганяється під шари, які він малює.
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 Як записати файл із вправою та відповідями для кожного студента, показано на сторінці [Вправи та контрольні роботи](/uk/plot/exercises#figures-for-latex-and-word).
 
-## З розв’язувача {#a-standalone-svg-file}
+## З розв’язувача {#from-a-solver}
 
 | Експорт | Сигнатура | Що робить |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Зчитує розв’язувач у звичайну [модель рисунка](/uk/plot/model); результати — лише для розрахованого випадку навантаження |
-| `FromSolverOptions` | тип | `{ loadCase?: number }`, індекс у `solver.loadCases` |
+| `FromSolverOptions` | тип | `{ loadCase?: number; mode?: number }`: індекс у `solver.loadCases`, а для розрахованого `ModalSolver` індекс у `solver.modes`, форму якого тоді несуть результати: [Форма коливань](/uk/plot/model#a-vibration-mode) |
 
 ## Кусково-поліноміальні функції {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `formatNumber` | `(value, format?) => string` | Число зі справжнім знаком мінус, ніколи не −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: значення в СІ, перераховане в одиницю, з вузьким нерозривним пробілом |
 
-`Unit` — це `{ symbol, scale }`, значення для відображення = значення в СІ × `scale`. `Units` містить по одиниці для кожного `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` і `temperature`.
+`Unit` — це `{ symbol, scale }`, значення для відображення = значення в СІ × `scale`. `Units` містить по одиниці для кожного `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, а з версії 0.4.0 також `mass` і `massPerLength`, kg і kg/m як у `KN_UNITS`, так і в `SI_UNITS`. Об’єкт `Units`, який ви записуєте повністю, теж потребує обох одиниць маси; `resolveUnits` їх доповнює.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

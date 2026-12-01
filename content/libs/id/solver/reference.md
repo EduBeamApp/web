@@ -1,6 +1,6 @@
 ---
 title: Referensi API
-description: "Setiap kelas, metode, dan argumen @edubeam/fem 0.3, beserta satuan, nilai bawaan, dan bentuk nilai yang dikembalikannya."
+description: "Setiap kelas, metode, dan argumen @edubeam/fem 0.4, beserta satuan, nilai bawaan, dan bentuk nilai yang dikembalikannya."
 order: 16
 group: Referensi API
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Referensi API {#api-reference}
 
-Semua yang diekspor `@edubeam/fem` 0.3, dikelompokkan menurut kegunaannya. Seluruhnya dalam satuan SI: m, N, N·m, N/m, Pa, K, dan rad. Label (`LabelType`) bertipe `string | number` dan disimpan sebagai string. Metode yang tidak tercantum di sini bersifat internal: metode itu bersifat public di TypeScript hanya karena dipanggil oleh kelas-kelas solver sendiri.
+Semua yang diekspor `@edubeam/fem` 0.4, dikelompokkan menurut kegunaannya. Seluruhnya dalam satuan SI: m, N, N·m, N/m, Pa, K, rad, kg, kg/m, dan Hz. Label (`LabelType`) bertipe `string | number` dan disimpan sebagai string. Metode yang tidak tercantum di sini bersifat internal: metode itu bersifat public di TypeScript hanya karena dipanggil oleh kelas-kelas solver sendiri.
 
 ## Ekspor {#exports}
 
 | Ekspor | Jenis | Bagian |
 | --- | --- | --- |
-| `LinearStaticSolver` | kelas | [Analisis](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | kelas | [Analisis](#analyses) |
 | `Solver` | kelas abstrak | [Analisis](#analyses) |
 | `Domain` | kelas | [Domain](#domain) |
 | `Node` | kelas | [Node](#node) |
@@ -22,7 +22,9 @@ Semua yang diekspor `@edubeam/fem` 0.3, dikelompokkan menurut kegunaannya. Selur
 | `Material`, `CrossSection` | kelas | [Material dan penampang](#materials-and-sections) |
 | `LoadCase` | kelas | [Beban](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | kelas | [Beban](#loads) |
+| `NodalMass`, `BeamMass` | kelas | [Massa](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | tipe | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | tipe | |
 
 ## Analisis {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | `Matrix` mathjs | Matriks kekakuan global yang sudah dirakit, setelah perhitungan |
 | `getNodeDofIDs(label)` | `number[]` | DOF yang dimiliki sebuah joint, setelah perhitungan |
 
-`EigenValueDynamicSolver` ada di kode sumber, tetapi tidak diekspor.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Frekuensi alami dan bentuk mode, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, dari massa di `loadCases[0]`: [Getaran alami](/id/solver/vibration). `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq`, dan `getNodeDofIDs`-nya sama dengan milik `LinearStaticSolver`; tumpuan, sendi, dan penomoran ulang bekerja dengan cara yang sama.
+
+| Properti / metode | Tipe | Keterangan |
+| --- | --- | --- |
+| `solve()` | `void` | Menomori persamaan jika perlu, merakit kekakuan dan massa, mengondensasi DOF tanpa massa, dan mencari semua mode. Memunculkan `RangeError` pada mekanisme yang tidak memikul massa. |
+| `modes` | `Mode[]` | Dari yang terendah, satu per DOF bebas yang bermassa; `[]` tanpa massa atau sebelum perhitungan |
+
+| `Mode` | Satuan | Keterangan |
+| --- | --- | --- |
+| `omega` | rad/s | Frekuensi sudut $\omega$; 0 untuk mekanisme |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; `Infinity` untuk mekanisme |
+| `shape` | `number[]` | Satu nilai per nomor persamaan seperti `lc.r`, DOF yang ditahan 0; diskalakan sehingga $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, komponen terbesarnya positif |
+
+Sisa-sisa nilai eigen dari versi sebelumnya, yang tidak pernah diekspor atau tidak pernah berfungsi, dihapus di 0.4.0: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` dan `eigenVectors`, `Node.getEigenValueUnknowns`, metode `…EigenMode` pada `Beam2D`, dan `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Membuat objek dengan label yang sudah dipakai akan menggantikan objek yang lama.
 | `updateLcs({ locx, locy }?)` | `void` | Memutar sumbu joint: `locx` sumbu x-nya dalam komponen global, `locy` `[0, 1, 0]`. Tanpa argumen, sumbunya dikembalikan ke semula. |
 | `hasLcs()` | `boolean` | Apakah sumbunya diputar |
 | `getUnknowns(lc, dofs)` | `Matrix`, atau `number` untuk satu DOF | Perpindahan (m) dan rotasi (rad), dalam sumbu joint |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Perpindahan dan rotasi sebuah [mode](#modalsolver) di joint, dalam sumbunya |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Reaksi pada DOF yang ditahan, dalam urutan `bcs`: N, N·m. `values` berupa `Matrix` mathjs jika lebih dari satu, array berisi satu elemen jika hanya satu, `[]` untuk joint bebas. Dengan `global` `true` pada joint yang diputar: ketiga DOF dalam sumbu global, `dofs` `[0, 2, 4]`, `values` berupa array dengan 0 di DOF yang tidak ditahan. [Cara membacanya](/id/solver/results#reactions). |
 
 ## Elemen {#elements}
@@ -97,6 +120,8 @@ Balok Timoshenko dengan dua joint di bidang x–z, tiga DOF per joint (`Dx`, `Dz
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: matriks kekakuan lokal 6 × 6, sendi sudah dikondensasi |
 | `computeStiffness()` | `Matrix` | Matriks kekakuan global 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | Bentuk sebuah [mode](#modalsolver) di n + 1 titik, x dan z global |
+| `computeMassMatrix(mu)` | `Matrix` | Matriks massa konsisten 6 × 6 dalam sumbu global untuk `mu` kg/m, sendi sudah dikondensasi |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 Tepat di titik beban terpusat, metode `…At` mengembalikan nilai sesaat sesudahnya. `Element` adalah kelas dasar abstrak dari `Beam2D`; tipe inilah yang dipakai `domain.elements` dan `getElement`.
@@ -108,7 +133,7 @@ Tepat di titik beban terpusat, metode `…At` mengembalikan nilai sesaat sesudah
 | `e` | Pa | 1 | kekakuan |
 | `g` | Pa | 1 | kekakuan geser |
 | `alpha` | 1/K | 1 | beban suhu |
-| `d` | kg/m³ | 1 | tidak dipakai dalam statika |
+| `d` | kg/m³ | 1 | tidak dipakai, termasuk untuk massa |
 
 | `CrossSectionParameters` | Satuan | Bawaan | Dipakai untuk |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Untuk beban batang, `lcs` `true` berarti sumbu lokal (x sepanjang batang, z tega
 | `elementLoadList` | `BeamElementLoad[]` | Beban batang dan beban suhu |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` setelah perhitungan berhasil |
+| `nodalMassList` | `NodalMass[]` | [Massa](#masses) pada joint |
+| `elementMassList` | `BeamMass[]` | [Massa](#masses) di sepanjang batang |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Beban pada satu batang |
 
 Objek beban menyimpan nilainya dalam properti public, yang dapat Anda ubah sebelum menghitung lagi: `values` (dan `lcs`) pada `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad`, dan `BeamTemperatureLoad`; `startValues` dan `endValues` pada `BeamElementTrapezoidalEdgeLoad`; `prescribedValues` pada `PrescribedDisplacement`. Masing-masing memiliki `target`, yaitu label objek tempat beban bekerja.
+
+### Massa {#masses}
+
+Hanya `ModalSolver` yang membacanya; `LinearStaticSolver` mengabaikannya.
+
+| Metode | Mengembalikan | Nilai |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, sama dalam x dan z; tanpa inersia rotasi |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, di sepanjang seluruh batang, dengan matriks massa konsisten |
+
+Keduanya menyimpan `target`, yaitu label, dan `mass`, yang dapat Anda ubah sebelum menghitung lagi.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ Hasil dibaca dari `Beam2D` (gaya dalam, lendutan, gaya ujung) dan dari `Node` (p
 | Bentuk deformasi, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Gaya ujung, N dan N·m | `beam.computeEndForces(lc)` |
 | Gambar semua hasil itu | `StructurePlot` atau `structureSvg` dari [@edubeam/plot](/id/solver/drawing) |
+| Sebuah mode, setelah `ModalSolver.solve()` | `modal.modes[i]`, lalu `node.getModeDisplacements(mode, dofs)` dan `beam.computeGlobalModeShape(mode, n)` |

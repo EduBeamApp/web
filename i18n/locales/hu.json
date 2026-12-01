@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Hőmérsékleti teher",
         "blurb": "8 m-es kéttámaszú tartó egyenletes és egyenlőtlen hőmérsékleti teherrel."
+      },
+      "massOnCantilever": {
+        "title": "Tömeg a konzolon",
+        "blurb": "500 kg tömeg egy könnyű, 3 m-es konzol végén: egy keresztirányú rezgésalak, kézzel ellenőrizhető, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Kétszintes keret",
+        "blurb": "Merev, 4 t-s födémek hajlékony oszlopokon: az 1. rezgésalakban a szintek együtt, a 2.-ban egymással szemben lengenek."
+      },
+      "beamOwnMass": {
+        "title": "Gerenda saját tömeggel",
+        "blurb": "6 m-es kéttámaszú gerenda 50 kg/m tömeggel: rezgésalakjai fél szinuszhullámok, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "SI vagy amerikai mértékegységek, lefelé mutató z vagy tankönyvi, felfelé mutató y tengely."
         }
       }
+    },
+    "modal": {
+      "title": "Sajátfrekvenciák és rezgésalakok",
+      "lede": "Állítsd át a számítást Lineáris statikáról Modálisra, és ugyanaz a modell megadja a sajátfrekvenciáit és rezgésalakjait. Terhek helyett tömegeket adsz meg.",
+      "items": {
+        "masses": {
+          "title": "Tömegek, terhekhez hasonlóan elhelyezve",
+          "body": "Csomóponti tömeg kg-ban egy csomópontra, rúdtömeg kg/m-ben egy elem mentén, a teher eszközzel vagy a csomópont, illetve az elem menüjéből elhelyezve. Az anyag sűrűségét a program nem használja, így te döntöd el, minek van tömege."
+        },
+        "modes": {
+          "title": "Lépkedj a rezgésalakok között",
+          "body": "A rezgésalak-sáv minden rezgésalak f frekvenciáját, T periódusidejét és ω körfrekvenciáját megadja. Lépkedj a rezgésalakok között a legalacsonyabbtól kezdve, és animáld a megjelenítettet."
+        },
+        "results": {
+          "title": "A táblázatokban és a jegyzőkönyvben",
+          "body": "Az Eredmények fül minden rezgésalakot felsorol, az alakjukkal együtt a csomópontokban. A jegyzőkönyv a modellt a tömegeivel és legfeljebb hat rezgésalakot nyomtat ki."
+        }
+      },
+      "link": "Hogyan működik a modális analízis",
+      "examplesLink": "Három rezgési példa",
+      "modeOf": "{n}. rezgésalak / {count}",
+      "prevMode": "Előző rezgésalak",
+      "nextMode": "Következő rezgésalak",
+      "caption": "Az alkalmazás kétszintes kerete, ezen az oldalon kiszámítva: 4 t-s födémek hajlékony oszlopokon."
     },
     "heritage": {
       "title": "Nyílt forráskód, az oktatásban gyökerezve",

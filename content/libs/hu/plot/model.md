@@ -13,13 +13,14 @@ Mindaz, amit az @edubeam/plot rajzol, egy `PlotModel` objektumból származik: e
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // vagy modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // egy ModalSolver legalacsonyabb rezgésalakja
 ```
 
-A `results` csak akkor van jelen, ha a terhelési eset ki van számítva. Nélküle a komponensek csak magát a modellt rajzolják meg, a [`reactionLabels: 'names'`](/hu/plot/structure-plot#reactions-as-unknowns) beállítással azonban az ismeretlen támaszerőket is, így egy ki nem számított modell is lehet feladatlap.
+A `results` csak akkor van jelen, ha a terhelési eset ki van számítva, illetve `mode` megadásakor akkor, ha a modális számítómag rendelkezik az adott rezgésalakkal. Nélküle a komponensek csak magát a modellt rajzolják meg, a [`reactionLabels: 'names'`](/hu/plot/structure-plot#reactions-as-unknowns) beállítással azonban az ismeretlen támaszerőket is, így egy ki nem számított modell is lehet feladatlap.
 
 ## A formátum {#the-format}
 
-Minden érték SI-egységben (m, N, N·m, N/m, K, rad) és a számítómag tengelyrendszerében szerepel: x jobbra, z lefelé, az elfordulás a képernyőn az óramutató járásával ellentétesen pozitív.
+Minden érték SI-egységben (m, N, N·m, N/m, K, rad, kg, kg/m) és a számítómag tengelyrendszerében szerepel: x jobbra, z lefelé, az elfordulás a képernyőn az óramutató járásával ellentétesen pozitív.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Egy teher hétféle lehet, ezeket a `kind` mező különbözteti meg:
+Egy teher kilencféle lehet, ezeket a `kind` mező különbözteti meg:
 
 | `kind` | Mezők | Jelentés |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Egy teher hétféle lehet, ezeket a `kind` mező különbözteti meg:
 | `'pointMoment'` | `member`, `at`, `my` | koncentrált nyomaték a rúdon |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: a hőmérséklet-változás a súlypontban, valamint az alsó és a felső szál különbsége |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | előírt támaszelmozdulás a csomópont tengelyeiben, m és rad |
+| `'nodalMass'` | `node`, `mass` | koncentrált tömeg egy csomópontban, kg, rezgési feladathoz; tömör golyóként rajzolódik |
+| `'memberMass'` | `member`, `mass` | a rúd mentén egyenletesen megoszló tömeg, kg/m; pontsorként rajzolódik |
 
 A `local` értéke `true`, ha a komponensek a rúd lokális x és z tengelye mentén értendők, nem a globális tengelyek mentén.
+
+A tömegek egy @edubeam/fem 0.4 terhelési eset `nodalMassList` és `elementMassList` listájából származnak, amelyeket csak a `ModalSolver` olvas; a `loads` rétegen rajzolódnak, és megtartják a mértékegységüket, kg-ot vagy kg/m-t, akkor is, ha a [`units`](/hu/plot/functions#units-and-numbers) a terheket mértékegység nélküli számként hagyja.
+
+### Rezgésalak {#a-vibration-mode}
+
+A `mode` megadásával, amely egy kiszámított `ModalSolver` `modes` tömbjének indexe (a legalacsonyabbal kezdve), a `results` egy terhelési eset eredményei helyett annak a rezgésalaknak az alakját tartalmazza: `u` és `w` az alak, `N`, `V` és `M` nulla, a `reactions` pedig üres. Az alak léptéke tetszőleges, ezért a `w` réteggel és [`displacementValues: false`](/hu/plot/structure-plot#a-vibration-mode) beállítással rajzold. Nem létező rezgésalak, vagy olyan számítómag, amely nem `ModalSolver`, a modellt `results` nélkül adja.
 
 ## Szakaszonként definiált polinomok {#piecewise-polynomials}
 

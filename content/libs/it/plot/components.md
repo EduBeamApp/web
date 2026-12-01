@@ -39,6 +39,7 @@ Disegna una struttura piana e i suoi risultati. Guida: [StructurePlot](/it/plot/
 | `fontSize` | `number` | `13`, compact `11.5` | Dimensione del testo |
 | `diagramSize` | `number` | `48`, compact `26` | Lunghezza dell’ordinata maggiore di un diagramma |
 | `deformedSize` | `number` | `30`, compact `18` | Spostamento massimo sulla deformata |
+| `displacementValues` | `boolean` | `true` | Scrive lo spostamento massimo della deformata; `false` per un [modo di vibrare](/it/plot/structure-plot#a-vibration-mode), la cui ampiezza non ha significato |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Scala fissa in px per unità SI per un risultato; sostituisce `diagramSize` o `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M dal lato teso; `false` per il lato compresso |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Valori diritti, oppure ruotati lungo la loro ordinata |

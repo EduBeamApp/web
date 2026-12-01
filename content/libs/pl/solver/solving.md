@@ -77,6 +77,6 @@ Każde podwojenie modelu wydłuża czas od sześciu do dziewięciu razy.
 
 Wszystkie zadania, ramy i kratownice z kursu statyki budowli mieszczą się w tym z łatwością. Solver nie jest przeznaczony do modeli z tysiącami prętów.
 
-## Brak innych analiz {#no-other-analyses}
+## Inne analizy {#other-analyses}
 
-Ta wersja rozwiązuje tylko zadania statyki liniowej. Kod źródłowy zawiera solver zagadnienia własnego do wyznaczania częstotliwości drgań własnych, ale nie jest on częścią opublikowanego pakietu: `EigenValueDynamicSolver` nie da się zaimportować z `@edubeam/fem`.
+Oprócz statyki liniowej wersja 0.4.0 wyznacza częstotliwości i postacie drgań własnych za pomocą `ModalSolver`: zob. [Drgania własne](/pl/solver/vibration). Nie ma analizy wyboczeniowej, analizy drugiego rzędu ani analizy w dziedzinie czasu. Nigdy nieeksportowany `EigenValueDynamicSolver` z wcześniejszych wersji kodu źródłowego zniknął razem z tym, co po nim zostało w `LoadCase`, `Node` i `Beam2D`.

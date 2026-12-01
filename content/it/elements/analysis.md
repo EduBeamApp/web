@@ -1,5 +1,5 @@
 ---
-description: "Metodo diretto della rigidezza in EduBeam, svolto a mano su una trave incastrata-appoggiata: numerazione dei GdL, assemblaggio, vincoli, reazioni e risultati."
+description: "Metodo diretto della rigidezza in EduBeam, svolto a mano su una trave incastrata-appoggiata: numerazione dei GdL, assemblaggio, vincoli, reazioni e risultati, e l’analisi modale delle frequenze proprie."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Una struttura che può muoversi senza deformarsi ha una matrice di rigidezza sin
 3. **Dopo la soluzione**, uno spostamento o una rotazione maggiore di $10^6$ m o rad significa che la matrice era singolare a meno dell’errore di arrotondamento. EduBeam indica i nodi e le direzioni che si muovono: *La struttura è labile: … si muove praticamente senza resistenza.* Qui finisce anche un modello con un materiale o una sezione inseriti come zero, o nell’unità sbagliata.
 
 Una rotazione a cui non è collegato nulla, in un nodo in cui tutte le aste sono incernierate, non è un meccanismo: il solutore la lascia nulla. La pagina [Risoluzione dei problemi](/it/reference/troubleshooting#no-results-are-drawn) spiega ogni messaggio e come risolvere il problema.
+
+## Vibrazioni libere {#modal-analysis}
+
+L’[analisi modale](/it/essentials/modal-analysis) usa la stessa numerazione, le stesse matrici di rigidezza degli elementi e la stessa suddivisione tra GdL liberi e vincolati. Al posto del vettore dei carichi assembla una **matrice delle masse** $\mathbf{M}$, e al posto di un sistema di equazioni risolve un problema agli autovalori. Una struttura libera e non smorzata che si muove come $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ soddisfa $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, cioè
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Ogni soluzione è un modo: la sua pulsazione $\omega$, la sua frequenza $f = \omega/2\pi$, il suo periodo $T = 1/f$ e la sua forma $\mathbf{x}$. I vincoli tengono nulli i loro GdL, quindi partecipano solo i blocchi liberi; i carichi non hanno alcun ruolo.
+
+**La matrice delle masse.** Una massa nodale $m$ aggiunge $m$ sulla diagonale in corrispondenza di $u$ e $w$ del nodo, e nulla in $\varphi$: una massa concentrata non ha inerzia rotazionale. Una massa dell’elemento $\mu$ [kg/m] aggiunge la matrice delle masse **consistente** dell’elemento, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, costruita con le stesse funzioni di forma $\mathbf{N}$ della deformata e portata in assi globali come la rigidezza. Per un’asta snella la sua parte flessionale è la classica
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+su $(w_1, \varphi_1, w_2, \varphi_2)$, con i segni degli [assi di EduBeam, z verso il basso e rotazioni antiorarie](/it/elements/beam#local-stiffness-matrix), e la sua parte assiale è $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ su $(u_1, u_2)$. Un’estremità incernierata viene condensata come nella rigidezza. A differenza della rigidezza, questa matrice non è esatta: una forma cubica descrive bene il modo più basso di un’asta, e sempre meno bene quelli superiori, con onde più corte dell’asta. Per questo l’analisi modale, a differenza di quella statica, migliora quando un’asta viene [divisa in più elementi](/it/essentials/modal-analysis#divide-members).
+
+**GdL senza massa.** Un GdL senza massa, come la rotazione sotto una massa concentrata, non ha inerzia: in ogni istante assume la posizione che gli impone la sua rigidezza. Dividendo i GdL liberi in quelli con massa, $m$, e quelli senza, $s$, le righe dei GdL senza massa dicono $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Vengono eliminati per condensazione statica, come una cerniera di estremità:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Ci sono quindi tanti modi quanti sono i GdL con massa. Per la [massa su una mensola](/it/essentials/modal-analysis#check-by-hand), condensando la rotazione di estremità dal blocco di estremità della trave resta $3EI/L^3$ per l’abbassamento dell’estremità, e l’unico modo flessionale è $\omega^2 = 3EI/(mL^3)$.
+
+**Risoluzione.** $\mathbf{M}_{mm}$ è simmetrica e definita positiva, quindi il suo fattore di Cholesky $\mathbf{L}$ trasforma il problema in un normale problema simmetrico, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ con $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, risolto per tutti gli autovalori insieme con la riduzione di Householder e le iterazioni QL. I modi sono ordinati dal più basso, e ogni forma è scalata in modo che $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; la sua ampiezza non ha altro significato. Un meccanismo che porta massa dà $\omega = 0$, un modo a 0 Hz. Un meccanismo senza massa rende singolare $\mathbf{K}_{ss}$ e viene segnalato come errore.
 
 ## Esegui tu il solutore {#library}
 

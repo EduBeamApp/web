@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | Μέγεθος κειμένου |
 | `diagramSize` | `number` | `48`, compact `26` | Μήκος της μεγαλύτερης τεταγμένης διαγράμματος |
 | `deformedSize` | `number` | `30`, compact `18` | Μέγιστη μετακίνηση στον παραμορφωμένο φορέα |
+| `displacementValues` | `boolean` | `true` | Γράφει τη μεγαλύτερη μετακίνηση του παραμορφωμένου φορέα· `false` για μια [ιδιομορφή](/el/plot/structure-plot#a-vibration-mode), της οποίας το μέγεθος δεν σημαίνει τίποτα |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Σταθερά px ανά μονάδα SI για ένα αποτέλεσμα· αντικαθιστά το `diagramSize` ή το `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | Το M στην εφελκυόμενη πλευρά· `false` για τη θλιβόμενη πλευρά |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Τιμές γραμμένες οριζόντια ή περιστραμμένες κατά τη διεύθυνση της τεταγμένης τους |

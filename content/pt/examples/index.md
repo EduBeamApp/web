@@ -1,5 +1,5 @@
 ---
-description: "Seis vigas, pórticos e treliças resolvidos que abrem no EduBeam com um clique, cada um com exercícios, o que observar e respostas para conferir o cálculo à mão."
+description: "Nove vigas, pórticos e treliças resolvidos, seis estáticos e três em vibração, que abrem no EduBeam com um clique, cada um com exercícios, o que observar e respostas para conferir o cálculo à mão."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Cada cartão abaixo é um modelo interativo, já resolvido. Clique em um para ab
 
 Os mesmos modelos estão no aplicativo em **☰ → Exemplos**, e [run.edubeam.app/?panel=examples&lang=pt](https://run.edubeam.app/?panel=examples&lang=pt){target="_blank"} abre essa galeria diretamente.
 
-::callout{type="info" title="Uma só barra para os seis exemplos"}
-Todos os exemplos usam a mesma barra de aço: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (portanto $EI = 17\,548$ kNm²), área de $1\ \text{m}^2$ e uma rigidez ao cisalhamento tão grande que as deformações axial e por cisalhamento são desprezíveis. Por isso, as fórmulas dos livros para vigas esbeltas coincidem com o aplicativo em todos os dígitos mostrados. A altura da seção é $1$ m, o que só importa para a carga térmica.
+::callout{type="info" title="Uma só barra para todos os exemplos"}
+Todos os exemplos usam a mesma barra de aço: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (portanto $EI = 17\,548$ kNm²), área de $1\ \text{m}^2$ e uma rigidez ao cisalhamento tão grande que as deformações axial e por cisalhamento são desprezíveis. Por isso, as fórmulas dos livros para vigas esbeltas coincidem com o aplicativo em todos os dígitos mostrados. A altura da seção é $1$ m, o que só importa para a carga térmica. Só as vigas do pórtico de dois pavimentos são cem vezes mais rígidas à flexão, e os exemplos de vibração recebem massa apenas das massas colocadas neles: a massa específica do material não é usada.
 ::
 
 ## Exercícios sugeridos {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Uma viga isostática pode se dilatar e fletir livremente, então não há esforços internos. B desliza para fora $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. A face inferior, mais fria, encurta, e a viga se curva para cima com curvatura $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m: as extremidades giram $\kappa L/2 = 0{,}48$ mrad e o meio do vão sobe $\kappa L^2/8 = 0{,}96$ mm.
 - Com as duas extremidades impedidas em x: $N = -EA\alpha\Delta T_c = -50\,400$ kN, compressão. O valor vem da área fictícia de 1 m²; um IPE 200 com 28,48 cm² receberia 143,5 kN.
 - Com as duas extremidades engastadas: um momento constante $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm ao longo de toda a viga.
+::
+
+## Vibração {#vibration}
+
+Os três últimos exemplos abrem na [análise modal](/pt/essentials/modal-analysis): em vez de cargas, eles têm massas, e a barra de modos abaixo do desenho dá a frequência $f$, o período $T$ e a frequência circular $\omega$ de cada modo. As respostas são frequências, então confira-as na barra de modos ou na aba *Resultados*.
+
+### Massa numa consola {#exercise-mass-on-a-cantilever}
+
+Uma viga em balanço de 3 m, engastada em A, com uma massa de 500 kg na extremidade livre B. A viga em si não tem massa.
+
+::model-figure{caption="Engaste em A, 500 kg em B: o primeiro modo"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Determine a rigidez da extremidade, a força que a desloca em 1 m, e depois $\omega$, $f$ e $T$ da massa oscilando para cima e para baixo. Compare-os com o modo 1.
+2. Dobre a massa para 1000 kg. Quanto muda a frequência?
+3. De volta aos 500 kg, aumente o balanço para 6 m: arraste B ou mude o seu x na aba *Nós*.
+
+**Observe** o modo 2, com uma frequência muito mais alta: o que a massa faz ali, e que rigidez a segura?
+
+::callout{type="details" title="Respostas"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, portanto $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz e $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: o dobro da massa dá $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: o dobro do comprimento dá $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- O modo 2 move a massa ao longo da viga, ao que só a rigidez axial $EA/L = 7 \cdot 10^7$ kN/m resiste: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, muito acima do modo de flexão.
+::
+
+### Pórtico de dois pisos {#exercise-two-storey-shear-frame}
+
+Dois pavimentos, cada um com 3 m de altura e 5 m de largura, sobre pilares engastados em A e B. As vigas dos pavimentos são cem vezes mais rígidas à flexão que os pilares, e cada pavimento leva 4 t, 2000 kg em cada extremidade.
+
+::model-figure{caption="Pavimentos de 4 t sobre pilares flexíveis: o primeiro modo, os dois pavimentos oscilando para o mesmo lado"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Considere as vigas dos pavimentos rígidas: cada andar é então uma mola de rigidez $k = 2 \cdot 12EI/h^3$, com os seus dois pilares engastados nas duas extremidades, e cada pavimento uma massa $m$. Escreva as duas equações de movimento e determine $f_1$ e $f_2$.
+2. Determine as formas modais: quanto o pavimento superior se desloca para cada metro que o primeiro pavimento se desloca, em cada modo? Compare-as com os modos 1 e 2.
+3. Torne as vigas dos pavimentos tão flexíveis quanto os pilares: na aba *Seções*, dê à seção 2 o mesmo $I_y$ da seção 1.
+
+**Observe** os dois modos: no primeiro, os dois pavimentos oscilam para o mesmo lado; no segundo, em sentidos opostos. Os seis modos acima deles, de centenas de hertz, alongam os pilares e as vigas ao longo dos seus eixos.
+
+::callout{type="details" title="Respostas"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m e $m = 4000$ kg. As equações $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ e $m\ddot{x}_2 - kx_1 + kx_2 = 0$ dão $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, portanto $f_1 = 6{,}142$ Hz e $f_2 = 16{,}08$ Hz. O aplicativo dá 6,087 e 16,03 Hz, um pouco menos, porque as vigas dos pavimentos são rígidas, mas não infinitamente.
+- O pavimento superior se desloca $x_2/x_1 = 1{,}618$ vez o primeiro pavimento no modo 1 (o aplicativo: 1,630) e $-0{,}618$ vez no modo 2 (o aplicativo: $-0{,}613$).
+- Com vigas flexíveis, os topos dos pilares giram, e os andares ficam bem menos rígidos: 3,922 Hz e 13,66 Hz. O modelo de pórtico de cisalhamento deixa de valer.
+::
+
+### Viga com massa própria {#exercise-beam-with-its-own-mass}
+
+Uma viga biapoiada de 6 m cuja massa é a sua própria, 50 kg/m, distribuída em três elementos de 2 m.
+
+::model-figure{caption="Biapoiada, 50 kg/m: o primeiro modo, uma meia onda senoidal"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Determine à mão as três primeiras frequências naturais, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Compare-as com os modos 1 a 3. Que modo o modelo descreve bem, e qual não?
+3. Divida cada elemento em dois: clique nele → **Dividir ao meio**. As duas metades mantêm os 50 kg/m. Compare de novo.
+
+**Observe** as formas modais: uma, duas e três meias ondas senoidais, as mais altas desenhadas com cada vez menos elementos por onda.
+
+::callout{type="details" title="Respostas"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, portanto $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz e $f_3 = 9f_1 = 232{,}6$ Hz.
+- Três elementos: 25,87 Hz, 104,6 Hz e 258,2 Hz. O primeiro modo fica a menos de 0,1 %, o segundo 1 % acima, o terceiro 11 %: com três elementos para três meias ondas, uma forma cúbica por elemento não consegue acompanhá-lo.
+- Seis elementos: 25,85 Hz, 103,5 Hz e 233,6 Hz, o terceiro agora a menos de 0,4 %. Uma massa ao longo de um elemento não é exata, ao contrário de tudo na análise estática, então dividir as barras compensa; veja [Divida as barras para os modos mais altos](/pt/essentials/modal-analysis#divide-members).
 ::
 
 ## Tutoriais resolvidos {#worked-tutorials}

@@ -1,6 +1,6 @@
 ---
 title: Τεκμηρίωση API
-description: "Κάθε κλάση, μέθοδος και όρισμα του @edubeam/fem 0.3, με μονάδες, προεπιλεγμένες τιμές και τη μορφή της τιμής που επιστρέφει καθεμία."
+description: "Κάθε κλάση, μέθοδος και όρισμα του @edubeam/fem 0.4, με μονάδες, προεπιλεγμένες τιμές και τη μορφή της τιμής που επιστρέφει καθεμία."
 order: 16
 group: Τεκμηρίωση API
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Τεκμηρίωση API {#api-reference}
 
-Τι εξάγει το `@edubeam/fem` 0.3, ομαδοποιημένο κατά χρήση. Οι μονάδες είναι παντού SI: m, N, N·m, N/m, Pa, K και rad. Οι ετικέτες (`LabelType`) είναι `string | number` και αποθηκεύονται ως κείμενο. Οι μέθοδοι που δεν αναφέρονται εδώ είναι εσωτερικές: είναι δημόσιες στην TypeScript μόνο επειδή τις καλούν οι ίδιες οι κλάσεις του επιλυτή.
+Τι εξάγει το `@edubeam/fem` 0.4, ομαδοποιημένο κατά χρήση. Οι μονάδες είναι παντού SI: m, N, N·m, N/m, Pa, K, rad, kg, kg/m και Hz. Οι ετικέτες (`LabelType`) είναι `string | number` και αποθηκεύονται ως κείμενο. Οι μέθοδοι που δεν αναφέρονται εδώ είναι εσωτερικές: είναι δημόσιες στην TypeScript μόνο επειδή τις καλούν οι ίδιες οι κλάσεις του επιλυτή.
 
 ## Εξαγωγές {#exports}
 
 | Εξαγωγή | Είδος | Ενότητα |
 | --- | --- | --- |
-| `LinearStaticSolver` | κλάση | [Αναλύσεις](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | κλάσεις | [Αναλύσεις](#analyses) |
 | `Solver` | αφηρημένη κλάση | [Αναλύσεις](#analyses) |
 | `Domain` | κλάση | [Domain](#domain) |
 | `Node` | κλάση | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | κλάσεις | [Υλικά και διατομές](#materials-and-sections) |
 | `LoadCase` | κλάση | [Φορτία](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | κλάσεις | [Φορτία](#loads) |
+| `NodalMass`, `BeamMass` | κλάσεις | [Μάζες](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | τύπος | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | τύποι | |
 
 ## Αναλύσεις {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | Το συναρμολογημένο καθολικό μητρώο στιβαρότητας, μετά από επίλυση |
 | `getNodeDofIDs(label)` | `number[]` | Οι βαθμοί ελευθερίας ενός κόμβου, μετά από επίλυση |
 
-Ο `EigenValueDynamicSolver` υπάρχει στον πηγαίο κώδικα, αλλά δεν εξάγεται.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Ιδιοσυχνότητες και ιδιομορφές, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, από τις μάζες της `loadCases[0]`: [Ελεύθερες ταλαντώσεις](/el/solver/vibration). Τα `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` και `getNodeDofIDs` του είναι αυτά του `LinearStaticSolver`· οι στηρίξεις, οι αρθρώσεις και η επαναρίθμηση λειτουργούν με τον ίδιο τρόπο.
+
+| Μέλος κλάσης | Τύπος | Περιγραφή |
+| --- | --- | --- |
+| `solve()` | `void` | Αριθμεί τις εξισώσεις αν χρειάζεται, συναρμολογεί τα μητρώα στιβαρότητας και μάζας, συμπυκνώνει τους βαθμούς ελευθερίας χωρίς μάζα και υπολογίζει όλες τις ιδιομορφές. Προκαλεί `RangeError` σε μηχανισμό που δεν φέρει μάζα. |
+| `modes` | `Mode[]` | Από τη χαμηλότερη, μία ανά ελεύθερο βαθμό ελευθερίας με μάζα· `[]` χωρίς μάζες ή πριν από την επίλυση |
+
+| `Mode` | Μονάδα | Περιγραφή |
+| --- | --- | --- |
+| `omega` | rad/s | Κυκλική ιδιοσυχνότητα $\omega$· 0 για μηχανισμό |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$· `Infinity` για μηχανισμό |
+| `shape` | `number[]` | Μία τιμή ανά αριθμό εξίσωσης όπως το `lc.r`, οι δεσμευμένοι βαθμοί ελευθερίας 0· κλιμακωμένο ώστε $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, με τη μεγαλύτερη συνιστώσα θετική |
+
+Τα υπολείμματα ιδιοτιμών παλαιότερων εκδόσεων, που ποτέ δεν εξάγονταν ή ποτέ δεν λειτούργησαν, αφαιρέθηκαν στην 0.4.0: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` και `eigenVectors`, `Node.getEigenValueUnknowns`, οι μέθοδοι `…EigenMode` του `Beam2D` και το `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | Στρέφει τους άξονες του κόμβου: `locx` ο άξονας x του σε καθολικές συνιστώσες, `locy` `[0, 1, 0]`. Χωρίς όρισμα τους επαναφέρει. |
 | `hasLcs()` | `boolean` | Αν οι άξονες είναι στραμμένοι |
 | `getUnknowns(lc, dofs)` | `Matrix` ή `number` για έναν βαθμό ελευθερίας | Μετακινήσεις (m) και στροφές (rad), στους άξονες του κόμβου |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Οι μετακινήσεις και οι στροφές μιας [ιδιομορφής](#modalsolver) στον κόμβο, στους άξονές του |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Αντιδράσεις στους δεσμευμένους βαθμούς ελευθερίας, με τη σειρά του `bcs`: N, N·m. Το `values` είναι mathjs `Matrix` για περισσότερες, πίνακας ενός στοιχείου για μία, `[]` για ελεύθερο κόμβο. Με `global` ίσο με `true` σε στραμμένο κόμβο: και οι τρεις βαθμοί ελευθερίας στο καθολικό σύστημα, `dofs` ίσο με `[0, 2, 4]`, `values` πίνακας με 0 όπου δεν δεσμεύεται τίποτε. [Πώς διαβάζονται](/el/solver/results#reactions). |
 
 ## Στοιχεία {#elements}
@@ -97,6 +120,8 @@ const solver = new LinearStaticSolver()
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: τοπικό μητρώο στιβαρότητας 6 × 6, με συμπυκνωμένες τις αρθρώσεις |
 | `computeStiffness()` | `Matrix` | Καθολικό μητρώο στιβαρότητας 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | Το σχήμα μιας [ιδιομορφής](#modalsolver) σε n + 1 σημεία, καθολικά x και z |
+| `computeMassMatrix(mu)` | `Matrix` | Συνεπές μητρώο μάζας 6 × 6 σε καθολικούς άξονες για `mu` kg/m, με συμπυκνωμένες τις αρθρώσεις |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 Σε συγκεντρωμένο φορτίο, οι μέθοδοι `…At` επιστρέφουν την τιμή αμέσως μετά από αυτό. Το `Element` είναι η αφηρημένη βασική κλάση του `Beam2D`· αυτόν τον τύπο χρησιμοποιούν το `domain.elements` και η `getElement`.
@@ -108,7 +133,7 @@ const solver = new LinearStaticSolver()
 | `e` | Pa | 1 | στιβαρότητα |
 | `g` | Pa | 1 | διατμητική στιβαρότητα |
 | `alpha` | 1/K | 1 | θερμοκρασιακές φορτίσεις |
-| `d` | kg/m³ | 1 | δεν χρησιμοποιείται στη στατική |
+| `d` | kg/m³ | 1 | δεν χρησιμοποιείται, ούτε καν για μάζες |
 
 | `CrossSectionParameters` | Μονάδα | Προεπιλογή | Χρήση |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ const solver = new LinearStaticSolver()
 | `elementLoadList` | `BeamElementLoad[]` | Φορτία μελών και θερμοκρασιακά φορτία |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` μετά από επιτυχή επίλυση |
+| `nodalMassList` | `NodalMass[]` | [Μάζες](#masses) σε κόμβους |
+| `elementMassList` | `BeamMass[]` | [Μάζες](#masses) κατά μήκος μελών |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Τα φορτία ενός μέλους |
 
 Τα αντικείμενα φορτίων κρατούν τις τιμές τους σε δημόσιες ιδιότητες, τις οποίες μπορείτε να αλλάξετε πριν επιλύσετε ξανά: `values` (και `lcs`) στα `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` και `BeamTemperatureLoad`· `startValues` και `endValues` στο `BeamElementTrapezoidalEdgeLoad`· `prescribedValues` στο `PrescribedDisplacement`. Καθένα έχει ένα `target`, την ετικέτα του αντικειμένου στο οποίο ασκείται.
+
+### Μάζες {#masses}
+
+Τις διαβάζει μόνο ο `ModalSolver`· ο `LinearStaticSolver` τις αγνοεί.
+
+| Μέθοδος | Επιστρέφει | Τιμές |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, ίδια κατά x και z· χωρίς στροφική αδράνεια |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, σε όλο το μέλος, με συνεπές μητρώο μάζας |
+
+Και οι δύο κρατούν το `target`, την ετικέτα, και το `mass`, που μπορείτε να αλλάξετε πριν επιλύσετε ξανά.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ const solver = new LinearStaticSolver()
 | Ελαστική γραμμή, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Δυνάμεις άκρων, N και N·m | `beam.computeEndForces(lc)` |
 | Σχήμα όλων των παραπάνω | `StructurePlot` ή `structureSvg` από το [@edubeam/plot](/el/solver/drawing) |
+| Μια ιδιομορφή, μετά την `ModalSolver.solve()` | `modal.modes[i]`, έπειτα `node.getModeDisplacements(mode, dofs)` και `beam.computeGlobalModeShape(mode, n)` |

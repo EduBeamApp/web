@@ -39,13 +39,13 @@ A rajz rétegekből áll, amelyek mindig ugyanabban a sorrendben rajzolódnak ki
 | --- | --- |
 | `members` | a rudakat, a csuklókat kis körökként |
 | `supports` | minden támasz jelét, ferde támasznál elforgatva |
-| `loads` | a csomóponti terheket és a rúdterheket, a hőmérsékleti terheket és a támaszsüllyedéseket, az értékükkel együtt |
+| `loads` | a csomóponti terheket és a rúdterheket, a hőmérsékleti terheket és a támaszsüllyedéseket, az értékükkel együtt; valamint a tömegeket, golyóként a csomóponton és pontsorként a rúd mentén |
 | `reactions` | a támaszerőket egyenes és íves nyilakként az értékükkel, vagy `reactionLabels: 'names'` esetén a feladat [megnevezett ismeretlenjeiként](#reactions-as-unknowns) |
 | `nodes` | minden csomópontot kis körként |
 | `nodeLabels` | a csomópontok jelölését |
 | `dimensions` | láncméretezést, ahogy egy feladatlapon szokás: a szerkezet alatt minden szakaszt a csomópontok és a koncentrált erők között, jobb oldalt minden emeletmagasságot, egy második sorban pedig a teljes méretet |
 | `N`, `V`, `M` | a normálerő-, a nyíróerő- és a nyomatéki ábrát |
-| `w` | a deformált alakot |
+| `w` | a deformált alakot, vagy egy rezgésalak alakját |
 
 Ha a `layers` propot elhagyod, a rajz a rudakat, a támaszokat, a terheket és a támaszerőket mutatja, valamint egy, a szerkezethez választott eredményt: tartóknál és kereteknél `M`, rácsos tartónál `N`, és `w`, ha semmi sem visel erőt, mint egy hőmérsékleti teher alatt szabadon nyúló tartónál.
 
@@ -108,6 +108,47 @@ A `compact` körülbelül 400 × 200 px-es csempékhez rajzol: kisebb jelekkel �
 ```
 
 A webhely [Példák](/hu/examples/) oldalának ábrái is így készültek.
+
+## Rezgésalak {#a-vibration-mode}
+
+Az @edubeam/fem `ModalSolver` sajátfrekvenciákat és rezgésalakokat ad. A `solver` prop megrajzolja a tömegeit, de rezgésalakot nem: olvasd ki a rezgésalakot egy [rajzmodellbe](/hu/plot/model#a-vibration-mode) a `modelFromSolver(modal, { mode })` hívással, és add át `model`-ként. A rezgésalak nagysága tetszőleges, ezért a legnagyobb elmozdulását a `:displacement-values="false"` beállítással hagyd el:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // a legalacsonyabb rezgésalak
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="500 kg tömeg egy 3 m-es konzolon, az 1. rezgésalak: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+A frekvencia nem része a rajznak: írd az ábrafeliratba vagy a címbe. A [Sajátrezgés](/hu/solver/vibration) oldal bemutatja, hogyan építhetsz fel és olvashatsz ki modális modelleket.
 
 ## Méret {#size}
 

@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | सदस्य, और हिंज छोटे वृत्तों के रूप में |
 | `supports` | हर सपोर्ट का प्रतीक, झुके सपोर्ट के लिए घुमाया हुआ |
-| `loads` | नोडल और सदस्य भार, तापमान और सपोर्ट का धँसाव, उनके मानों के साथ |
+| `loads` | नोडल और सदस्य भार, तापमान और सपोर्ट का धँसाव, उनके मानों के साथ; और द्रव्यमान, नोड पर एक गेंद और सदस्य के अनुदिश बिंदुओं की पंक्ति |
 | `reactions` | प्रतिक्रियाएँ, तीरों और वक्र तीरों के रूप में, उनके मानों के साथ; या `reactionLabels: 'names'` के साथ, अभ्यास की [नाम वाली अज्ञात राशियों](#reactions-as-unknowns) के रूप में |
 | `nodes` | हर नोड एक छोटे वृत्त के रूप में |
 | `nodeLabels` | नोडों के लेबल |
 | `dimensions` | क्रमवार विमा रेखाएँ (chain dimensions), जैसी अभ्यास पत्रक में होती हैं: नोडों और बिंदु भारों के बीच की हर दूरी संरचना के नीचे, हर मंज़िल की ऊँचाई उसकी दाईं ओर, और कुल माप दूसरी पंक्ति में |
 | `N`, `V`, `M` | अक्षीय बल (normal force), अपरूपण बल (shear force) और बंकन आघूर्ण (bending moment) के आरेख |
-| `w` | विरूपित आकार |
+| `w` | विरूपित आकार, या कंपन के मोड का आकार |
 
 `layers` न दें तो प्लॉट सदस्य, सपोर्ट, भार और प्रतिक्रियाएँ बनाता है, और साथ में संरचना के अनुसार चुना गया एक परिणाम: बीम और फ्रेम के लिए `M`, ट्रस के लिए `N`, और `w` जब कोई सदस्य बल नहीं उठाता, जैसे तापीय भार के अधीन ऐसा बीम जो फैलने के लिए मुक्त है।
 
@@ -108,6 +108,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 इस साइट की [उदाहरण गैलरी](/hi/examples/) इसी तरह बनी है।
+
+## कंपन का मोड {#a-vibration-mode}
+
+@edubeam/fem का `ModalSolver` प्राकृतिक आवृत्तियाँ और मोड आकार देता है। `solver` prop उसके द्रव्यमान बनाता है, पर मोड नहीं: मोड को `modelFromSolver(modal, { mode })` से [प्लॉट मॉडल](/hi/plot/model#a-vibration-mode) में पढ़ें और उसे `model` के रूप में दें। मोड का परिमाण मनमाना है, इसलिए उसका सबसे बड़ा विस्थापन `:displacement-values="false"` से छोड़ दें:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // सबसे निचला मोड
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="3 m के कैंटिलीवर पर 500 kg का द्रव्यमान, उसका पहला मोड: f = 9.939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+आवृत्ति प्लॉट का हिस्सा नहीं है: उसे कैप्शन या शीर्षक में लिखें। [प्राकृतिक कंपन](/hi/solver/vibration) मोडल मॉडल बनाता और पढ़ता है।
 
 ## आकार {#size}
 

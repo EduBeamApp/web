@@ -1,5 +1,5 @@
 ---
-description: "La méthode des déplacements d’EduBeam, déroulée à la main sur une poutre encastrée-appuyée : numérotation des DDL, assemblage, appuis, réactions, résultats."
+description: "La méthode des déplacements d’EduBeam, déroulée à la main sur une poutre encastrée-appuyée : numérotation des DDL, assemblage, appuis, réactions, résultats, et analyse modale des fréquences propres."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Une structure qui peut bouger sans se déformer a une matrice de rigidité singu
 3. **Après le calcul**, un déplacement ou une rotation supérieur à $10^6$ m ou rad signifie que la matrice était singulière aux erreurs d’arrondi près. EduBeam indique les nœuds et les directions qui bougent : *La structure est instable. Déplacement pratiquement sans résistance : …* Un matériau ou une section saisis à zéro, ou dans une mauvaise unité, aboutissent aussi à ce message.
 
 Une rotation à laquelle rien n’est relié, en un nœud où toutes les barres ont une rotule, n’est pas un mécanisme : le solveur la laisse nulle. La page [Dépannage](/fr/reference/troubleshooting#no-results-are-drawn) explique chaque message et comment y remédier.
+
+## Vibrations propres {#modal-analysis}
+
+L’[analyse modale](/fr/essentials/modal-analysis) utilise la même numérotation, les mêmes matrices de rigidité des éléments et la même séparation entre DDL libres et DDL bloqués. Au lieu d’un vecteur de charge, elle assemble une **matrice de masse** $\mathbf{M}$, et au lieu d’un système d’équations, elle résout un problème aux valeurs propres. Une structure libre, non amortie, qui se déplace selon $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ vérifie $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, c’est-à-dire
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Chaque solution est un mode : sa pulsation propre $\omega$, sa fréquence $f = \omega/2\pi$, sa période $T = 1/f$ et sa déformée $\mathbf{x}$. Les appuis maintiennent leurs DDL à zéro, si bien que seuls les blocs libres interviennent ; les charges n’interviennent pas du tout.
+
+**La matrice de masse.** Une masse nodale $m$ ajoute $m$ sur la diagonale aux DDL $u$ et $w$ du nœud, et rien à $\varphi$ : une masse ponctuelle n’a pas d’inertie de rotation. Une masse d’élément $\mu$ [kg/m] ajoute la matrice de masse **cohérente** de l’élément, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, construite avec les mêmes fonctions de forme $\mathbf{N}$ que la flèche et ramenée dans les axes globaux comme la rigidité. Pour une barre élancée, sa partie de flexion est la matrice classique
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+sur $(w_1, \varphi_1, w_2, \varphi_2)$, avec les signes des [axes d’EduBeam, z vers le bas et rotations antihoraires](/fr/elements/beam#local-stiffness-matrix), et sa partie axiale $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ sur $(u_1, u_2)$. Une extrémité munie d’une rotule est condensée comme pour la rigidité. Contrairement à la rigidité, cette matrice n’est pas exacte : une forme cubique décrit bien le premier mode d’une barre, et de moins en moins bien ses modes supérieurs, dont les ondes sont plus courtes que la barre. C’est pourquoi l’analyse modale, contrairement au calcul statique, s’améliore quand une barre est [divisée en plusieurs éléments](/fr/essentials/modal-analysis#divide-members).
+
+**DDL sans masse.** Un DDL qui ne porte aucune masse, comme la rotation sous une masse ponctuelle, n’a pas d’inertie : à chaque instant, il prend la position que lui donne sa rigidité. En séparant les DDL libres en DDL avec masse, $m$, et sans masse, $s$, les lignes des DDL sans masse donnent $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Ils sont éliminés par condensation statique, comme une rotule d’extrémité :
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Il y a donc autant de modes que de DDL avec masse. Pour la [masse sur une console](/fr/essentials/modal-analysis#check-by-hand), condenser la rotation de l’extrémité dans le bloc d’extrémité de la poutre laisse $3EI/L^3$ pour la flèche de l’extrémité, et l’unique mode de flexion vaut $\omega^2 = 3EI/(mL^3)$.
+
+**Résolution.** $\mathbf{M}_{mm}$ est symétrique et définie positive : son facteur de Cholesky $\mathbf{L}$ transforme le problème en un problème symétrique ordinaire, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ avec $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, dont toutes les valeurs propres sont calculées en une fois par réduction de Householder et itérations QL. Les modes sont triés du plus bas au plus haut, et chaque déformée est normée de sorte que $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$ ; sa grandeur n’a pas d’autre sens. Un mécanisme qui porte une masse donne $\omega = 0$, un mode à 0 Hz. Un mécanisme sans masse rend $\mathbf{K}_{ss}$ singulière et est signalé comme une erreur.
 
 ## Lancer le solveur vous-même {#library}
 

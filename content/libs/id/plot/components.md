@@ -39,6 +39,7 @@ Menggambar struktur bidang beserta hasilnya. Panduan: [StructurePlot](/id/plot/s
 | `fontSize` | `number` | `13`, compact `11.5` | Ukuran teks |
 | `diagramSize` | `number` | `48`, compact `26` | Panjang ordinat diagram terbesar |
 | `deformedSize` | `number` | `30`, compact `18` | Perpindahan terbesar pada bentuk deformasi |
+| `displacementValues` | `boolean` | `true` | Menuliskan perpindahan terbesar pada bentuk deformasi; `false` untuk [mode getaran](/id/plot/structure-plot#a-vibration-mode), yang besarnya tidak bermakna |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Skala tetap dalam px per satuan SI untuk suatu hasil, menggantikan `diagramSize` atau `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M di sisi tarik; `false` untuk sisi tekan |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Nilai ditulis tegak, atau diputar sejajar ordinatnya |

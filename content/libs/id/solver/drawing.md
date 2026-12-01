@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Halaman yang menampilkan gambar tersebut tidak perlu menghitung apa pun: pekerjaannya dilakukan sekali saja, saat build. [Menyematkan](/id/plot/embedding#ship-the-drawing-not-the-solver) menunjukkan sisi komponennya, dan [Model gambar](/id/plot/model) menjelaskan formatnya.
 
+Bentuk mode sebuah `ModalSolver` digambar dari `modelFromSolver(modal, { mode: 0 })`, beserta massanya: lihat [Sebuah mode getaran](/id/plot/structure-plot#a-vibration-mode).
+
 Semua hal lainnya, mulai dari warna hingga pembacaan nilai saat kursor diarahkan dan beban yang dapat diseret, ada di [dokumentasi @edubeam/plot](/id/plot/getting-started).

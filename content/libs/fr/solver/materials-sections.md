@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Module d’Young $E$ | Pa | toujours |
 | `g` | Module de cisaillement $G$ | Pa | toujours, sauf si `k` est énorme (pas de déformation d’effort tranchant) |
 | `alpha` | Coefficient de dilatation thermique $\alpha$ | 1/K | les charges thermiques |
-| `d` | Masse volumique $\rho$ | kg/m³ | rien en calcul statique |
+| `d` | Masse volumique $\rho$ | kg/m³ | rien : même le [`ModalSolver`](/fr/solver/vibration#masses) ne la lit pas |
 
 Un paramètre omis vaut **1**, et non une valeur courante, sans le moindre avertissement. Oubliez `g` sur la poutre de Premiers pas, et sa flèche atteint 22 700 km.
 

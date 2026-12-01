@@ -39,13 +39,13 @@ Rysunek składa się z warstw rysowanych zawsze w tej samej kolejności, nieza
 | --- | --- |
 | `members` | pręty, z przegubami jako małymi kółkami |
 | `supports` | symbol każdej podpory, obrócony przy podporach ukośnych |
-| `loads` | obciążenia węzłowe i obciążenia prętów, obciążenia termiczne i osiadania podpór, wraz z wartościami |
+| `loads` | obciążenia węzłowe i obciążenia prętów, obciążenia termiczne i osiadania podpór, wraz z wartościami; a także masy, kulka w węźle i rząd kropek wzdłuż pręta |
 | `reactions` | reakcje jako strzałki proste i łukowe z wartościami albo, z `reactionLabels: 'names'`, jako [nazwane niewiadome](#reactions-as-unknowns) zadania |
 | `nodes` | każdy węzeł jako małe kółko |
 | `nodeLabels` | etykiety węzłów |
 | `dimensions` | wymiary łańcuchowe, jak w treści zadania: każdy odcinek między węzłami i siłami skupionymi pod konstrukcją, każda kondygnacja z jej prawej strony, a wymiar całkowity w drugim rzędzie |
 | `N`, `V`, `M` | wykresy siły normalnej, siły tnącej i momentu zginającego |
-| `w` | postać odkształcona |
+| `w` | postać odkształcona albo kształt postaci drgań |
 
 Jeśli pominiesz `layers`, rysunek pokaże pręty, podpory, obciążenia i reakcje oraz jeden wynik dobrany do konstrukcji: `M` dla belek i ram, `N` dla kratownicy, a `w`, gdy nic nie przenosi sił, jak w belce, która może się swobodnie wydłużać pod obciążeniem termicznym.
 
@@ -108,6 +108,47 @@ Nazwy nie wymagają wyników, więc jako treść zadania można narysować model
 ```
 
 Tak narysowana jest [galeria przykładów](/pl/examples/) w tej witrynie.
+
+## Postać drgań {#a-vibration-mode}
+
+`ModalSolver` z @edubeam/fem daje częstotliwości i postacie drgań własnych. Prop `solver` rysuje jego masy, ale nie postać: odczytaj postać do [modelu rysunku](/pl/plot/model#a-vibration-mode) przez `modelFromSolver(modal, { mode })` i przekaż go jako `model`. Wielkość postaci jest dowolna, więc pomiń jej największe przemieszczenie przez `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // najniższa postać
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Masa 500 kg na wsporniku 3 m, jego pierwsza postać: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Częstotliwość nie jest częścią rysunku: wpisz ją w podpis albo w tytuł. Strona [Drgania własne](/pl/solver/vibration) pokazuje, jak budować i odczytywać modele modalne.
 
 ## Rozmiar {#size}
 

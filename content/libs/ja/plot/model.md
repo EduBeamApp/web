@@ -13,13 +13,14 @@ source: site
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // または modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // ModalSolver の最低次のモード
 ```
 
-`results` は、荷重ケースが解かれているときだけ含まれます。`results` がなくても、コンポーネントはモデルそのものを描けます。さらに [`reactionLabels: 'names'`](/ja/plot/structure-plot#reactions-as-unknowns) を指定すれば未知の反力も描けるので、解いていないモデルをそのまま演習プリントにできます。
+`results` は、荷重ケースが解かれているとき、または `mode` を指定した場合は`ModalSolver` にそのモードがあるときだけ含まれます。`results` がなくても、コンポーネントはモデルそのものを描けます。さらに [`reactionLabels: 'names'`](/ja/plot/structure-plot#reactions-as-unknowns) を指定すれば未知の反力も描けるので、解いていないモデルをそのまま演習プリントにできます。
 
 ## データ形式 {#the-format}
 
-値はすべて SI 単位（m、N、N·m、N/m、K、rad）で、ソルバーの座標軸に従います。x は右向き、z は下向き、回転は画面上で反時計回りが正です。
+値はすべて SI 単位（m、N、N·m、N/m、K、rad、kg、kg/m）で、ソルバーの座標軸に従います。x は右向き、z は下向き、回転は画面上で反時計回りが正です。
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-荷重は 7 種類あり、`kind` で区別します。
+荷重は 9 種類あり、`kind` で区別します。
 
 | `kind` | フィールド | 内容 |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ interface PlotReaction {
 | `'pointMoment'` | `member`, `at`, `my` | 部材に作用する集中モーメント |
 | `'temperature'` | `member`, `uniform`, `gradient` | K：図心の温度変化と、下面と上面の温度差（下面 − 上面） |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | 節点の座標軸方向の支点の強制変位、m と rad |
+| `'nodalMass'` | `node`, `mass` | 振動問題のための、節点の点質量、kg。塗りつぶした円で描く |
+| `'memberMass'` | `member`, `mass` | 部材に沿って一様に分布する質量、kg/m。点の列で描く |
 
 `local` は、成分がグローバル座標系ではなく部材のローカル x、z 方向のとき `true` です。
+
+質量は @edubeam/fem 0.4 の荷重ケースの `nodalMassList` と `elementMassList` から読み出され、これらを読むのはその `ModalSolver` だけです。質量は `loads` レイヤーに描かれ、[`units`](/ja/plot/functions#units-and-numbers) で荷重を単位なしの数値にしている場合でも、kg や kg/m の単位を付けたまま描かれます。
+
+### 振動モード {#a-vibration-mode}
+
+`mode` に、解析済みの `ModalSolver` の `modes`（低次から順）のインデックスを指定すると、`results` は荷重ケースの結果の代わりにそのモードの形を保持します。`u` と `w` がモード形で、`N`、`V`、`M` は 0、`reactions` は空です。モード形の大きさは任意なので、`w` レイヤーと [`displacementValues: false`](/ja/plot/structure-plot#a-vibration-mode) で描いてください。存在しないモードや、`ModalSolver` でないソルバーを指定すると、`results` のないモデルになります。
 
 ## 区分多項式 {#piecewise-polynomials}
 

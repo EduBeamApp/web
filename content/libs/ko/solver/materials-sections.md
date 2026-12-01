@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | 탄성계수 $E$ | Pa | 항상 |
 | `g` | 전단탄성계수 $G$ | Pa | 항상. 단, `k`가 아주 크면(전단 변형 없음) 불필요 |
 | `alpha` | 열팽창계수 $\alpha$ | 1/K | 온도하중 |
-| `d` | 밀도 $\rho$ | kg/m³ | 정적 해석에서는 쓰지 않음 |
+| `d` | 밀도 $\rho$ | kg/m³ | 쓰지 않음. [`ModalSolver`](/ko/solver/vibration#masses)도 읽지 않음 |
 
 생략한 매개변수는 일반적인 값이 아니라 **1**이 되며, 아무 경고도 없습니다. 빠른 시작의 보에서 `g`를 빠뜨리면 처짐이 22,700 km가 됩니다.
 

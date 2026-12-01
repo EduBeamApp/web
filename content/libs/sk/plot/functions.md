@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Vyplní pozadie farbou `paper`; `false` ho nechá priehľadné |
 | `title` | žiadny | Zapíše sa ako `<title>` súboru SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | žiadne | Vrstvy, štýly popisov a štýly popisov reakcií, pre ktoré sa okrem vykreslených necháva miesto, aby súbory postupne pribúdajúceho obrázka lícovali: [Postupne pribúdajúci obrázok v Beameri](/sk/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | ako `StructurePlot` | Rovnaký význam ako props komponentu |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | ako `StructurePlot` | Rovnaký význam ako props komponentu |
 
 `PRINT_COLORS` sú farby aplikácie EduBeam na bielom podklade: kresba `#16182b`, normálová sila `#2222ff`, priečna sila `#00af00`, ohybový moment `#ff2222`, zaťaženie `#ff8700`, reakcie `#a020f0`. Každý popis je zapísaný dvakrát, pod textom ešte raz ako lem vo farbe pozadia, pretože nie každý program pre SVG rozumie `paint-order`. Dolný index, ako v názvoch reakcií *A<sub>x</sub>*, je `tspan` s obyčajnými číslami, ktoré Word aj Inkscape prečítajú. Bez `reserve` sa súbor prispôsobí vrstvám, ktoré kreslí.
 
@@ -51,12 +51,12 @@ Ako súbor použiť:
 
 Stránka [Príklady a písomky](/sk/plot/exercises#figures-for-latex-and-word) zapíše pre príklad každého študenta súbor so zadaním a súbor s kľúčom riešení.
 
-## Z riešiča {#a-standalone-svg-file}
+## Z riešiča {#from-a-solver}
 
 | Export | Signatúra | Čo robí |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Prevedie riešič na jednoduché dáta [modelu na vykreslenie](/sk/plot/model); výsledky iba pre vypočítaný zaťažovací stav |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, index do `solver.loadCases` |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: index do `solver.loadCases` a pri vypočítanom `ModalSolver` index do `solver.modes`, ktorého tvar potom nesú výsledky: [Vlastný tvar kmitania](/sk/plot/model#a-vibration-mode) |
 
 ## Po častiach definované polynómy {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Typy: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSegme
 | `formatNumber` | `(value, format?) => string` | Číslo so skutočným znamienkom mínus, nikdy −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: hodnota v SI prevedená na jednotku, s úzkou nezlomiteľnou medzerou |
 
-`Unit` je `{ symbol, scale }`, kde zobrazená hodnota = hodnota v SI × `scale`. `Units` obsahuje jednu jednotku pre každý `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` a `temperature`.
+`Unit` je `{ symbol, scale }`, kde zobrazená hodnota = hodnota v SI × `scale`. `Units` obsahuje jednu jednotku pre každý `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature` a od verzie 0.4.0 `mass` a `massPerLength`, kg a kg/m v `KN_UNITS` aj `SI_UNITS`. Objekt `Units`, ktorý vypíšete celý, potrebuje aj obe jednotky hmotnosti; `resolveUnits` ich doplní.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

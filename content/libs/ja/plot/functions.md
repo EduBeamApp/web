@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | 背景を `paper` の色で塗る。`false` で透明 |
 | `title` | none | SVG の `<title>` として書き込む |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | 描くもの以外に場所を確保するレイヤー、ラベルの種類、反力ラベルの種類。段階表示用のファイルの位置が揃う：[Beamer での段階表示](/ja/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | コンポーネントの同名のプロパティと同じ意味 |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | コンポーネントの同名のプロパティと同じ意味 |
 
 `PRINT_COLORS` は、白地に EduBeam アプリの色を使います。線と文字は `#16182b`、軸力は `#2222ff`、せん断力は `#00af00`、曲げモーメントは `#ff2222`、荷重は `#ff8700`、反力は `#a020f0` です。`paint-order` を解釈しない SVG ソフトもあるので、ラベルはすべて 2 回書き込みます。下に背景色の縁取り（ハロー）、その上に文字です。また、反力の記号 *A<sub>x</sub>* のような下付き文字は、Word や Inkscape が読める単純な数値を持つ `tspan` で書きます。`reserve` を指定しない場合、ファイルは描くレイヤーに合わせた大きさになります。
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [演習問題と試験](/ja/plot/exercises#figures-for-latex-and-word)では、学生ごとの問題と解答をそれぞれファイルに書き出しています。
 
-## ソルバーから {#a-standalone-svg-file}
+## ソルバーから {#from-a-solver}
 
 | エクスポート | シグネチャ | 機能 |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | ソルバーをプレーンな[描画モデル](/ja/plot/model)に読み出す。結果は解析済みの荷重ケースのみ |
-| `FromSolverOptions` | type | `{ loadCase?: number }`、`solver.loadCases` のインデックス |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`：`solver.loadCases` のインデックスと、解析済みの `ModalSolver` では `solver.modes` のインデックス。後者を指定すると、結果はそのモード形になる：[振動モード](/ja/plot/model#a-vibration-mode) |
 
 ## 区分多項式 {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `formatNumber` | `(value, format?) => string` | 正式なマイナス記号（−）を使った数値。−0 にはならない |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`：SI の値を指定の単位で、幅の狭いノーブレークスペースを挟んで書く |
 
-`Unit` は `{ symbol, scale }` で、表示値 = SI 値 × `scale` です。`Units` は、`UnitKind`（`force`、`moment`、`distributed`、`length`、`displacement`、`rotation`、`temperature`）ごとに 1 つずつ `Unit` を持ちます。
+`Unit` は `{ symbol, scale }` で、表示値 = SI 値 × `scale` です。`Units` は、`UnitKind`（`force`、`moment`、`distributed`、`length`、`displacement`、`rotation`、`temperature`、0.4.0 からは `mass` と `massPerLength`）ごとに 1 つずつ `Unit` を持ちます。2 つの質量の単位は、`KN_UNITS` でも `SI_UNITS` でも kg と kg/m です。`Units` オブジェクトをすべて自分で書く場合は、この 2 つの質量の単位も必要です。`resolveUnits` は自動で補います。
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

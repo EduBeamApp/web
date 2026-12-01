@@ -13,13 +13,14 @@ Semua yang digambar @edubeam/plot berasal dari `PlotModel`: data biasa yang diba
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // atau modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // mode terendah sebuah ModalSolver
 ```
 
-`results` hanya ada jika kasus bebannya sudah dihitung. Tanpa `results`, komponen hanya menggambar modelnya, dan dengan [`reactionLabels: 'names'`](/id/plot/structure-plot#reactions-as-unknowns) tetap menggambar reaksi yang dicari, sehingga model yang belum dihitung dapat menjadi lembar soal.
+`results` hanya ada jika kasus bebannya sudah dihitung, atau, dengan `mode`, jika solver modal memiliki mode tersebut. Tanpa `results`, komponen hanya menggambar modelnya, dan dengan [`reactionLabels: 'names'`](/id/plot/structure-plot#reactions-as-unknowns) tetap menggambar reaksi yang dicari, sehingga model yang belum dihitung dapat menjadi lembar soal.
 
 ## Format {#the-format}
 
-Semua dalam satuan SI (m, N, N·m, N/m, K, rad) dan dalam sumbu solver: x ke kanan, z ke bawah, rotasi positif berlawanan arah jarum jam di layar.
+Semua dalam satuan SI (m, N, N·m, N/m, K, rad, kg, kg/m) dan dalam sumbu solver: x ke kanan, z ke bawah, rotasi positif berlawanan arah jarum jam di layar.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Beban terdiri atas tujuh jenis, yang dibedakan oleh `kind`:
+Beban terdiri atas sembilan jenis, yang dibedakan oleh `kind`:
 
 | `kind` | Properti | Arti |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Beban terdiri atas tujuh jenis, yang dibedakan oleh `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | momen terpusat pada batang |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: perubahan suhu di titik berat, dan suhu sisi bawah dikurangi sisi atas |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | perpindahan tumpuan dalam sumbu joint, m dan rad |
+| `'nodalMass'` | `node`, `mass` | massa titik di joint, kg, untuk persoalan getaran; digambar sebagai bola padat |
+| `'memberMass'` | `member`, `mass` | massa yang tersebar merata di sepanjang batang, kg/m; digambar sebagai deretan titik |
 
 `local` bernilai `true` jika komponennya searah sumbu x dan z lokal batang, bukan sumbu global.
+
+Massa berasal dari `nodalMassList` dan `elementMassList` kasus beban @edubeam/fem 0.4, yang hanya dibaca oleh `ModalSolver`-nya; massa digambar pada lapisan `loads` dan tetap memakai satuannya, kg atau kg/m, bahkan jika [`units`](/id/plot/functions#units-and-numbers) membiarkan beban sebagai angka tanpa satuan.
+
+### Sebuah mode getaran {#a-vibration-mode}
+
+Dengan `mode`, indeks dalam `modes` sebuah `ModalSolver` yang sudah dihitung (dari yang terendah), `results` membawa bentuk mode tersebut sebagai pengganti hasil kasus beban: `u` dan `w` adalah bentuknya, `N`, `V`, dan `M` bernilai nol, dan `reactions` kosong. Skala bentuknya sembarang, jadi gambarlah dengan lapisan `w` dan [`displacementValues: false`](/id/plot/structure-plot#a-vibration-mode). Mode yang tidak ada, atau solver yang bukan `ModalSolver`, menghasilkan model tanpa `results`.
 
 ## Polinomial per bagian {#piecewise-polynomials}
 

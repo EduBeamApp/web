@@ -1,5 +1,5 @@
 ---
-description: "Enam balok, portal, dan rangka batang yang sudah dihitung dan terbuka di EduBeam dengan satu klik, masing-masing dengan latihan dan jawaban untuk dicocokkan."
+description: "Sembilan balok, portal, dan rangka batang yang sudah dihitung, enam statis dan tiga bergetar, yang terbuka di EduBeam dengan satu klik, masing-masing dengan latihan dan jawaban untuk dicocokkan."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Setiap kartu di bawah adalah model interaktif yang sudah dihitung. Klik salah sa
 
 Model yang sama ada di aplikasi di **☰ → Contoh**, dan [run.edubeam.app/?panel=examples&lang=id](https://run.edubeam.app/?panel=examples&lang=id){target="_blank"} langsung membuka galeri tersebut.
 
-::callout{type="info" title="Satu tipe batang untuk keenam contoh"}
-Semua contoh memakai batang baja yang sama: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (sehingga $EI = 17\,548$ kNm²), luas penampang $1\ \text{m}^2$, dan kekakuan geser yang sangat besar sehingga deformasi aksial dan geser dapat diabaikan. Karena itu, rumus buku teks untuk balok langsing cocok dengan aplikasi sampai digit terakhir yang ditampilkan. Tinggi penampangnya $1$ m; nilai ini hanya berpengaruh pada beban suhu.
+::callout{type="info" title="Satu tipe batang untuk semua contoh"}
+Semua contoh memakai batang baja yang sama: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (sehingga $EI = 17\,548$ kNm²), luas penampang $1\ \text{m}^2$, dan kekakuan geser yang sangat besar sehingga deformasi aksial dan geser dapat diabaikan. Karena itu, rumus buku teks untuk balok langsing cocok dengan aplikasi sampai digit terakhir yang ditampilkan. Tinggi penampangnya $1$ m; nilai ini hanya berpengaruh pada beban suhu. Pengecualiannya, lantai portal geser seratus kali lebih kaku terhadap lentur, dan contoh getaran mendapatkan massanya hanya dari massa yang diletakkan padanya: massa jenis material tidak dipakai.
 ::
 
 ## Usulan latihan {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Balok statis tertentu bebas memuai dan melentur, sehingga tidak ada gaya dalam. B bergeser keluar sejauh $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. Sisi bawah yang lebih dingin memendek, sehingga balok melengkung ke atas dengan kelengkungan $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m: kedua ujung berotasi sebesar $\kappa L/2 = 0{,}48$ mrad dan tengah bentang naik $\kappa L^2/8 = 0{,}96$ mm.
 - Dengan kedua ujung ditahan dalam arah x: $N = -EA\alpha\Delta T_c = -50\,400$ kN, tekan. Besarnya berasal dari luas penampang fiktif 1 m²; profil IPE 200 dengan luas 28,48 cm² akan memikul 143,5 kN.
 - Dengan kedua ujung terjepit: momen konstan $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm di sepanjang balok.
+::
+
+## Getaran {#vibration}
+
+Tiga contoh terakhir terbuka dalam [analisis modal](/id/essentials/modal-analysis): sebagai pengganti beban, contoh-contoh ini memikul massa, dan bilah mode di bawah gambar memberikan frekuensi $f$, periode $T$, dan frekuensi sudut $\omega$ setiap mode. Jawabannya berupa frekuensi, jadi periksalah di bilah mode atau di tab **Hasil**.
+
+### Massa pada kantilever {#exercise-mass-on-a-cantilever}
+
+Kantilever sepanjang 3 m, terjepit di A, dengan massa 500 kg di ujung bebasnya B. Baloknya sendiri tidak bermassa.
+
+::model-figure{caption="Jepit di A, 500 kg di B: mode pertama"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Tentukan kekakuan ujungnya, yaitu gaya yang melenturkannya sejauh 1 m, lalu $\omega$, $f$, dan $T$ massa yang bergetar naik turun. Bandingkan dengan mode 1.
+2. Gandakan massanya menjadi 1000 kg. Seberapa besar frekuensinya berubah?
+3. Kembali ke 500 kg, buat kantilever sepanjang 6 m: seret B, atau ubah x-nya di tab **Joint**.
+
+**Perhatikan** mode 2, pada frekuensi yang jauh lebih tinggi: apa yang dilakukan massa di sana, dan kekakuan mana yang menahannya?
+
+::callout{type="details" title="Jawaban"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, sehingga $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz, dan $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: massa dua kali lipat memberikan $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: panjang dua kali lipat memberikan $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- Mode 2 menggerakkan massa searah balok, yang hanya ditahan oleh kekakuan aksial $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, jauh di atas mode lentur.
+::
+
+### Portal dua lantai {#exercise-two-storey-shear-frame}
+
+Dua lantai, masing-masing setinggi 3 m dan selebar 5 m, di atas kolom yang terjepit di A dan B. Lantainya seratus kali lebih kaku terhadap lentur daripada kolom, dan masing-masing memikul 4 t, 2000 kg di setiap ujungnya.
+
+::model-figure{caption="Lantai 4 t di atas kolom fleksibel: mode pertama, kedua lantai bergoyang ke arah yang sama"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Anggap lantainya kaku sempurna: setiap tingkat kemudian menjadi pegas dengan kekakuan $k = 2 \cdot 12EI/h^3$, dengan kedua kolomnya terjepit di kedua ujung, dan setiap lantai menjadi massa $m$. Tuliskan dua persamaan gerak dan tentukan $f_1$ dan $f_2$.
+2. Tentukan bentuk modenya: seberapa jauh lantai atas bergerak untuk setiap meter gerakan lantai pertama, pada masing-masing mode? Bandingkan dengan mode 1 dan 2.
+3. Buat lantainya sefleksibel kolom: di tab **Penampang**, beri penampang 2 nilai $I_y$ yang sama dengan penampang 1.
+
+**Perhatikan** kedua mode tersebut: pada mode pertama kedua lantai bergoyang ke arah yang sama, pada mode kedua berlawanan arah. Enam mode di atasnya, pada ratusan hertz, meregangkan kolom dan lantai searah sumbunya.
+
+::callout{type="details" title="Jawaban"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m dan $m = 4000$ kg. Persamaan $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ dan $m\ddot{x}_2 - kx_1 + kx_2 = 0$ memberikan $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, sehingga $f_1 = 6{,}142$ Hz dan $f_2 = 16{,}08$ Hz. Aplikasi memberikan 6,087 dan 16,03 Hz, sedikit lebih rendah, karena lantainya kaku tetapi tidak kaku sempurna.
+- Lantai atas bergerak $x_2/x_1 = 1{,}618$ kali sejauh lantai pertama pada mode 1 (aplikasi 1,630) dan $-0{,}618$ kali pada mode 2 (aplikasi $-0{,}613$).
+- Dengan lantai yang fleksibel, puncak kolom berotasi, dan tingkat-tingkatnya jauh lebih lunak: 3,922 Hz dan 13,66 Hz. Model portal geser tidak lagi berlaku.
+::
+
+### Balok dengan massanya sendiri {#exercise-beam-with-its-own-mass}
+
+Balok sederhana sepanjang 6 m yang massanya adalah massanya sendiri, 50 kg/m, tersebar pada tiga elemen sepanjang 2 m.
+
+::model-figure{caption="Balok sederhana, 50 kg/m: mode pertama, setengah gelombang sinus"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Hitung tiga frekuensi alami pertama secara manual, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Bandingkan dengan mode 1 sampai 3. Mode mana yang digambarkan model dengan baik, dan mana yang tidak?
+3. Bagi setiap elemen menjadi dua: klik elemen → **Bagi dua di tengah**. Kedua bagiannya tetap memiliki 50 kg/m. Bandingkan lagi.
+
+**Perhatikan** bentuk modenya: satu, dua, dan tiga setengah gelombang sinus, dengan mode yang lebih tinggi digambar dengan makin sedikit elemen per gelombang.
+
+::callout{type="details" title="Jawaban"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, sehingga $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz, dan $f_3 = 9f_1 = 232{,}6$ Hz.
+- Tiga elemen: 25,87 Hz, 104,6 Hz, dan 258,2 Hz. Mode pertama berselisih kurang dari 0,1 %, mode kedua 1 % terlalu tinggi, mode ketiga 11 %: dengan tiga elemen untuk tiga setengah gelombang, bentuk kubik per elemen tidak dapat mengikutinya.
+- Enam elemen: 25,85 Hz, 103,5 Hz, dan 233,6 Hz; mode ketiga kini berselisih kurang dari 0,4 %. Massa di sepanjang elemen tidak eksak, berbeda dengan semua hal dalam analisis statis, sehingga membagi batang ada gunanya; lihat [Bagi batang untuk mode yang lebih tinggi](/id/essentials/modal-analysis#divide-members).
 ::
 
 ## Tutorial lengkap {#worked-tutorials}

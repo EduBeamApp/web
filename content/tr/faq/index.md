@@ -11,7 +11,7 @@ Kısa cevaplar; her birinde konuyu ayrıntılı anlatan sayfaya bir bağlantı v
 
 ### EduBeam nedir? {#what-is-edubeam}
 
-Düzlem kirişlerin, çerçevelerin ve kafes sistemlerin doğrusal statik analizi için ücretsiz ve açık kaynaklı bir uygulama; anında geri bildirim isteyen öğrenciler, öğretim elemanları ve mühendisler için yapıldı. Tarayıcıda çalışır. Neler yapıp neler yapmadığı [Giriş](/tr/guide/introduction) sayfasında listelenir.
+Düzlem kirişlerin, çerçevelerin ve kafes sistemlerin doğrusal statik analizi, doğal frekansları ve mod şekilleri için ücretsiz ve açık kaynaklı bir uygulama; anında geri bildirim isteyen öğrenciler, öğretim elemanları ve mühendisler için yapıldı. Tarayıcıda çalışır. Neler yapıp neler yapmadığı [Giriş](/tr/guide/introduction) sayfasında listelenir.
 
 ### Gerçekten ücretsiz mi? Hesap gerekiyor mu? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Mesnet için kirişin üzerine fareyle bir düğüm ekleyin (imleç simgeli **D�
 
 ### Zati ağırlık uygulayabilir miyim? {#can-i-apply-self-weight}
 
-Otomatik olarak uygulanmaz: malzemenin yoğunluğu statik analizde kullanılmaz. Zati ağırlığı $f_z = \rho g A$ değerinde düzgün yayılı yük olarak ekleyin; örneğin bir IPE 200 için $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, yani 0,22 kN/m.
+Otomatik olarak uygulanmaz: malzemenin yoğunluğu statik analizde kullanılmaz. Zati ağırlığı $f_z = \rho g A$ değerinde düzgün yayılı yük olarak ekleyin; örneğin bir IPE 200 için $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, yani 0,22 kN/m. [Modal analiz](/tr/essentials/modal-analysis#what-a-mass-means) için çubuğun kendi kütlesini de aynı şekilde, $\rho A = 22{,}4$ kg/m değerinde bir eleman kütlesi olarak ekleyin.
 
 ### Eğik mesnet modelleyebilir miyim? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam Timoshenko kiriş elemanları kullanır; bu yüzden sehim, ders kitabı 
 
 ### Sonuçlar ne kadar doğru? Daha fazla eleman gerekir mi? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-Doğrusal statikte kiriş elemanı EduBeam'in sunduğu her yük türü için kesin sonuç verir; bu yüzden her çubuk için tek eleman yeterlidir ve sıklaştırılacak bir ağ yoktur. Düğümleri yalnızca mesnet, mafsal, kesit değişimi, düğüm yükü ya da okumak istediğiniz bir yer değiştirme için ekleyin. Bkz. [Hassasiyet ve doğruluk](/tr/essentials/results#precision-and-accuracy).
+Doğrusal statikte kiriş elemanı EduBeam'in sunduğu her yük türü için kesin sonuç verir; bu yüzden her çubuk için tek eleman yeterlidir ve sıklaştırılacak bir ağ yoktur. Düğümleri yalnızca mesnet, mafsal, kesit değişimi, düğüm yükü ya da okumak istediğiniz bir yer değiştirme için ekleyin. Bkz. [Hassasiyet ve doğruluk](/tr/essentials/results#precision-and-accuracy). [Modal analiz](/tr/essentials/modal-analysis#divide-members) bunun istisnasıdır: çubuk boyunca yayılı bir kütlede daha fazla eleman, yüksek modları daha iyi tanımlar.
 
 ### EduBeam sonuçları nasıl hesaplar? {#how-does-edubeam-compute-the-results}
 

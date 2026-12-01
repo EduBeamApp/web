@@ -1,5 +1,5 @@
 ---
-description: "Metoda deplasărilor în formă matriceală, așa cum o aplică EduBeam, rezolvată de mână pe o grindă încastrată și simplu rezemată: numerotarea gradelor de libertate, asamblarea, reazemele, reacțiunile și eforturile în bare."
+description: "Metoda deplasărilor în formă matriceală, așa cum o aplică EduBeam, rezolvată de mână pe o grindă încastrată și simplu rezemată: numerotarea gradelor de libertate, asamblarea, reazemele, reacțiunile și eforturile în bare, precum și analiza modală a frecvențelor proprii."
 source: site
 ---
 
@@ -170,6 +170,42 @@ O structură care se poate mișca fără să se deformeze are matricea de rigidi
 3. **După calcul**, o deplasare sau o rotire mai mare de $10^6$ m sau rad înseamnă că matricea era singulară, până la erorile de rotunjire. EduBeam numește nodurile și direcțiile care se mișcă: *Structura este instabilă: … se deplasează practic fără rezistență.* Tot aici ajunge și un material sau o secțiune introduse cu valoarea zero sau în unitatea greșită.
 
 O rotire de care nu este legat nimic, într-un nod în care toate barele sunt articulate, nu este un mecanism: programul o lasă egală cu zero. [Depanare](/ro/reference/troubleshooting#no-results-are-drawn) explică fiecare mesaj și cum rezolvi problema.
+
+## Vibrații proprii {#modal-analysis}
+
+[Analiza modală](/ro/essentials/modal-analysis) folosește aceeași numerotare, aceleași matrice de rigiditate ale elementelor și aceeași împărțire în grade de libertate libere și blocate. În locul vectorului încărcărilor asamblează o **matrice a maselor** $\mathbf{M}$, iar în locul unui sistem de ecuații rezolvă o problemă de valori proprii. O structură liberă, neamortizată, care se mișcă după $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ satisface $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, adică
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Fiecare soluție este un mod propriu: pulsația lui proprie $\omega$, frecvența $f = \omega/2\pi$, perioada $T = 1/f$ și forma $\mathbf{x}$. Reazemele țin gradele lor de libertate la zero, așa că participă doar blocurile libere; încărcările nu joacă niciun rol.
+
+**Matricea maselor.** O masă nodală $m$ adaugă $m$ pe diagonală la $u$ și $w$ ale nodului și nimic la $\varphi$: o masă concentrată nu are inerție la rotire. O masă pe element $\mu$ [kg/m] adaugă matricea maselor **consistentă** a elementului, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, construită din aceleași funcții de formă $\mathbf{N}$ ca săgeata și transformată în axe globale la fel ca rigiditatea. Pentru o bară zveltă, partea ei de încovoiere este clasica
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+pe $(w_1, \varphi_1, w_2, \varphi_2)$, cu semnele [axelor EduBeam, z în jos și rotiri în sens antiorar](/ro/elements/beam#local-stiffness-matrix), iar partea ei axială este $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ pe $(u_1, u_2)$. Un capăt articulat se condensează la fel ca la rigiditate. Spre deosebire de rigiditate, această matrice nu este exactă: o formă cubică descrie bine cel mai jos mod al unei bare, iar pe cele superioare, cu unde mai scurte decât bara, din ce în ce mai puțin bine. De aceea analiza modală, spre deosebire de cea statică, devine mai precisă când o bară este [împărțită în mai multe elemente](/ro/essentials/modal-analysis#divide-members).
+
+**Grade de libertate fără masă.** Un grad de libertate fără masă, de exemplu rotirea de sub o masă concentrată, nu are inerție: în fiecare moment ia poziția pe care i-o dă rigiditatea lui. Dacă împărțim gradele de libertate libere în cele cu masă, $m$, și cele fără masă, $s$, rândurile celor fără masă spun $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Ele se condensează static, la fel ca o articulație la capăt:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Așadar există atâtea moduri câte grade de libertate cu masă există. Pentru [masa de pe o consolă](/ro/essentials/modal-analysis#check-by-hand), condensarea rotirii de la capăt din blocul de capăt al grinzii lasă $3EI/L^3$ pentru săgeata de la capăt, iar singurul mod de încovoiere este $\omega^2 = 3EI/(mL^3)$.
+
+**Rezolvarea.** $\mathbf{M}_{mm}$ este simetrică și pozitiv definită, așa că factorul ei Cholesky $\mathbf{L}$ transformă problema într-una simetrică obișnuită, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ cu $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, rezolvată pentru toate valorile proprii deodată prin reducere Householder și iterații QL. Modurile sunt ordonate de la cel mai jos, iar fiecare formă este scalată astfel încât $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; mărimea ei nu înseamnă nimic altceva. Un mecanism care are masă dă $\omega = 0$, un mod la 0 Hz. Un mecanism fără masă face $\mathbf{K}_{ss}$ singulară și este semnalat ca eroare.
 
 ## Rulează singur programul de calcul {#library}
 

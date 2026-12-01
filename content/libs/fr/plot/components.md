@@ -40,6 +40,7 @@ Dessine une structure plane et ses résultats. Guide : [StructurePlot](/fr/plot
 | `diagramSize` | `number` | `48`, compact `26` | Longueur de la plus grande ordonnée d’un diagramme |
 | `deformedSize` | `number` | `30`, compact `18` | Plus grand déplacement de la déformée |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Échelle fixe en px par unité SI pour un résultat, à la place de `diagramSize` ou `deformedSize` |
+| `displacementValues` | `boolean` | `true` | Inscrit le plus grand déplacement de la déformée ; `false` pour un [mode de vibration](/fr/plot/structure-plot#a-vibration-mode), dont la grandeur n’a pas de sens |
 | `momentOnTensionSide` | `boolean` | `true` | M du côté tendu ; `false` pour le côté comprimé |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Valeurs horizontales, ou orientées le long de leur ordonnée |
 | `reactionLabels` | `'values' \| 'names'` | `'values'` | Les réactions telles qu’elles agissent, avec leur valeur ; ou, pour un exercice, chaque direction bloquée nommée (*A<sub>x</sub>*, *M<sub>A</sub>*) et orientée dans le sens compté comme positif. Les noms n’ont pas besoin de résultats : [Réactions inconnues](/fr/plot/structure-plot#reactions-as-unknowns) |

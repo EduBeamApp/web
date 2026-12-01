@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Μια σελίδα που δείχνει το σχήμα δεν επιλύει τότε τίποτε: η δουλειά γίνεται μία φορά, κατά το build. Η σελίδα [Ενσωμάτωση](/el/plot/embedding#ship-the-drawing-not-the-solver) δείχνει την πλευρά του component και η σελίδα [Μοντέλο σχήματος](/el/plot/model) τη μορφή των δεδομένων.
 
+Η ιδιομορφή ενός `ModalSolver` σχεδιάζεται από το `modelFromSolver(modal, { mode: 0 })`, μαζί με τις μάζες: δείτε [Μια ιδιομορφή](/el/plot/structure-plot#a-vibration-mode).
+
 Όλα τα υπόλοιπα, από τα χρώματα έως την ανάγνωση τιμών με το δείκτη του ποντικιού και τα φορτία που σύρονται, βρίσκονται στην [τεκμηρίωση του @edubeam/plot](/el/plot/getting-started).

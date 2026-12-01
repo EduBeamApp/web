@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Elastisite modülü $E$ | Pa | her zaman |
 | `g` | Kayma modülü $G$ | Pa | her zaman; `k` çok büyükse (kayma şekil değiştirmesi yoksa) gerekmez |
 | `alpha` | Isıl genleşme katsayısı $\alpha$ | 1/K | sıcaklık yüklemeleri |
-| `d` | Yoğunluk $\rho$ | kg/m³ | statik analizde kullanılmaz |
+| `d` | Yoğunluk $\rho$ | kg/m³ | kullanılmaz: [`ModalSolver`](/tr/solver/vibration#masses) bile okumaz |
 
 Vermediğiniz bir parametre tipik bir değer değil, **1** olur ve hiçbir şey sizi uyarmaz. Başlarken sayfasındaki kirişte `g` değerini unutursanız sehim 22 700 km çıkar.
 

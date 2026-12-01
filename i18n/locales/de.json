@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Temperaturlast",
         "blurb": "Einfeldträger mit 8 m Spannweite unter gleichmäßiger und ungleichmäßiger Temperaturlast."
+      },
+      "massOnCantilever": {
+        "title": "Masse am Kragträger",
+        "blurb": "500 kg am Ende eines leichten 3-m-Kragträgers: eine Eigenform quer dazu, von Hand prüfbar, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Zweigeschossiger Rahmen",
+        "blurb": "Steife Decken von 4 t auf nachgiebigen Stützen: in der 1. Eigenform schwingen die Geschosse gemeinsam, in der 2. gegeneinander."
+      },
+      "beamOwnMass": {
+        "title": "Träger mit Eigenmasse",
+        "blurb": "Einfeldträger 6 m mit 50 kg/m: die Eigenformen sind Sinushalbwellen, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "SI- oder US-Einheiten, z nach unten oder y nach oben wie im Lehrbuch."
         }
       }
+    },
+    "modal": {
+      "title": "Eigenfrequenzen und Eigenformen",
+      "lede": "Schalten Sie die Berechnung von Linear statisch auf Modalanalyse um, und dasselbe Modell liefert seine Eigenfrequenzen und Eigenformen. Statt Lasten geben Sie ihm Massen.",
+      "items": {
+        "masses": {
+          "title": "Massen, gesetzt wie Lasten",
+          "body": "Eine Knotenmasse in kg auf einem Knoten, eine Elementmasse in kg/m entlang eines Elements, gesetzt mit dem Lastwerkzeug oder über das Menü eines Knotens oder Elements. Die Dichte des Materials wird nicht verwendet, Sie entscheiden also, was Masse hat."
+        },
+        "modes": {
+          "title": "Eine Eigenform nach der anderen",
+          "body": "Die Leiste der Eigenformen gibt für jede Eigenform die Frequenz f, die Periode T und die Kreisfrequenz ω an. Blättern Sie von der niedrigsten an durch die Eigenformen und lassen Sie die angezeigte als Animation schwingen."
+        },
+        "results": {
+          "title": "In den Tabellen und im Bericht",
+          "body": "Der Reiter Ergebnisse listet jede Eigenform und ihre Werte an den Knoten auf. Der Bericht enthält das Modell mit seinen Massen und bis zu sechs Eigenformen."
+        }
+      },
+      "link": "So funktioniert die Modalanalyse",
+      "examplesLink": "Drei Schwingungsbeispiele",
+      "modeOf": "Eigenform {n} von {count}",
+      "prevMode": "Vorherige Eigenform",
+      "nextMode": "Nächste Eigenform",
+      "caption": "Der zweigeschossige Rahmen aus den Beispielen der App, direkt auf dieser Seite berechnet: Decken von 4 t auf nachgiebigen Stützen."
     },
     "heritage": {
       "title": "Open Source, mit Wurzeln in der Lehre",

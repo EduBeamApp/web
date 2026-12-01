@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | ขนาดตัวอักษร |
 | `diagramSize` | `number` | `48`, compact `26` | ความยาวของออร์ดิเนตที่ยาวที่สุดในแผนภาพ |
 | `deformedSize` | `number` | `30`, compact `18` | การกระจัดที่มากที่สุดบนรูปร่างที่เสียรูป |
+| `displacementValues` | `boolean` | `true` | เขียนค่าการกระจัดที่มากที่สุดของรูปร่างที่เสียรูป ใช้ `false` สำหรับ[โหมดการสั่น](/th/plot/structure-plot#a-vibration-mode) ซึ่งขนาดไม่มีความหมาย |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | มาตราส่วนคงที่เป็น px ต่อหน่วย SI ของผลลัพธ์ ใช้แทน `diagramSize` หรือ `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M อยู่ทางด้านรับแรงดึง `false` คือด้านรับแรงอัด |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | ค่าตั้งตรง หรือหมุนไปตามออร์ดิเนต |

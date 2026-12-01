@@ -1,5 +1,5 @@
 ---
-description: "Six poutres, portiques et treillis déjà calculés, à ouvrir dans EduBeam en un clic, avec exercices, points à observer et solutions pour vérifier vos calculs."
+description: "Neuf poutres, portiques et treillis déjà calculés, six statiques et trois en vibration, à ouvrir dans EduBeam en un clic, avec exercices, points à observer et solutions pour vérifier vos calculs."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Chaque vignette ci-dessous est un modèle interactif, déjà calculé. Cliquez s
 
 Les mêmes modèles se trouvent dans l’application sous **☰ → Exemples**, et le lien [run.edubeam.app/?panel=examples&lang=fr](https://run.edubeam.app/?panel=examples&lang=fr){target="_blank"} ouvre directement cette galerie.
 
-::callout{type="info" title="Une même barre pour les six exemples"}
-Tous les exemples utilisent la même barre en acier : $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (donc $EI = 17\,548$ kNm²), une aire de $1\ \text{m}^2$ et une rigidité à l’effort tranchant si grande que les déformations d’effort normal et d’effort tranchant sont négligeables. Les formules des manuels pour les poutres élancées concordent donc avec l’application sur tous les chiffres affichés. La hauteur de section vaut $1$ m, ce qui ne compte que pour la charge thermique.
+::callout{type="info" title="Une même barre pour tous les exemples"}
+Tous les exemples utilisent la même barre en acier : $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (donc $EI = 17\,548$ kNm²), une aire de $1\ \text{m}^2$ et une rigidité à l’effort tranchant si grande que les déformations d’effort normal et d’effort tranchant sont négligeables. Les formules des manuels pour les poutres élancées concordent donc avec l’application sur tous les chiffres affichés. La hauteur de section vaut $1$ m, ce qui ne compte que pour la charge thermique. Seule exception, les planchers du portique à deux niveaux sont cent fois plus rigides en flexion. Les exemples de vibrations ne tirent leur masse que des masses qui y sont placées : la masse volumique du matériau n’est pas utilisée.
 ::
 
 ## Exercices proposés {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Une poutre isostatique peut librement s’allonger et fléchir : il n’y a donc aucun effort interne. B glisse vers l’extérieur de $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. La face inférieure, plus froide, se raccourcit : la poutre se cintre vers le haut avec une courbure $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m ; les extrémités tournent de $\kappa L/2 = 0{,}48$ mrad et le milieu de la portée monte de $\kappa L^2/8 = 0{,}96$ mm.
 - Avec les deux extrémités bloquées selon x : $N = -EA\alpha\Delta T_c = -50\,400$ kN, compression. Cette valeur vient de l’aire fictive de 1 m² ; un IPE 200 de 28,48 cm² reprendrait 143,5 kN.
 - Avec les deux extrémités encastrées : un moment constant $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm sur toute la poutre.
+::
+
+## Vibrations {#vibration}
+
+Les trois derniers exemples s’ouvrent en [analyse modale](/fr/essentials/modal-analysis) : au lieu de charges, ils portent des masses, et la barre des modes sous le dessin donne pour chaque mode sa fréquence $f$, sa période $T$ et sa pulsation $\omega$. Leurs solutions sont des fréquences : vérifiez-les dans la barre des modes ou dans l’onglet *Résultats*.
+
+### Masse sur une console {#exercise-mass-on-a-cantilever}
+
+Une console de 3 m, encastrée en A, avec une masse de 500 kg à son extrémité libre B. La poutre elle-même n’a pas de masse.
+
+::model-figure{caption="Encastrement en A, 500 kg en B : le premier mode"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Calculez la raideur de l’extrémité, la force qui la fait fléchir de 1 m, puis $\omega$, $f$ et $T$ de la masse qui oscille verticalement. Comparez-les avec le mode 1.
+2. Doublez la masse à 1000 kg. De combien la fréquence change-t-elle ?
+3. Revenez à 500 kg et allongez la console à 6 m : faites glisser B, ou modifiez son x dans l’onglet *Nœuds*.
+
+**Observez** le mode 2, à une fréquence bien plus élevée : que fait la masse, et quelle rigidité la retient ?
+
+::callout{type="details" title="Solutions"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, donc $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz et $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$ : une masse deux fois plus grande donne $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$ : une longueur deux fois plus grande donne $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- Le mode 2 déplace la masse le long de la poutre, ce que seule la rigidité axiale $EA/L = 7 \cdot 10^7$ kN/m empêche : $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, bien au-dessus du mode de flexion.
+::
+
+### Portique à deux niveaux {#exercise-two-storey-shear-frame}
+
+Deux niveaux, chacun de 3 m de haut et 5 m de large, sur des poteaux encastrés en A et B. Les planchers sont cent fois plus rigides en flexion que les poteaux, et chacun porte 4 t, 2000 kg à chaque extrémité.
+
+::model-figure{caption="Planchers de 4 t sur des poteaux souples : le premier mode, les deux niveaux se déplaçant dans le même sens"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Considérez les planchers comme rigides : chaque niveau est alors un ressort de raideur $k = 2 \cdot 12EI/h^3$, ses deux poteaux étant encastrés aux deux extrémités, et chaque plancher une masse $m$. Écrivez les deux équations du mouvement et calculez $f_1$ et $f_2$.
+2. Déterminez les déformées modales : de combien se déplace le plancher supérieur pour chaque mètre de déplacement du premier plancher, dans chaque mode ? Comparez avec les modes 1 et 2.
+3. Rendez les planchers aussi souples que les poteaux : dans l’onglet *Sections*, donnez à la section 2 le même $I_y$ qu’à la section 1.
+
+**Observez** les deux modes : dans le premier, les deux planchers se déplacent dans le même sens, dans le second en sens opposés. Les six modes au-dessus, à des centaines de hertz, allongent et raccourcissent les poteaux et les planchers selon leur axe.
+
+::callout{type="details" title="Solutions"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m et $m = 4000$ kg. Les équations $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ et $m\ddot{x}_2 - kx_1 + kx_2 = 0$ donnent $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, donc $f_1 = 6{,}142$ Hz et $f_2 = 16{,}08$ Hz. L’application donne 6,087 et 16,03 Hz, un peu moins, car les planchers sont rigides mais pas infiniment.
+- Le plancher supérieur se déplace $x_2/x_1 = 1{,}618$ fois autant que le premier plancher dans le mode 1 (l’application : 1,630) et $-0{,}618$ fois dans le mode 2 (l’application : $-0{,}613$).
+- Avec des planchers souples, les têtes des poteaux tournent et les niveaux sont beaucoup plus souples : 3,922 Hz et 13,66 Hz. Le modèle du portique à planchers rigides ne s’applique plus.
+::
+
+### Poutre avec sa masse propre {#exercise-beam-with-its-own-mass}
+
+Une poutre sur deux appuis de 6 m dont la masse est sa masse propre, 50 kg/m, répartie sur trois éléments de 2 m.
+
+::model-figure{caption="Poutre sur deux appuis, 50 kg/m : le premier mode, une demi-onde de sinusoïde"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Calculez à la main les trois premières fréquences propres, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Comparez-les avec les modes 1 à 3. Quel mode le modèle décrit-il bien, et lequel non ?
+3. Divisez chaque élément en deux : cliquez dessus → **Diviser en deux**. Les deux moitiés conservent les 50 kg/m. Comparez à nouveau.
+
+**Observez** les déformées modales : une, deux et trois demi-ondes de sinusoïde, les plus élevées dessinées avec de moins en moins d’éléments par onde.
+
+::callout{type="details" title="Solutions"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, donc $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s : $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz et $f_3 = 9f_1 = 232{,}6$ Hz.
+- Trois éléments : 25,87 Hz, 104,6 Hz et 258,2 Hz. Le premier mode est exact à 0,1 % près, le deuxième 1 % trop haut, le troisième 11 % : avec trois éléments pour trois demi-ondes, une forme cubique par élément ne peut pas la suivre.
+- Six éléments : 25,85 Hz, 103,5 Hz et 233,6 Hz, le troisième désormais à 0,4 % près. Une masse le long d’un élément n’est pas exacte, contrairement à tout le calcul statique : diviser les barres est donc payant ; voir [Diviser les barres pour les modes supérieurs](/fr/essentials/modal-analysis#divide-members).
 ::
 
 ## Tutoriels détaillés {#worked-tutorials}

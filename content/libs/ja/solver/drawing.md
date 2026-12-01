@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 こうすると、図を表示するページでは何も解きません。計算はビルド時に 1 回行うだけです。コンポーネント側の使い方は[埋め込み](/ja/plot/embedding#ship-the-drawing-not-the-solver)に、データ形式は[描画モデル](/ja/plot/model)にあります。
 
+`ModalSolver` のモード形は、`modelFromSolver(modal, { mode: 0 })` から質量とともに描けます：[振動モード](/ja/plot/structure-plot#a-vibration-mode)を参照してください。
+
 色の設定から、マウスを重ねたときの値の表示、ドラッグできる荷重まで、ほかのすべては [@edubeam/plot のドキュメント](/ja/plot/getting-started)にあります。

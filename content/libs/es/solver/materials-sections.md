@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Módulo de Young $E$ | Pa | siempre |
 | `g` | Módulo de cortante $G$ | Pa | siempre, salvo que `k` sea enorme (sin deformación por cortante) |
 | `alpha` | Coeficiente de dilatación térmica $\alpha$ | 1/K | cargas térmicas |
-| `d` | Densidad $\rho$ | kg/m³ | nada en un análisis estático |
+| `d` | Densidad $\rho$ | kg/m³ | nada: ni siquiera [`ModalSolver`](/es/solver/vibration#masses) la lee |
 
 Un parámetro que omites vale **1**, no un valor típico, y nada te avisa. Olvida `g` en la viga de Primeros pasos y su flecha será de 22 700 km.
 

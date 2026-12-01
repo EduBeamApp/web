@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | पृष्ठभूमि को `paper` रंग से भरना; `false` उसे पारदर्शी छोड़ता है |
 | `title` | none | SVG के `<title>` के रूप में लिखा जाता है |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | बनाई गई लेयरों के अलावा वे लेयर, लेबल शैलियाँ और प्रतिक्रिया लेबल शैलियाँ जिनके लिए जगह छोड़नी है, ताकि क्रम से बनते चित्र की फ़ाइलें मेल खाएँ: [Beamer में क्रम से बनता चित्र](/hi/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | कंपोनेंट के props जैसा ही अर्थ |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | कंपोनेंट के props जैसा ही अर्थ |
 
 `PRINT_COLORS` सफ़ेद पर EduBeam ऐप के रंग हैं: ink `#16182b`, अक्षीय बल `#2222ff`, अपरूपण बल `#00af00`, बंकन आघूर्ण `#ff2222`, भार `#ff8700`, प्रतिक्रियाएँ `#a020f0`। हर लेबल दो बार लिखा जाता है, नीचे पृष्ठभूमि के रंग में halo और उसके ऊपर पाठ, क्योंकि हर SVG प्रोग्राम `paint-order` नहीं समझता; और subscript, जैसे प्रतिक्रियाओं के नामों *A<sub>x</sub>* में, साधारण संख्याओं वाला एक `tspan` होता है, जिसे Word और Inkscape पढ़ लेते हैं। `reserve` के बिना फ़ाइल उन्हीं लेयरों के अनुसार फ़िट होती है जिन्हें वह बनाती है।
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [अभ्यास और प्रश्नपत्र](/hi/plot/exercises#figures-for-latex-and-word) पृष्ठ हर विद्यार्थी के अभ्यास और उत्तर कुंजी के लिए एक फ़ाइल लिखता है।
 
-## सॉल्वर से {#a-standalone-svg-file}
+## सॉल्वर से {#from-a-solver}
 
 | Export | Signature | क्या करता है |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | सॉल्वर को साधारण [प्लॉट मॉडल](/hi/plot/model) में पढ़ता है; परिणाम केवल हल किए गए लोड केस के लिए |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, `solver.loadCases` में index |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: `solver.loadCases` में index, और हल किए गए `ModalSolver` के लिए `solver.modes` में index, जिसका आकार तब परिणामों में आता है: [कंपन का मोड](/hi/plot/model#a-vibration-mode) |
 
 ## खंडशः बहुपद {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `formatNumber` | `(value, format?) => string` | असली ऋण चिह्न के साथ संख्या, कभी −0 नहीं |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: किसी इकाई में SI मान, narrow no-break space के साथ |
 
-`Unit` का रूप `{ symbol, scale }` है, दिखाया गया मान = SI मान × `scale`। `Units` में हर `UnitKind` के लिए एक इकाई है: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` और `temperature`।
+`Unit` का रूप `{ symbol, scale }` है, दिखाया गया मान = SI मान × `scale`। `Units` में हर `UnitKind` के लिए एक इकाई है: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, और 0.4.0 से `mass` और `massPerLength`, `KN_UNITS` और `SI_UNITS` दोनों में kg और kg/m। जो `Units` object आप पूरा ख़ुद लिखते हैं, उसमें दोनों द्रव्यमान इकाइयाँ भी चाहिए; `resolveUnits` उन्हें भर देता है।
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

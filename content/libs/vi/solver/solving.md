@@ -77,6 +77,6 @@ Mỗi lần mô hình lớn gấp đôi, thời gian tăng từ sáu đến chí
 
 Mọi bài tập, khung và dàn trong môn Cơ học kết cấu đều nằm gọn trong giới hạn này. Thư viện không dành cho mô hình hàng nghìn thanh.
 
-## Không có phân tích nào khác {#no-other-analyses}
+## Các phân tích khác {#other-analyses}
 
-Phiên bản này chỉ giải bài toán tĩnh tuyến tính. Mã nguồn có một bộ giải bài toán trị riêng để tính tần số dao động riêng, nhưng nó không nằm trong gói đã phát hành: không thể import `EigenValueDynamicSolver` từ `@edubeam/fem`.
+Ngoài bài toán tĩnh tuyến tính, bản 0.4.0 tìm tần số dao động riêng và dạng dao động bằng `ModalSolver`: xem [Dao động riêng](/vi/solver/vibration). Không có phân tích mất ổn định, phân tích bậc hai hay phân tích lịch sử thời gian. `EigenValueDynamicSolver`, vốn chưa bao giờ được export trong mã nguồn trước đây, đã bị xóa, cùng với những gì nó để lại trên `LoadCase`, `Node` và `Beam2D`.

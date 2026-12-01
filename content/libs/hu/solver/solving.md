@@ -77,6 +77,6 @@ A modell méretének minden megduplázása hat-kilencszer hosszabb időt jelent.
 
 Egy tartók statikája kurzus minden feladata, kerete és rácsos tartója bőven belefér. Több ezer rúdból álló modellekhez nem készült.
 
-## Más számítás nincs {#no-other-analyses}
+## Más számítások {#other-analyses}
 
-Ez a verzió csak lineáris statikai feladatokat old meg. A forráskód tartalmaz egy sajátérték-megoldót a sajátfrekvenciák meghatározásához, de az nem része a közzétett csomagnak: az `EigenValueDynamicSolver` nem importálható az `@edubeam/fem` csomagból.
+A lineáris statikán kívül a 0.4.0 a `ModalSolver` segítségével sajátfrekvenciákat és rezgésalakokat is meghatároz: lásd [Sajátrezgés](/hu/solver/vibration). Kihajlás-, másodrendű és időtörténeti számítás nincs. A korábbi forráskódok sosem exportált `EigenValueDynamicSolver` osztálya megszűnt, a `LoadCase`, `Node` és `Beam2D` osztályban hagyott maradványaival együtt.

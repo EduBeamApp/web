@@ -1,5 +1,5 @@
 ---
-description: "Sześć rozwiązanych belek, ram i kratownic do otwarcia w EduBeamie jednym kliknięciem, z ćwiczeniami i odpowiedziami do sprawdzenia obliczeń ręcznych."
+description: "Dziewięć rozwiązanych belek, ram i kratownic, sześć statycznych i trzy drgające, do otwarcia w EduBeamie jednym kliknięciem, z ćwiczeniami i odpowiedziami do sprawdzenia obliczeń ręcznych."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Każdy kafelek poniżej to żywy, rozwiązany model. Kliknij go, aby otworzyć m
 
 Te same modele znajdziesz w aplikacji pod **☰ → Przykłady**, a link [run.edubeam.app/?panel=examples&lang=pl](https://run.edubeam.app/?panel=examples&lang=pl){target="_blank"} otwiera tę galerię bezpośrednio.
 
-::callout{type="info" title="Jeden typ pręta we wszystkich sześciu przykładach"}
-Wszystkie przykłady używają tego samego stalowego pręta: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (więc $EI = 17\,548$ kNm²), pole przekroju $1\ \text{m}^2$ i sztywność na ścinanie tak duża, że odkształcenia osiowe i postaciowe są pomijalne. Podręcznikowe wzory dla belek smukłych zgadzają się więc z aplikacją we wszystkich wyświetlanych cyfrach. Wysokość przekroju wynosi $1$ m, co ma znaczenie tylko dla obciążenia termicznego.
+::callout{type="info" title="Jeden typ pręta we wszystkich przykładach"}
+Wszystkie przykłady używają tego samego stalowego pręta: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (więc $EI = 17\,548$ kNm²), pole przekroju $1\ \text{m}^2$ i sztywność na ścinanie tak duża, że odkształcenia osiowe i postaciowe są pomijalne. Podręcznikowe wzory dla belek smukłych zgadzają się więc z aplikacją we wszystkich wyświetlanych cyfrach. Wysokość przekroju wynosi $1$ m, co ma znaczenie tylko dla obciążenia termicznego. Jedynie stropy ramy dwukondygnacyjnej są sto razy sztywniejsze na zginanie, a przykłady drgań mają masę tylko z umieszczonych na nich mas: gęstość materiału nie jest używana.
 ::
 
 ## Proponowane ćwiczenia {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Belka statycznie wyznaczalna może się swobodnie wydłużać i wyginać, więc siły przekrojowe nie powstają. Punkt B przesuwa się na zewnątrz o $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. Chłodniejsze włókna dolne się skracają, więc belka wygina się łukiem do góry z krzywizną $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m: końce obracają się o $\kappa L/2 = 0{,}48$ mrad, a środek rozpiętości podnosi się o $\kappa L^2/8 = 0{,}96$ mm.
 - Przy obu końcach zablokowanych w kierunku x: $N = -EA\alpha\Delta T_c = -50\,400$ kN, ściskanie. Tak duża wartość wynika z umownego pola 1 m²; w IPE 200 o polu 28,48 cm² siła wyniosłaby 143,5 kN.
 - Przy obu końcach utwierdzonych: stały moment $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm na całej długości belki.
+::
+
+## Drgania {#vibration}
+
+Ostatnie trzy przykłady otwierają się w [analizie modalnej](/pl/essentials/modal-analysis): zamiast obciążeń mają masy, a pasek postaci pod rysunkiem podaje dla każdej postaci częstotliwość $f$, okres $T$ i częstość kołową $\omega$. Odpowiedzi to częstotliwości, więc sprawdzaj je na pasku postaci albo w zakładce *Wyniki*.
+
+### Masa na wsporniku {#exercise-mass-on-a-cantilever}
+
+Wspornik o długości 3 m, utwierdzony w A, z masą 500 kg na swobodnym końcu B. Sama belka nie ma masy.
+
+::model-figure{caption="Utwierdzenie w A, 500 kg w B: pierwsza postać"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Wyznacz sztywność końca wspornika, czyli siłę, która ugina go o 1 m, a potem $\omega$, $f$ i $T$ masy drgającej w górę i w dół. Porównaj je z postacią 1.
+2. Podwój masę do 1000 kg. Jak zmieni się częstotliwość?
+3. Wróć do 500 kg i wydłuż wspornik do 6 m: przeciągnij B albo zmień jego x w zakładce *Węzły*.
+
+**Zwróć uwagę** na postać 2, o znacznie wyższej częstotliwości: co robi w niej masa i jaka sztywność ją utrzymuje?
+
+::callout{type="details" title="Odpowiedzi"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, więc $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz i $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: dwa razy większa masa daje $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: dwa razy większa długość daje $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- Postać 2 przesuwa masę wzdłuż belki, czemu przeciwstawia się tylko sztywność osiowa $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, daleko powyżej postaci giętnej.
+::
+
+### Rama dwukondygnacyjna {#exercise-two-storey-shear-frame}
+
+Dwie kondygnacje, każda o wysokości 3 m i szerokości 5 m, na słupach utwierdzonych w A i B. Stropy są sto razy sztywniejsze na zginanie niż słupy, a każdy z nich niesie 4 t, po 2000 kg na każdym końcu.
+
+::model-figure{caption="Stropy po 4 t na podatnych słupach: pierwsza postać, obie kondygnacje przechylają się w tę samą stronę"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Potraktuj stropy jako nieskończenie sztywne: każda kondygnacja jest wtedy sprężyną o sztywności $k = 2 \cdot 12EI/h^3$, z dwoma słupami utwierdzonymi na obu końcach, a każdy strop masą $m$. Zapisz dwa równania ruchu i wyznacz $f_1$ i $f_2$.
+2. Wyznacz postacie drgań: o ile przesuwa się górny strop na każdy metr przesunięcia pierwszego stropu w każdej z postaci? Porównaj je z postaciami 1 i 2.
+3. Nadaj stropom taką samą podatność jak słupom: w zakładce *Przekroje* daj przekrojowi 2 takie samo $I_y$ jak przekrojowi 1.
+
+**Zwróć uwagę** na dwie postacie: w pierwszej oba stropy przechylają się w tę samą stronę, w drugiej przeciwnie do siebie. Sześć postaci powyżej nich, przy setkach herców, rozciąga słupy i stropy wzdłuż ich osi.
+
+::callout{type="details" title="Odpowiedzi"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m i $m = 4000$ kg. Równania $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ i $m\ddot{x}_2 - kx_1 + kx_2 = 0$ dają $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, więc $f_1 = 6{,}142$ Hz i $f_2 = 16{,}08$ Hz. Aplikacja daje 6,087 i 16,03 Hz, nieco mniej, bo stropy są sztywne, ale nie nieskończenie sztywne.
+- Górny strop przesuwa się $x_2/x_1 = 1{,}618$ raza dalej niż pierwszy w postaci 1 (aplikacja 1,630) i $-0{,}618$ raza w postaci 2 (aplikacja $-0{,}613$).
+- Przy podatnych stropach głowice słupów się obracają, a kondygnacje są znacznie bardziej podatne: 3,922 Hz i 13,66 Hz. Model ramy ścinanej przestaje obowiązywać.
+::
+
+### Belka z masą własną {#exercise-beam-with-its-own-mass}
+
+Belka swobodnie podparta o rozpiętości 6 m, której masa to jej masa własna, 50 kg/m, rozłożona na trzy elementy po 2 m.
+
+::model-figure{caption="Belka swobodnie podparta, 50 kg/m: pierwsza postać, jedna półfala sinusoidy"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Wyznacz ręcznie pierwsze trzy częstotliwości drgań własnych, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Porównaj je z postaciami 1 do 3. Którą postać model opisuje dobrze, a którą nie?
+3. Podziel każdy element na dwa: kliknij go → **Podziel na pół**. Obie połowy zachowują 50 kg/m. Porównaj ponownie.
+
+**Zwróć uwagę** na postacie drgań: jedna, dwie i trzy półfale sinusoidy, wyższe rysowane coraz mniejszą liczbą elementów na falę.
+
+::callout{type="details" title="Odpowiedzi"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, więc $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz i $f_3 = 9f_1 = 232{,}6$ Hz.
+- Trzy elementy: 25,87 Hz, 104,6 Hz i 258,2 Hz. Pierwsza postać mieści się w 0,1 %, druga jest o 1 % za wysoka, trzecia o 11 %: przy trzech elementach na trzy półfale kształt sześcienny w każdym elemencie nie nadąża.
+- Sześć elementów: 25,85 Hz, 103,5 Hz i 233,6 Hz, trzecia teraz w granicach 0,4 %. Masa wzdłuż elementu nie jest dokładna, w przeciwieństwie do wszystkiego w analizie statycznej, więc podział prętów się opłaca; zob. [Podział prętów dla wyższych postaci](/pl/essentials/modal-analysis#divide-members).
 ::
 
 ## Rozwiązane samouczki {#worked-tutorials}

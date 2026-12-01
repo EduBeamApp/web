@@ -38,13 +38,13 @@ Eine Grafik besteht aus Ebenen. Sie werden immer in derselben Reihenfolge gezeic
 | --- | --- |
 | `members` | die Stäbe, Gelenke als kleine Kreise |
 | `supports` | ein Symbol für jedes Lager, bei schrägen Lagern gedreht |
-| `loads` | Knoten- und Stablasten, Temperaturlasten und Auflagersenkungen, jeweils mit ihren Werten |
+| `loads` | Knoten- und Stablasten, Temperaturlasten und Auflagersenkungen, jeweils mit ihren Werten; dazu Massen, eine Kugel an einem Knoten und eine Punktreihe entlang eines Stabs |
 | `reactions` | die Auflagerreaktionen als Pfeile und gebogene Pfeile mit ihren Werten; mit `reactionLabels: 'names'` als [benannte Unbekannte](#reactions-as-unknowns) einer Übungsaufgabe |
 | `nodes` | jeden Knoten als kleinen Kreis |
 | `nodeLabels` | die Knotenbezeichnungen |
 | `dimensions` | Kettenbemaßung, wie auf einem Übungsblatt: alle Abstände zwischen Knoten und Einzellasten unter dem Tragwerk, jedes Geschoss rechts davon und die Gesamtmaße in einer zweiten Zeile |
 | `N`, `V`, `M` | die Verläufe von Normalkraft, Querkraft und Biegemoment |
-| `w` | die Verformungsfigur |
+| `w` | die Verformungsfigur oder die Form einer Eigenform |
 
 Lassen Sie `layers` weg, zeichnet die Grafik Stäbe, Lager, Lasten und Auflagerreaktionen sowie ein Ergebnis, das zum Tragwerk passt: `M` für Träger und Rahmen, `N` für ein Fachwerk und `w`, wenn keine Kraft übertragen wird, etwa bei einem Träger, der sich unter einer Temperaturlast frei ausdehnen kann.
 
@@ -107,6 +107,47 @@ Namen brauchen keine Ergebnisse, daher lässt sich auch ein noch nicht berechnet
 ```
 
 So ist die [Beispielgalerie](/de/examples/) dieser Website gezeichnet.
+
+## Eine Eigenform {#a-vibration-mode}
+
+Ein `ModalSolver` aus @edubeam/fem liefert Eigenfrequenzen und Eigenformen. Die Prop `solver` zeichnet seine Massen, aber keine Eigenform: Lesen Sie die Eigenform mit `modelFromSolver(modal, { mode })` in ein [Zeichenmodell](/de/plot/model#a-vibration-mode) ein und übergeben Sie dieses als `model`. Die Größe einer Eigenform ist willkürlich; lassen Sie ihre größte Verschiebung daher mit `:displacement-values="false"` weg:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // die niedrigste Eigenform
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Eine Masse von 500 kg an einem 3 m langen Kragträger, ihre 1. Eigenform: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Die Frequenz ist nicht Teil der Zeichnung: Schreiben Sie sie in die Bildunterschrift oder den Titel. [Eigenschwingungen](/de/solver/vibration) zeigt, wie man modale Modelle aufbaut und ausliest.
 
 ## Größe {#size}
 

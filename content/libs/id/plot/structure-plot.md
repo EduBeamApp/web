@@ -39,13 +39,13 @@ Gambar tersusun dari lapisan-lapisan yang selalu dilukis dalam urutan tetap, bag
 | --- | --- |
 | `members` | batang, dengan sendi sebagai lingkaran kecil |
 | `supports` | simbol setiap tumpuan, diputar untuk tumpuan miring |
-| `loads` | beban joint dan beban batang, beban suhu dan penurunan tumpuan, beserta nilainya |
+| `loads` | beban joint dan beban batang, beban suhu dan penurunan tumpuan, beserta nilainya; serta massa, bola di joint dan deretan titik di sepanjang batang |
 | `reactions` | reaksi sebagai panah lurus dan panah lengkung beserta nilainya; atau, dengan `reactionLabels: 'names'`, sebagai [besaran yang dicari](#reactions-as-unknowns) dalam soal |
 | `nodes` | setiap joint sebagai lingkaran kecil |
 | `nodeLabels` | label joint |
 | `dimensions` | dimensi berantai seperti pada lembar soal: setiap jarak antara joint dan beban terpusat di bawah struktur, setiap tinggi tingkat di sebelah kanannya, dan ukuran total pada baris kedua |
 | `N`, `V`, `M` | diagram gaya normal, gaya geser dan momen lentur |
-| `w` | bentuk deformasi |
+| `w` | bentuk deformasi, atau bentuk sebuah mode getaran |
 
 Jika `layers` tidak diisi, gambar menampilkan batang, tumpuan, beban dan reaksi, ditambah satu hasil yang dipilih sesuai strukturnya: `M` untuk balok dan portal, `N` untuk rangka batang, dan `w` jika tidak ada batang yang memikul gaya, misalnya balok yang bebas memuai akibat beban suhu.
 
@@ -108,6 +108,47 @@ Nama tidak memerlukan hasil, sehingga model yang belum dihitung pun dapat digamb
 ```
 
 Galeri di halaman [Contoh](/id/examples/) situs ini digambar dengan cara ini.
+
+## Sebuah mode getaran {#a-vibration-mode}
+
+`ModalSolver` dari @edubeam/fem memberikan frekuensi alami dan bentuk mode. Prop `solver` menggambar massanya, tetapi tidak modenya: baca mode itu menjadi [model gambar](/id/plot/model#a-vibration-mode) dengan `modelFromSolver(modal, { mode })` dan berikan sebagai `model`. Besar sebuah mode sembarang, jadi hilangkan perpindahan terbesarnya dengan `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // mode terendah
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Massa 500 kg pada kantilever 3 m, mode pertamanya: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Frekuensinya bukan bagian dari gambar: tuliskan di keterangan gambar atau judulnya. [Getaran alami](/id/solver/vibration) menyusun dan membaca model modal.
 
 ## Ukuran {#size}
 

@@ -11,7 +11,7 @@ Rövid válaszok, mindegyik mellett egy link arra az oldalra, amely a témát r�
 
 ### Mi az EduBeam? {#what-is-edubeam}
 
-Ingyenes, nyílt forráskódú alkalmazás síkbeli tartók, keretek és rácsos tartók lineáris statikai számításához, hallgatóknak, oktatóknak és mérnököknek, akik azonnali visszajelzést szeretnének. A böngészőben fut. A [Bevezetés](/hu/guide/introduction) leírja, mire képes, és mire nem.
+Ingyenes, nyílt forráskódú alkalmazás síkbeli tartók, keretek és rácsos tartók lineáris statikai számításához, valamint sajátfrekvenciáik és rezgésalakjaik meghatározásához, hallgatóknak, oktatóknak és mérnököknek, akik azonnali visszajelzést szeretnének. A böngészőben fut. A [Bevezetés](/hu/guide/introduction) leírja, mire képes, és mire nem.
 
 ### Tényleg ingyenes? Kell hozzá fiók? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Támaszhoz vegyél fel egérrel egy csomópontot a tartón (a kurzor ikonos **Cs
 
 ### Megadhatom az önsúlyt? {#can-i-apply-self-weight}
 
-Automatikusan nem: az anyag sűrűségét a statikai számítás nem használja. Add meg egyenletesen megoszló teherként: $f_z = \rho g A$, például egy IPE 200-ra $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, vagyis 0,22 kN/m.
+Automatikusan nem: az anyag sűrűségét a statikai számítás nem használja. Add meg egyenletesen megoszló teherként: $f_z = \rho g A$, például egy IPE 200-ra $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, vagyis 0,22 kN/m. A [modális analízishez](/hu/essentials/modal-analysis#what-a-mass-means) a rúd saját tömegét ugyanígy add meg, rúdtömegként: $\rho A = 22{,}4$ kg/m.
 
 ### Modellezhetek ferde támaszokat? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ Az EduBeam Timoshenko-gerendaelemeket használ, így a lehajlás tartalmazza a n
 
 ### Mennyire pontosak az eredmények? Kell több elem? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-Lineáris statikában a gerendaelem az EduBeam minden tehertípusára pontos, így rudanként egy elem elég, és nincs finomítandó háló. Csomópontot csak ott vegyél fel, ahol támaszra, csuklóra, keresztmetszet-váltásra, csomóponti teherre vagy leolvasandó elmozdulásra van szükséged. Lásd: [Pontosság](/hu/essentials/results#precision-and-accuracy).
+Lineáris statikában a gerendaelem az EduBeam minden tehertípusára pontos, így rudanként egy elem elég, és nincs finomítandó háló. Csomópontot csak ott vegyél fel, ahol támaszra, csuklóra, keresztmetszet-váltásra, csomóponti teherre vagy leolvasandó elmozdulásra van szükséged. Lásd: [Pontosság](/hu/essentials/results#precision-and-accuracy). A [modális analízis](/hu/essentials/modal-analysis#divide-members) a kivétel: a rúd mentén megoszló tömegnél több elemmel a magasabb rezgésalakok pontosabbak.
 
 ### Hogyan számítja az EduBeam az eredményeket? {#how-does-edubeam-compute-the-results}
 

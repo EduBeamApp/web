@@ -13,13 +13,14 @@ Tot ce desenează @edubeam/plot vine dintr-un `PlotModel`: date simple pe care `
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // sau modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // cel mai jos mod al unui ModalSolver
 ```
 
-`results` există doar când cazul de încărcare este calculat. Fără el, componentele desenează doar modelul, iar cu [`reactionLabels: 'names'`](/ro/plot/structure-plot#reactions-as-unknowns) desenează în continuare reacțiunile necunoscute, așa că un model necalculat poate servi drept enunț de exercițiu.
+`results` există doar când cazul de încărcare este calculat sau, cu `mode`, când programul de calcul modal are acel mod. Fără el, componentele desenează doar modelul, iar cu [`reactionLabels: 'names'`](/ro/plot/structure-plot#reactions-as-unknowns) desenează în continuare reacțiunile necunoscute, așa că un model necalculat poate servi drept enunț de exercițiu.
 
 ## Formatul {#the-format}
 
-Totul este în unități SI (m, N, N·m, N/m, K, rad) și în axele programului de calcul: x spre dreapta, z în jos, rotiri pozitive în sens antiorar pe ecran.
+Totul este în unități SI (m, N, N·m, N/m, K, rad, kg, kg/m) și în axele programului de calcul: x spre dreapta, z în jos, rotiri pozitive în sens antiorar pe ecran.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-O încărcare are unul din șapte tipuri, deosebite prin `kind`:
+O încărcare are unul din nouă tipuri, deosebite prin `kind`:
 
 | `kind` | Câmpuri | Înseamnă |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ O încărcare are unul din șapte tipuri, deosebite prin `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | un moment concentrat pe o bară |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: variația în centrul de greutate și diferența jos minus sus |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | o cedare de reazem în axele nodului, m și rad |
+| `'nodalMass'` | `node`, `mass` | o masă concentrată într-un nod, kg, pentru o problemă de vibrații; desenată ca o bilă plină |
+| `'memberMass'` | `member`, `mass` | o masă distribuită uniform în lungul unei bare, kg/m; desenată ca un șir de puncte |
 
 `local` este `true` când componentele sunt date după axele locale x și z ale barei, nu după axele globale.
+
+Masele provin din `nodalMassList` și `elementMassList` ale unui caz de încărcare din @edubeam/fem 0.4, pe care le citește doar `ModalSolver`-ul lui; sunt desenate pe stratul `loads` și își păstrează unitatea, kg sau kg/m, chiar și acolo unde [`units`](/ro/plot/functions#units-and-numbers) lasă încărcările ca numere simple.
+
+### Un mod propriu de vibrație {#a-vibration-mode}
+
+Cu `mode`, un index în `modes` al unui `ModalSolver` calculat (cel mai jos primul), `results` poartă forma acelui mod în locul rezultatelor unui caz de încărcare: `u` și `w` sunt forma, `N`, `V` și `M` sunt zero, iar `reactions` este gol. Scara formei este arbitrară, așa că desenează-o cu stratul `w` și cu [`displacementValues: false`](/ro/plot/structure-plot#a-vibration-mode). Un mod care nu există sau un program de calcul care nu este un `ModalSolver` dă modelul fără `results`.
 
 ## Polinoame pe porțiuni {#piecewise-polynomials}
 

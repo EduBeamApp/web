@@ -1,6 +1,6 @@
 ---
 title: Riferimento API
-description: "Tutte le classi, i metodi e gli argomenti di @edubeam/fem 0.3, con unità, valori predefiniti e la forma di ciò che ogni metodo restituisce."
+description: "Tutte le classi, i metodi e gli argomenti di @edubeam/fem 0.4, con unità, valori predefiniti e la forma di ciò che ogni metodo restituisce."
 order: 16
 group: Riferimento
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Riferimento API {#api-reference}
 
-Ciò che `@edubeam/fem` 0.3 esporta, raggruppato per uso. Le unità sono SI ovunque: m, N, N·m, N/m, Pa, K e rad. Le etichette (`LabelType`) sono `string | number`, memorizzate come stringhe. I metodi non elencati qui sono interni: sono pubblici in TypeScript solo perché le classi del solutore li chiamano.
+Ciò che `@edubeam/fem` 0.4 esporta, raggruppato per uso. Le unità sono SI ovunque: m, N, N·m, N/m, Pa, K, rad, kg, kg/m e Hz. Le etichette (`LabelType`) sono `string | number`, memorizzate come stringhe. I metodi non elencati qui sono interni: sono pubblici in TypeScript solo perché le classi del solutore li chiamano.
 
 ## Export {#exports}
 
 | Export | Tipo | Dove |
 | --- | --- | --- |
-| `LinearStaticSolver` | classe | [Analisi](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | classi | [Analisi](#analyses) |
 | `Solver` | classe astratta | [Analisi](#analyses) |
 | `Domain` | classe | [Domain](#domain) |
 | `Node` | classe | [Node](#node) |
@@ -22,6 +22,8 @@ Ciò che `@edubeam/fem` 0.3 esporta, raggruppato per uso. Le unità sono SI ovun
 | `Material`, `CrossSection` | classi | [Materiali e sezioni](#materials-and-sections) |
 | `LoadCase` | classe | [Carichi](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | classi | [Carichi](#loads) |
+| `NodalMass`, `BeamMass` | classi | [Masse](#masses) |
+| `Mode` | tipo | [`ModalSolver`](#modalsolver) |
 | `DofID` | enum | [DofID](#dofid) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | tipi | |
 
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | La matrice di rigidezza globale assemblata, dopo il calcolo |
 | `getNodeDofIDs(label)` | `number[]` | I GdL di un nodo, dopo il calcolo |
 
-`EigenValueDynamicSolver` esiste nel sorgente, ma non è esportato.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Frequenze proprie e forme modali, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, dalle masse di `loadCases[0]`: [Vibrazioni libere](/it/solver/vibration). I suoi `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` e `getNodeDofIDs` sono quelli di `LinearStaticSolver`; vincoli, cerniere e rinumerazione funzionano allo stesso modo.
+
+| Nome | Tipo | Descrizione |
+| --- | --- | --- |
+| `solve()` | `void` | Numera le equazioni se serve, assembla rigidezza e masse, condensa i GdL senza massa e trova tutti i modi. Lancia un `RangeError` per un meccanismo che non porta massa. |
+| `modes` | `Mode[]` | Dal più basso, uno per ogni GdL libero con massa; `[]` senza masse o prima del calcolo |
+
+| `Mode` | Unità | Descrizione |
+| --- | --- | --- |
+| `omega` | rad/s | Pulsazione $\omega$; 0 per un meccanismo |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; `Infinity` per un meccanismo |
+| `shape` | `number[]` | Un valore per numero di equazione, come `lc.r`, 0 nei GdL vincolati; scalata in modo che $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, con la componente maggiore positiva |
+
+I residui per gli autovalori delle versioni precedenti, mai esportati o mai funzionanti, sono stati rimossi nella 0.4.0: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` ed `eigenVectors`, `Node.getEigenValueUnknowns`, i metodi `…EigenMode` di `Beam2D` e `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Creare un oggetto con un’etichetta già in uso sostituisce quello precedente.
 | `updateLcs({ locx, locy }?)` | `void` | Ruota gli assi del nodo: `locx` è il suo asse x in componenti globali, `locy` è `[0, 1, 0]`. Senza argomenti li ripristina. |
 | `hasLcs()` | `boolean` | Se gli assi sono ruotati |
 | `getUnknowns(lc, dofs)` | `Matrix`, o un `number` per un solo GdL | Spostamenti (m) e rotazioni (rad), negli assi del nodo |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Spostamenti e rotazioni di un [modo](#modalsolver) nel nodo, nei suoi assi |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Reazioni nei GdL vincolati, nell’ordine di `bcs`: N, N·m. `values` è una `Matrix` di mathjs se le reazioni sono più di una, un array di un elemento se è una sola, `[]` per un nodo libero. Con `global` `true` su un nodo ruotato: tutti e tre i GdL negli assi globali, `dofs` `[0, 2, 4]`, `values` un array con 0 dove nulla è bloccato. [Come leggerle](/it/solver/results#reactions). |
 
 ## Elementi {#elements}
@@ -97,6 +120,8 @@ Una trave di Timoshenko a due nodi nel piano x–z, con tre GdL per nodo (`Dx`, 
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: rigidezza locale 6 × 6, con le cerniere condensate |
 | `computeStiffness()` | `Matrix` | Rigidezza globale 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | La forma di un [modo](#modalsolver) in n + 1 punti, x e z globali |
+| `computeMassMatrix(mu)` | `Matrix` | Matrice delle masse consistente 6 × 6 in assi globali per `mu` kg/m, con le cerniere condensate |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 In corrispondenza di un carico concentrato, i metodi `…At` restituiscono il valore subito dopo il carico. `Element` è la classe base astratta di `Beam2D`; è il tipo usato da `domain.elements` e da `getElement`.
@@ -108,7 +133,7 @@ In corrispondenza di un carico concentrato, i metodi `…At` restituiscono il va
 | `e` | Pa | 1 | rigidezza |
 | `g` | Pa | 1 | rigidezza a taglio |
 | `alpha` | 1/K | 1 | carichi termici |
-| `d` | kg/m³ | 1 | niente, in statica |
+| `d` | kg/m³ | 1 | niente, nemmeno le masse |
 
 | `CrossSectionParameters` | Unità | Predefinito | Serve per |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Per i carichi sulle aste, `lcs` `true` significa assi locali (x lungo l’asta, 
 | `elementLoadList` | `BeamElementLoad[]` | Carichi sulle aste e carichi termici |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` dopo un calcolo riuscito |
+| `nodalMassList` | `NodalMass[]` | [Masse](#masses) sui nodi |
+| `elementMassList` | `BeamMass[]` | [Masse](#masses) lungo le aste |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | I carichi su un’asta |
 
 Gli oggetti carico conservano i valori in proprietà pubbliche, che puoi modificare prima di risolvere di nuovo: `values` (e `lcs`) su `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` e `BeamTemperatureLoad`; `startValues` ed `endValues` su `BeamElementTrapezoidalEdgeLoad`; `prescribedValues` su `PrescribedDisplacement`. Ognuno ha un `target`, l’etichetta dell’oggetto su cui agisce.
+
+### Masse {#masses}
+
+Le legge solo `ModalSolver`; `LinearStaticSolver` le ignora.
+
+| Metodo | Restituisce | Valori |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, uguale in x e z; nessuna inerzia rotazionale |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, lungo l’intera asta, con una matrice delle masse consistente |
+
+Entrambe conservano `target`, l’etichetta, e `mass`, che puoi modificare prima di risolvere di nuovo.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ I risultati si leggono da un `Beam2D` (forze interne, frecce, forze di estremit�
 | Deformata, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Forze di estremità, N e N·m | `beam.computeEndForces(lc)` |
 | Una figura di tutto questo | `StructurePlot` o `structureSvg` di [@edubeam/plot](/it/solver/drawing) |
+| Un modo, dopo `ModalSolver.solve()` | `modal.modes[i]`, poi `node.getModeDisplacements(mode, dofs)` e `beam.computeGlobalModeShape(mode, n)` |

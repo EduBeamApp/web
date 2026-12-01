@@ -39,13 +39,13 @@ Un desen este alcătuit din straturi, desenate într-o ordine fixă, indiferent 
 | --- | --- |
 | `members` | barele, cu articulațiile ca cerculețe |
 | `supports` | un simbol pentru fiecare reazem, rotit la reazemele înclinate |
-| `loads` | încărcările nodale și pe elemente, variațiile de temperatură și cedările de reazem, cu valorile lor |
+| `loads` | încărcările nodale și pe elemente, variațiile de temperatură și cedările de reazem, cu valorile lor; și masele, o bilă într-un nod și un șir de puncte în lungul unei bare |
 | `reactions` | reacțiunile, ca săgeți drepte și curbe cu valorile lor; sau, cu `reactionLabels: 'names'`, ca [necunoscutele denumite](#reactions-as-unknowns) ale unui exercițiu |
 | `nodes` | fiecare nod ca un cerculeț |
 | `nodeLabels` | etichetele nodurilor |
 | `dimensions` | cote în lanț, ca într-un enunț de exercițiu: fiecare porțiune dintre noduri și forțe concentrate sub structură, fiecare nivel în dreapta ei și cota totală pe un al doilea rând |
 | `N`, `V`, `M` | diagramele de forță axială, forță tăietoare și moment încovoietor |
-| `w` | deformata |
+| `w` | deformata sau forma unui mod propriu de vibrație |
 
 Dacă omiți `layers`, desenul arată barele, reazemele, încărcările și reacțiunile, plus un rezultat ales pentru structură: `M` pentru grinzi și cadre, `N` pentru o grindă cu zăbrele și `w` când nimic nu preia forțe, de exemplu când o grindă liberă se dilată sub o variație de temperatură.
 
@@ -108,6 +108,47 @@ Denumirile nu au nevoie de rezultate, așa că un model care nu a fost calculat 
 ```
 
 [Galeria de exemple](/ro/examples/) a acestui site este desenată astfel.
+
+## Un mod propriu de vibrație {#a-vibration-mode}
+
+Un `ModalSolver` din @edubeam/fem dă frecvențele proprii și formele proprii de vibrație. Prop-ul `solver` desenează masele, dar nu și un mod: citește modul într-un [model de desen](/ro/plot/model#a-vibration-mode) cu `modelFromSolver(modal, { mode })` și transmite-l ca `model`. Mărimea unui mod este arbitrară, așa că omite cea mai mare deplasare cu `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // cel mai jos mod
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="O masă de 500 kg pe o consolă de 3 m, primul ei mod: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Frecvența nu face parte din desen: scrie-o în legendă sau în titlu. [Vibrații proprii](/ro/solver/vibration) arată cum construiești și citești modele modale.
 
 ## Dimensiune {#size}
 

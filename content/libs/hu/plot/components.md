@@ -39,6 +39,7 @@ Síkbeli szerkezetet és eredményeit rajzolja meg. Útmutató: [StructurePlot](
 | `fontSize` | `number` | `13`, compact `11.5` | Betűméret |
 | `diagramSize` | `number` | `48`, compact `26` | Az ábra legnagyobb ordinátájának hossza |
 | `deformedSize` | `number` | `30`, compact `18` | A deformált alak legnagyobb elmozdulása |
+| `displacementValues` | `boolean` | `true` | Kiírja a deformált alak legnagyobb elmozdulását; `false` [rezgésalaknál](/hu/plot/structure-plot#a-vibration-mode), amelynek nagysága semmit sem jelent |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Rögzített px/SI-egység egy eredményhez; felülírja a `diagramSize` vagy a `deformedSize` értékét |
 | `momentOnTensionSide` | `boolean` | `true` | M a húzott oldalon; `false` esetén a nyomott oldalon |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Az értékek vízszintesen, vagy az ordinátájuk mentén elforgatva |

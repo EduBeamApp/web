@@ -39,6 +39,7 @@ Vẽ một kết cấu phẳng cùng kết quả tính. Hướng dẫn: [Structu
 | `fontSize` | `number` | `13`, compact `11.5` | Cỡ chữ |
 | `diagramSize` | `number` | `48`, compact `26` | Độ dài tung độ lớn nhất của biểu đồ |
 | `deformedSize` | `number` | `30`, compact `18` | Chuyển vị lớn nhất trên sơ đồ biến dạng |
+| `displacementValues` | `boolean` | `true` | Ghi chuyển vị lớn nhất của sơ đồ biến dạng; `false` cho [dạng dao động](/vi/plot/structure-plot#a-vibration-mode), vốn có độ lớn không mang ý nghĩa |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Tỷ lệ cố định, px trên một đơn vị SI, cho một kết quả; thay cho `diagramSize` hoặc `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M vẽ về phía thớ chịu kéo; `false` để vẽ về phía thớ chịu nén |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Giá trị viết nằm ngang, hoặc xoay dọc theo tung độ |

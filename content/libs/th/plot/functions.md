@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | ระบายพื้นหลังด้วยสี `paper` ถ้าเป็น `false` พื้นหลังจะโปร่งใส |
 | `title` | none | เขียนเป็น `<title>` ของ SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | เลเยอร์ รูปแบบป้ายค่า และรูปแบบป้ายแรงปฏิกิริยาที่ต้องเว้นที่ไว้นอกจากที่วาด ไฟล์ของภาพที่ค่อย ๆ ประกอบขึ้นจึงวางตรงกัน: [ภาพที่ค่อย ๆ ประกอบขึ้นใน Beamer](/th/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | ความหมายเดียวกับ props ของคอมโพเนนต์ |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | ความหมายเดียวกับ props ของคอมโพเนนต์ |
 
 `PRINT_COLORS` คือสีของแอป EduBeam บนพื้นขาว: หมึก `#16182b` แรงตามแนวแกน `#2222ff` แรงเฉือน `#00af00` โมเมนต์ดัด `#ff2222` แรงกระทำ `#ff8700` และแรงปฏิกิริยา `#a020f0` ป้ายทุกป้ายเขียนสองครั้ง คือขอบเรืองสีพื้นหลังอยู่ใต้ข้อความ เพราะโปรแกรม SVG บางตัวไม่เข้าใจ `paint-order` และตัวห้อย เช่น ในชื่อแรงปฏิกิริยา *A<sub>x</sub>* เป็น `tspan` ที่ใช้ตัวเลขธรรมดาซึ่ง Word และ Inkscape อ่านได้ ถ้าไม่ใส่ `reserve` ไฟล์จะปรับขนาดให้พอดีกับเลเยอร์ที่วาด
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 หน้า [โจทย์และข้อสอบ](/th/plot/exercises#figures-for-latex-and-word) เขียนไฟล์สำหรับโจทย์และเฉลยของนักศึกษาทุกคน
 
-## จากตัวคำนวณ {#a-standalone-svg-file}
+## จากตัวคำนวณ {#from-a-solver}
 
 | Export | Signature | หน้าที่ |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | อ่านตัวคำนวณออกมาเป็น [โมเดลสำหรับวาดภาพ](/th/plot/model) ที่เป็นข้อมูลธรรมดา มีผลลัพธ์เฉพาะเมื่อกรณีแรงกระทำคำนวณแล้ว |
-| `FromSolverOptions` | type | `{ loadCase?: number }` ดัชนีใน `solver.loadCases` |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: ดัชนีใน `solver.loadCases` และสำหรับ `ModalSolver` ที่คำนวณแล้ว คือดัชนีใน `solver.modes` ซึ่งผลลัพธ์จะเป็นรูปร่างของโหมดนั้น: [โหมดการสั่น](/th/plot/model#a-vibration-mode) |
 
 ## พหุนามแบบแบ่งช่วง {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Type: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSegme
 | `formatNumber` | `(value, format?) => string` | ตัวเลขที่มีเครื่องหมายลบจริง ไม่มีวันเป็น −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: ค่า SI ในหน่วยที่กำหนด คั่นด้วยช่องว่างแคบแบบไม่ตัดบรรทัด |
 
-`Unit` คือ `{ symbol, scale }` โดยค่าที่แสดง = ค่า SI × `scale` `Units` มีหน่วยหนึ่งหน่วยสำหรับแต่ละ `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` และ `temperature`
+`Unit` คือ `{ symbol, scale }` โดยค่าที่แสดง = ค่า SI × `scale` `Units` มีหน่วยหนึ่งหน่วยสำหรับแต่ละ `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature` และตั้งแต่ 0.4.0 มี `mass` และ `massPerLength` คือ kg และ kg/m ทั้งใน `KN_UNITS` และ `SI_UNITS` ออบเจกต์ `Units` ที่คุณเขียนเองทั้งหมดต้องมีหน่วยมวลทั้งสองด้วย `resolveUnits` จะเติมให้
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

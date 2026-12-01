@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Así, una página que muestra la figura no resuelve nada: el trabajo se hace una sola vez, cuando generas la página. [Integración](/es/plot/embedding#ship-the-drawing-not-the-solver) muestra el lado del componente, y [Modelo de dibujo](/es/plot/model), el formato.
 
+La forma de un modo de un `ModalSolver` se dibuja a partir de `modelFromSolver(modal, { mode: 0 })`, con las masas: consulta [Un modo de vibración](/es/plot/structure-plot#a-vibration-mode).
+
 Todo lo demás, desde los colores hasta las lecturas al pasar el ratón por encima y las cargas que se pueden arrastrar, está en la [documentación de @edubeam/plot](/es/plot/getting-started).

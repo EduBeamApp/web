@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 그러면 그림을 보여 주는 페이지는 아무것도 풀지 않습니다. 계산은 빌드할 때 한 번만 합니다. 컴포넌트 쪽 사용법은 [삽입](/ko/plot/embedding#ship-the-drawing-not-the-solver)에, 데이터 형식은 [그림 모델](/ko/plot/model)에 있습니다.
 
+`ModalSolver`의 모드 형상은 `modelFromSolver(modal, { mode: 0 })`으로 질량과 함께 그립니다. [진동 모드](/ko/plot/structure-plot#a-vibration-mode)를 참고하세요.
+
 색부터 마우스를 올렸을 때의 값 표시, 드래그할 수 있는 하중까지 나머지는 모두 [@edubeam/plot 문서](/ko/plot/getting-started)에 있습니다.

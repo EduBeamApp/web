@@ -1,5 +1,5 @@
 ---
-description: "EduBeam이 수행하는 직접강성법을 일단 고정 타단 롤러 보로 손 계산해 봅니다: 자유도 번호, 조립, 지점, 반력, 부재를 따른 결과."
+description: "EduBeam이 수행하는 직접강성법을 일단 고정 타단 롤러 보로 손 계산해 봅니다: 자유도 번호, 조립, 지점, 반력, 부재를 따른 결과, 그리고 고유진동수를 구하는 고유치 해석."
 source: site
 ---
 
@@ -170,6 +170,42 @@ $N_q$는 $V_q$에서 $q_z$와 $F_z$ 대신 축방향 성분 $q_x$와 $F_x$를 �
 3. **푼 뒤에** $10^6$ m 또는 rad보다 큰 변위나 회전각이 있으면, 반올림 오차를 제외하면 사실상 행렬이 특이했다는 뜻입니다. EduBeam은 움직이는 절점과 방향을 알려 줍니다: *구조물이 불안정합니다. 다음 자유도가 거의 저항 없이 움직입니다: …* 재료나 단면을 0으로 입력했거나 단위를 잘못 입력한 경우도 여기에 해당합니다.
 
 모든 부재가 힌지로 연결된 절점에서 아무것에도 연결되지 않은 회전은 메커니즘이 아닙니다. 솔버는 이 회전각을 0으로 둡니다. 각 메시지의 뜻과 해결 방법은 [문제 해결](/ko/reference/troubleshooting#no-results-are-drawn)에 설명되어 있습니다.
+
+## 고유진동 {#modal-analysis}
+
+[고유치 해석](/ko/essentials/modal-analysis)은 같은 번호 매기기, 같은 요소 강성 행렬, 같은 자유 자유도와 구속 자유도의 구분을 씁니다. 다만 하중 벡터 대신 **질량 행렬** $\mathbf{M}$을 조립하고, 연립방정식 대신 고유치 문제를 풉니다. $\mathbf{r}(t) = \mathbf{x}\sin\omega t$로 움직이는 감쇠 없는 자유진동 구조물은 $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, 즉 다음 식을 만족합니다.
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+해 하나하나가 모드입니다. 원진동수 $\omega$, 진동수 $f = \omega/2\pi$, 주기 $T = 1/f$, 모드 형상 $\mathbf{x}$를 가집니다. 지점은 해당 자유도를 0으로 고정하므로 자유 자유도 블록만 참여하고, 하중은 전혀 관여하지 않습니다.
+
+**질량 행렬.** 절점 질량 $m$은 그 절점의 $u$와 $w$ 대각 항에 $m$을 더하고, $\varphi$에는 아무것도 더하지 않습니다. 집중 질량에는 회전 관성이 없기 때문입니다. 요소 질량 $\mu$ [kg/m]는 요소의 **일관** 질량 행렬 $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$를 더합니다. 이 행렬은 처짐과 같은 형상함수 $\mathbf{N}$으로 만들고, 강성 행렬과 마찬가지로 전체 좌표계로 변환합니다. 세장한 부재에서 휨 부분은 다음과 같은 고전적인 행렬입니다.
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+자유도 순서는 $(w_1, \varphi_1, w_2, \varphi_2)$이고 부호는 EduBeam의 [z축 아래, 반시계 방향 좌표축](/ko/elements/beam#local-stiffness-matrix)을 따릅니다. 축 방향 부분은 $(u_1, u_2)$에 대해 $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$입니다. 힌지가 있는 끝은 강성 행렬과 같은 방식으로 축약합니다. 강성 행렬과 달리 이 행렬은 정확하지 않습니다. 3차 형상은 부재의 최저차 모드는 잘 나타내지만, 파장이 부재보다 짧은 고차 모드일수록 점점 덜 정확해집니다. 그래서 고유치 해석은 정적 해석과 달리 부재를 [여러 요소로 나누면](/ko/essentials/modal-analysis#divide-members) 더 정확해집니다.
+
+**질량 없는 자유도.** 집중 질량 아래의 회전처럼 질량이 없는 자유도에는 관성이 없습니다. 매 순간 강성이 정하는 위치에 놓입니다. 자유 자유도를 질량이 있는 것 $m$과 없는 것 $s$로 나누면, 질량 없는 자유도의 행은 $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$을 뜻합니다. 이 자유도는 단부 힌지와 마찬가지로 정적 축약으로 소거합니다.
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+따라서 모드의 수는 질량이 있는 자유도의 수와 같습니다. [캔틸레버 위의 질량](/ko/essentials/modal-analysis#check-by-hand)에서는 보의 끝 블록에서 끝 회전각을 축약하면 끝 처짐에 대해 $3EI/L^3$이 남고, 휨 모드 하나는 $\omega^2 = 3EI/(mL^3)$입니다.
+
+**풀이.** $\mathbf{M}_{mm}$은 대칭이고 양정치이므로, 그 Cholesky 인수 $\mathbf{L}$로 문제를 보통의 대칭 고유치 문제 $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$, $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$로 바꿉니다. 이 문제를 Householder 변환과 QL 반복으로 모든 고유치에 대해 한꺼번에 풉니다. 모드는 낮은 것부터 정렬되고, 각 모드 형상은 $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$이 되도록 정규화됩니다. 그 크기에는 다른 의미가 없습니다. 질량을 가진 메커니즘은 $\omega = 0$, 즉 0 Hz의 모드가 됩니다. 질량이 없는 메커니즘은 $\mathbf{K}_{ss}$를 특이 행렬로 만들며, 오류로 보고됩니다.
 
 ## 솔버 직접 실행하기 {#library}
 

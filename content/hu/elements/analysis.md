@@ -1,5 +1,5 @@
 ---
-description: "A mátrixos elmozdulásmódszer úgy, ahogy az EduBeam futtatja, kézzel végigszámolva egy egyik végén befogott, másik végén görgős támaszú tartón: számozás, összeállítás, támaszok, támaszerők és rúderedmények."
+description: "A mátrixos elmozdulásmódszer úgy, ahogy az EduBeam futtatja, kézzel végigszámolva egy egyik végén befogott, másik végén görgős támaszú tartón: számozás, összeállítás, támaszok, támaszerők és rúderedmények, valamint a sajátfrekvenciák modális analízise."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Az alakváltozás nélkül elmozdulni képes szerkezet merevségi mátrixa szing
 3. **A számítás után** a $10^6$ m-nél vagy rad-nál nagyobb elmozdulás vagy elfordulás azt jelzi, hogy a mátrix a kerekítéstől eltekintve szinguláris volt. Az EduBeam megnevezi az elmozduló csomópontokat és irányokat: *A szerkezet labilis, ezek a mozgások gyakorlatilag ellenállás nélkül jönnek létre: …* Ide jutsz akkor is, ha egy anyagot vagy keresztmetszetet nullával vagy rossz mértékegységben adtál meg.
 
 Ha egy csomópontban minden rúd csuklósan csatlakozik, a csomópont elfordulásához semmi sem kapcsolódik. Ez nem mechanizmus: a számítómag ezt az elfordulást nullának veszi. Minden üzenetet és a javításuk módját a [Hibaelhárítás](/hu/reference/troubleshooting#no-results-are-drawn) oldal magyarázza el.
+
+## Sajátrezgés {#modal-analysis}
+
+A [modális analízis](/hu/essentials/modal-analysis) ugyanazt a számozást, ugyanazokat az elemi merevségi mátrixokat és a szabad és megtámasztott szabadságfokok ugyanazon felosztását használja. Tehervektor helyett **tömegmátrixot**, $\mathbf{M}$-et állít össze, egyenletrendszer helyett pedig sajátérték-feladatot old meg. A szabad, csillapítatlan, $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ szerint mozgó szerkezetre $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, vagyis
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Minden megoldás egy rezgésalak: az $\omega$ körfrekvenciája, az $f = \omega/2\pi$ frekvenciája, a $T = 1/f$ periódusideje és az $\mathbf{x}$ alakja. A támaszok a szabadságfokaikat nullán tartják, így csak a szabad blokkok vesznek részt; a terheknek egyáltalán nincs szerepük.
+
+**A tömegmátrix.** Az $m$ csomóponti tömeg a csomópont $u$ és $w$ szabadságfokánál $m$-et ad a főátlóhoz, $\varphi$-nél semmit: a koncentrált tömegnek nincs forgási tehetetlensége. A $\mu$ [kg/m] rúdtömeg az elem **konzisztens** tömegmátrixát adja hozzá, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, amely ugyanazokból az $\mathbf{N}$ alakfüggvényekből épül fel, mint a lehajlás, és ugyanúgy transzformálódik globális tengelyekbe, mint a merevség. Karcsú rúdnál a hajlítási része a klasszikus
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+a $(w_1, \varphi_1, w_2, \varphi_2)$ szabadságfokokon, az EduBeam [lefelé mutató z és az óramutató járásával ellentétes tengelyeinek](/hu/elements/beam#local-stiffness-matrix) előjeleivel, a normálirányú része pedig $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ az $(u_1, u_2)$ szabadságfokokon. A csuklós rúdvéget ugyanúgy kondenzálja, mint a merevségnél. A merevséggel ellentétben ez a mátrix nem pontos: a harmadfokú alak jól leírja a rúd legalacsonyabb rezgésalakját, a magasabbakat viszont, amelyeknek hullámai rövidebbek a rúdnál, egyre kevésbé. Ezért a modális analízis, a statikai számítással ellentétben, pontosabb lesz, ha a rudat [több elemre osztod](/hu/essentials/modal-analysis#divide-members).
+
+**Tömeg nélküli szabadságfokok.** Az a szabadságfok, amelyen nincs tömeg, például a koncentrált tömeg alatti elfordulás, nem rendelkezik tehetetlenséggel: minden pillanatban azt a helyzetet veszi fel, amelyet a merevsége ad. Ha a szabad szabadságfokokat tömeggel bírókra, $m$, és tömeg nélküliekre, $s$, bontjuk, a tömeg nélküliek sorai azt mondják, hogy $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Ezeket statikus kondenzációval küszöböli ki, ahogy a rúdvégi csuklót:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Annyi rezgésalak van tehát, ahány tömeggel bíró szabadságfok. A [konzolon lévő tömegnél](/hu/essentials/modal-analysis#check-by-hand) a végponti elfordulás kondenzálása a tartó végblokkjából a végponti lehajlásra $3EI/L^3$-t hagy, és az egyetlen hajlítási rezgésalak $\omega^2 = 3EI/(mL^3)$.
+
+**Megoldás.** $\mathbf{M}_{mm}$ szimmetrikus és pozitív definit, így $\mathbf{L}$ Cholesky-tényezője közönséges szimmetrikus feladattá alakítja a problémát: $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$, ahol $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, és ennek minden sajátértékét egyszerre határozza meg Householder-redukcióval és QL-iterációkkal. A rezgésalakokat a legalacsonyabbal kezdve rendezi, és mindegyik alakot úgy skálázza, hogy $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$ legyen; a nagyságának nincs más jelentése. A tömeget hordozó mechanizmus $\omega = 0$-t ad, egy 0 Hz-es rezgésalakot. A tömeg nélküli mechanizmus $\mathbf{K}_{ss}$-t szingulárissá teszi, és hibaként jelenik meg.
 
 ## Futtasd magad a számítómagot {#library}
 

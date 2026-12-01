@@ -77,6 +77,6 @@ Ogni raddoppio del modello richiede da sei a nove volte il tempo.
 
 Ogni esercizio, telaio e travatura di un corso di analisi strutturale rientra senza problemi in questi limiti. Non è pensato per modelli con migliaia di aste.
 
-## Nessun’altra analisi {#no-other-analyses}
+## Altre analisi {#other-analyses}
 
-Questa versione risolve solo la statica lineare. Il sorgente contiene un solutore agli autovalori per le frequenze proprie, ma non fa parte del pacchetto pubblicato: `EigenValueDynamicSolver` non si può importare da `@edubeam/fem`.
+Oltre alla statica lineare, la 0.4.0 trova frequenze proprie e forme modali con `ModalSolver`: vedi [Vibrazioni libere](/it/solver/vibration). Non c’è analisi di instabilità, del secondo ordine né time-history. L’`EigenValueDynamicSolver` dei sorgenti precedenti, mai esportato, non c’è più, insieme a ciò che aveva lasciato su `LoadCase`, `Node` e `Beam2D`.

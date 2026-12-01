@@ -77,6 +77,6 @@ Chaque doublement de la taille du modèle multiplie le temps par six à neuf.
 
 Tous les exercices, portiques et treillis d’un cours de calcul des structures restent largement dans ces limites. Le solveur n’est pas fait pour des modèles de milliers de barres.
 
-## Pas d’autres types de calcul {#no-other-analyses}
+## Autres types de calcul {#other-analyses}
 
-Cette version ne traite que la statique linéaire. Le code source contient un solveur aux valeurs propres pour les fréquences propres, mais il ne fait pas partie du paquet publié : `EigenValueDynamicSolver` ne peut pas être importé depuis `@edubeam/fem`.
+Outre la statique linéaire, la 0.4.0 détermine les fréquences propres et les déformées modales avec `ModalSolver` : voir [Vibrations propres](/fr/solver/vibration). Il n’y a pas de calcul au flambement, au second ordre ni temporel. L’`EigenValueDynamicSolver` jamais exporté des anciennes sources a disparu, avec ce qu’il laissait dans `LoadCase`, `Node` et `Beam2D`.

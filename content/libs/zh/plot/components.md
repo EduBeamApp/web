@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | 文字大小 |
 | `diagramSize` | `number` | `48`, compact `26` | 内力图最大纵坐标的长度 |
 | `deformedSize` | `number` | `30`, compact `18` | 变形图上的最大位移 |
+| `displacementValues` | `boolean` | `true` | 标注变形图上的最大位移；对[振型](/zh/plot/structure-plot#a-vibration-mode)取 `false`，因为振型的大小没有意义 |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | 某一结果的固定比例，每个国际单位对应的像素数，覆盖 `diagramSize` 或 `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M 图画在受拉侧；`false` 时画在受压侧 |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | 数值水平书写，或沿纵坐标方向书写 |

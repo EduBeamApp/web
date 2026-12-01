@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Módulo de elasticidade (de Young) $E$ | Pa | sempre |
 | `g` | Módulo de cisalhamento $G$ | Pa | sempre, a menos que `k` seja enorme (sem deformação por cisalhamento) |
 | `alpha` | Coeficiente de dilatação térmica $\alpha$ | 1/K | cargas térmicas |
-| `d` | Massa específica $\rho$ | kg/m³ | nada numa análise estática |
+| `d` | Massa específica $\rho$ | kg/m³ | nada: nem o [`ModalSolver`](/pt/solver/vibration#masses) a lê |
 
 Um parâmetro omitido vale **1**, e não um valor típico, sem nenhum aviso. Esqueça `g` na viga de Primeiros passos e a flecha dela dá 22 700 km.
 

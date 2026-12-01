@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | Размер текста |
 | `diagramSize` | `number` | `48`, compact `26` | Длина наибольшей ординаты эпюры |
 | `deformedSize` | `number` | `30`, compact `18` | Наибольшее перемещение на деформированной схеме |
+| `displacementValues` | `boolean` | `true` | Подписывать наибольшее перемещение деформированной схемы; `false` для [формы колебаний](/ru/plot/structure-plot#a-vibration-mode), величина которой ничего не означает |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Фиксированный масштаб результата в px на единицу СИ; заменяет `diagramSize` или `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M со стороны растянутых волокон; `false` — со стороны сжатых |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Значения стоят прямо или повёрнуты вдоль своей ординаты |

@@ -1,6 +1,6 @@
 ---
 title: Довідник API
-description: "Усі класи, методи й аргументи @edubeam/fem 0.3 з одиницями, типовими значеннями та формою того, що кожен із них повертає."
+description: "Усі класи, методи й аргументи @edubeam/fem 0.4 з одиницями, типовими значеннями та формою того, що кожен із них повертає."
 order: 16
 group: Довідник API
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Довідник API {#api-reference}
 
-Що експортує `@edubeam/fem` 0.3, згруповано за призначенням. Скрізь використовуються одиниці СІ: m, N, N·m, N/m, Pa, K і rad. Позначки (`LabelType`) мають тип `string | number` і зберігаються як рядки. Методи, яких тут немає, є внутрішніми: у TypeScript вони публічні лише тому, що їх викликають власні класи розв’язувача.
+Що експортує `@edubeam/fem` 0.4, згруповано за призначенням. Скрізь використовуються одиниці СІ: m, N, N·m, N/m, Pa, K, rad, kg, kg/m і Hz. Позначки (`LabelType`) мають тип `string | number` і зберігаються як рядки. Методи, яких тут немає, є внутрішніми: у TypeScript вони публічні лише тому, що їх викликають власні класи розв’язувача.
 
 ## Експорти {#exports}
 
 | Експорт | Вид | Розділ |
 | --- | --- | --- |
-| `LinearStaticSolver` | клас | [Розрахунки](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | класи | [Розрахунки](#analyses) |
 | `Solver` | абстрактний клас | [Розрахунки](#analyses) |
 | `Domain` | клас | [Domain](#domain) |
 | `Node` | клас | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | класи | [Матеріали та перерізи](#materials-and-sections) |
 | `LoadCase` | клас | [Навантаження](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | класи | [Навантаження](#loads) |
+| `NodalMass`, `BeamMass` | класи | [Маси](#masses) |
 | `DofID` | перелік (enum) | [DofID](#dofid) |
+| `Mode` | тип | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | типи | |
 
 ## Розрахунки {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | `Matrix` mathjs | Зібрана глобальна матриця жорсткості, після розрахунку |
 | `getNodeDofIDs(label)` | `number[]` | Ступені вільності вузла, після розрахунку |
 
-`EigenValueDynamicSolver` у вихідному коді є, але не експортується.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Власні частоти й форми коливань, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, з мас у `loadCases[0]`: [Власні коливання](/uk/solver/vibration). Його `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` і `getNodeDofIDs` такі самі, як у `LinearStaticSolver`; опори, шарніри й перенумерація працюють так само.
+
+| Властивість або метод | Тип | Опис |
+| --- | --- | --- |
+| `solve()` | `void` | За потреби нумерує рівняння, збирає жорсткість і маси, конденсує ступені вільності без маси й знаходить усі форми. Для механізму, що не несе маси, викидає `RangeError`. |
+| `modes` | `Mode[]` | Від найнижчої, по одній на кожен вільний ступінь вільності з масою; `[]` без мас або до розрахунку |
+
+| `Mode` | Одиниця | Опис |
+| --- | --- | --- |
+| `omega` | rad/s | Колова частота $\omega$; 0 для механізму |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; `Infinity` для механізму |
+| `shape` | `number[]` | Одне значення на номер рівняння, як `lc.r`, закріплені ступені вільності 0; масштабовано так, що $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, найбільша складова додатна |
+
+Залишки задачі на власні значення з попередніх версій, які ніколи не експортувалися або ніколи не працювали, у 0.4.0 вилучено: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` і `eigenVectors`, `Node.getEigenValueUnknowns`, методи `…EigenMode` класу `Beam2D` і `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | Повертає осі вузла: `locx` — його вісь x у глобальних складових, `locy` — `[0, 1, 0]`. Без аргументу повертає осі у вихідне положення. |
 | `hasLcs()` | `boolean` | Чи повернуті осі |
 | `getUnknowns(lc, dofs)` | `Matrix` або `number` для одного ступеня вільності | Переміщення (m) і повороти (rad) в осях вузла |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Переміщення й повороти [форми коливань](#modalsolver) у вузлі, в його осях |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Реакції в закріплених ступенях вільності в порядку `bcs`: N, N·m. `values` — це `Matrix` mathjs для кількох реакцій, одноелементний масив для однієї, `[]` для вільного вузла. З `global` рівним `true` у повернутому вузлі: усі три ступені вільності в глобальних осях, `dofs` — `[0, 2, 4]`, `values` — масив з 0 там, де нічого не закріплено. [Як їх читати](/uk/solver/results#reactions). |
 
 ## Елементи {#elements}
@@ -97,6 +120,8 @@ const solver = new LinearStaticSolver()
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: локальна матриця жорсткості 6 × 6, зі сконденсованими шарнірами |
 | `computeStiffness()` | `Matrix` | Глобальна матриця жорсткості 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | Форма коливань [`mode`](#modalsolver) в n + 1 точках, глобальні x і z |
+| `computeMassMatrix(mu)` | `Matrix` | Узгоджена матриця мас 6 × 6 у глобальних осях для `mu` kg/m, зі сконденсованими шарнірами |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 У місці зосередженої сили методи `…At` повертають значення одразу за нею. `Element` — абстрактний базовий клас для `Beam2D`; саме цей тип використовують `domain.elements` і `getElement`.
@@ -108,7 +133,7 @@ const solver = new LinearStaticSolver()
 | `e` | Pa | 1 | жорсткість |
 | `g` | Pa | 1 | жорсткість на зсув |
 | `alpha` | 1/K | 1 | температурні навантаження |
-| `d` | kg/m³ | 1 | у статиці не використовується |
+| `d` | kg/m³ | 1 | ні для чого, навіть для мас |
 
 | `CrossSectionParameters` | Одиниця | Типово | Для чого |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ const solver = new LinearStaticSolver()
 | `elementLoadList` | `BeamElementLoad[]` | Навантаження на стрижні й температурні навантаження |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` після успішного розрахунку |
+| `nodalMassList` | `NodalMass[]` | [Маси](#masses) у вузлах |
+| `elementMassList` | `BeamMass[]` | [Маси](#masses) вздовж стрижнів |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Навантаження на одному стрижні |
 
 Об’єкти навантажень зберігають свої значення в публічних властивостях, які можна змінити перед повторним розрахунком: `values` (і `lcs`) у `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` і `BeamTemperatureLoad`; `startValues` і `endValues` у `BeamElementTrapezoidalEdgeLoad`; `prescribedValues` у `PrescribedDisplacement`. Кожен має `target` — позначку об’єкта, на який діє.
+
+### Маси {#masses}
+
+Їх зчитує лише `ModalSolver`; `LinearStaticSolver` їх ігнорує.
+
+| Метод | Повертає | Значення |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, однаково в x і z; без інерції обертання |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, уздовж усього стрижня, з узгодженою матрицею мас |
+
+Обидва зберігають `target`, позначку, і `mass`, яку можна змінити перед повторним розрахунком.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ const solver = new LinearStaticSolver()
 | Пружна лінія, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Кінцеві зусилля, N і N·m | `beam.computeEndForces(lc)` |
 | Рисунок усього цього | `StructurePlot` або `structureSvg` з [@edubeam/plot](/uk/solver/drawing) |
+| Форма коливань, після `ModalSolver.solve()` | `modal.modes[i]`, потім `node.getModeDisplacements(mode, dofs)` і `beam.computeGlobalModeShape(mode, n)` |

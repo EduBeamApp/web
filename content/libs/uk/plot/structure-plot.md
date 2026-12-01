@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | стрижні, шарніри — маленькими колами |
 | `supports` | символ кожної опори, у похилих опор повернутий |
-| `loads` | вузлові навантаження й навантаження на стрижні, температуру та осідання опор зі значеннями |
+| `loads` | вузлові навантаження й навантаження на стрижні, температуру та осідання опор зі значеннями; а також маси: кульку у вузлі й ряд точок уздовж стрижня |
 | `reactions` | реакції як стрілки та дугові стрілки зі значеннями; або, з `reactionLabels: 'names'`, як [позначені невідомі](#reactions-as-unknowns) вправи |
 | `nodes` | кожен вузол маленьким колом |
 | `nodeLabels` | позначення вузлів |
 | `dimensions` | ланцюгові розміри, як на аркуші завдань: кожен відрізок між вузлами й зосередженими силами під конструкцією, кожен поверх праворуч від неї та загальний розмір у другому ряду |
 | `N`, `V`, `M` | епюри поздовжніх сил, поперечних сил і згинальних моментів |
-| `w` | деформовану схему |
+| `w` | деформовану схему або форму коливань |
 
 Якщо `layers` не задано, рисунок показує стрижні, опори, навантаження й реакції та ще один результат, вибраний відповідно до конструкції: `M` для балок і рам, `N` для ферми й `w`, коли жоден стрижень не зазнає зусиль, як у балці, що під температурним навантаженням вільно видовжується.
 
@@ -108,6 +108,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 Так намальовано [галерею прикладів](/uk/examples/) цього сайту.
+
+## Форма коливань {#a-vibration-mode}
+
+`ModalSolver` з @edubeam/fem дає власні частоти й форми коливань. Проп `solver` малює його маси, але не форму: зчитайте форму в [модель рисунка](/uk/plot/model#a-vibration-mode) через `modelFromSolver(modal, { mode })` і передайте її як `model`. Розмір форми довільний, тож не підписуйте її найбільше переміщення, задавши `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // найнижча форма
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Маса 500 kg на консолі завдовжки 3 m, її перша форма коливань: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Частота не є частиною рисунка: напишіть її в підписі або в заголовку. Сторінка [Власні коливання](/uk/solver/vibration) показує, як будувати й читати модальні моделі.
 
 ## Розмір рисунка {#size}
 

@@ -11,7 +11,7 @@ Câu trả lời ngắn gọn, mỗi câu kèm liên kết đến trang trình b
 
 ### EduBeam là gì? {#what-is-edubeam}
 
-Một ứng dụng miễn phí, mã nguồn mở, dùng để phân tích tĩnh tuyến tính dầm, khung và dàn phẳng, dành cho sinh viên, giảng viên và kỹ sư muốn có phản hồi tức thì. Ứng dụng chạy trên trình duyệt. Trang [Giới thiệu](/vi/guide/introduction) liệt kê những gì EduBeam làm được và chưa làm được.
+Một ứng dụng miễn phí, mã nguồn mở, dùng để phân tích tĩnh tuyến tính dầm, khung và dàn phẳng, và tìm tần số dao động riêng cùng dạng dao động của chúng, dành cho sinh viên, giảng viên và kỹ sư muốn có phản hồi tức thì. Ứng dụng chạy trên trình duyệt. Trang [Giới thiệu](/vi/guide/introduction) liệt kê những gì EduBeam làm được và chưa làm được.
 
 ### Có thật sự miễn phí không? Có cần tài khoản không? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Với gối tựa, hãy thêm một nút lên dầm bằng chuột (nút bấm *
 
 ### Có tính được trọng lượng bản thân không? {#can-i-apply-self-weight}
 
-Không tính tự động: khối lượng riêng của vật liệu không được dùng trong phân tích tĩnh. Hãy nhập trọng lượng bản thân thành tải phân bố đều $f_z = \rho g A$, ví dụ với IPE 200 là $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, tức 0,22 kN/m.
+Không tính tự động: khối lượng riêng của vật liệu không được dùng trong phân tích tĩnh. Hãy nhập trọng lượng bản thân thành tải phân bố đều $f_z = \rho g A$, ví dụ với IPE 200 là $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, tức 0,22 kN/m. Với [phân tích dao động riêng](/vi/essentials/modal-analysis#what-a-mass-means), hãy thêm khối lượng bản thân của thanh theo cách tương tự, dưới dạng khối lượng phần tử $\rho A = 22{,}4$ kg/m.
 
 ### Có mô hình hóa được gối tựa xiên không? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam dùng phần tử dầm Timoshenko, nên độ võng có kể đến bi�
 
 ### Kết quả chính xác đến đâu? Có cần thêm phần tử không? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-Với phân tích tĩnh tuyến tính, phần tử dầm cho kết quả chính xác với mọi loại tải trọng mà EduBeam có, nên mỗi thanh một phần tử là đủ, không cần chia lưới mịn hơn. Chỉ thêm nút ở những chỗ cần gối tựa, khớp, thay đổi tiết diện, tải trọng nút, hoặc cần đọc chuyển vị. Xem [Độ chính xác](/vi/essentials/results#precision-and-accuracy).
+Với phân tích tĩnh tuyến tính, phần tử dầm cho kết quả chính xác với mọi loại tải trọng mà EduBeam có, nên mỗi thanh một phần tử là đủ, không cần chia lưới mịn hơn. Chỉ thêm nút ở những chỗ cần gối tựa, khớp, thay đổi tiết diện, tải trọng nút, hoặc cần đọc chuyển vị. Xem [Độ chính xác](/vi/essentials/results#precision-and-accuracy). [Phân tích dao động riêng](/vi/essentials/modal-analysis#divide-members) là ngoại lệ: với khối lượng phân bố dọc thanh, càng nhiều phần tử thì các dạng dao động bậc cao càng được mô tả tốt hơn.
 
 ### EduBeam tính kết quả như thế nào? {#how-does-edubeam-compute-the-results}
 

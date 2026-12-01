@@ -13,13 +13,14 @@ Wszystko, co rysuje @edubeam/plot, pochodzi z `PlotModel`: zwykłych danych, kt
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // albo modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // najniższa postać ModalSolver
 ```
 
-`results` występuje tylko wtedy, gdy przypadek obciążenia jest obliczony. Bez wyników komponenty rysują sam model, a z [`reactionLabels: 'names'`](/pl/plot/structure-plot#reactions-as-unknowns) rysują też niewiadome reakcje, więc nieobliczony model może posłużyć jako treść zadania.
+`results` występuje tylko wtedy, gdy przypadek obciążenia jest obliczony, albo, z `mode`, gdy solver modalny ma daną postać. Bez wyników komponenty rysują sam model, a z [`reactionLabels: 'names'`](/pl/plot/structure-plot#reactions-as-unknowns) rysują też niewiadome reakcje, więc nieobliczony model może posłużyć jako treść zadania.
 
 ## Format {#the-format}
 
-Wszystko jest w jednostkach SI (m, N, N·m, N/m, K, rad) i w osiach solvera: x w prawo, z w dół, obroty dodatnie przeciwnie do ruchu wskazówek zegara na ekranie.
+Wszystko jest w jednostkach SI (m, N, N·m, N/m, K, rad, kg, kg/m) i w osiach solvera: x w prawo, z w dół, obroty dodatnie przeciwnie do ruchu wskazówek zegara na ekranie.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Obciążenie jest jednym z siedmiu rodzajów, rozróżnianych polem `kind`:
+Obciążenie jest jednym z dziewięciu rodzajów, rozróżnianych polem `kind`:
 
 | `kind` | Pola | Oznacza |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Obciążenie jest jednym z siedmiu rodzajów, rozróżnianych polem `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | moment skupiony na pręcie |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: zmianę temperatury w środku ciężkości oraz różnicę temperatur dół – góra |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | przemieszczenie podpory w osiach węzła, m i rad |
+| `'nodalMass'` | `node`, `mass` | masę skupioną w węźle, kg, do zagadnienia drgań; rysowaną jako pełna kulka |
+| `'memberMass'` | `member`, `mass` | masę rozłożoną równomiernie wzdłuż pręta, kg/m; rysowaną jako rząd kropek |
 
 `local` ma wartość `true`, gdy składowe są podane wzdłuż lokalnych osi x i z pręta, a nie osi globalnych.
+
+Masy pochodzą z `nodalMassList` i `elementMassList` przypadku obciążenia @edubeam/fem 0.4, które odczytuje tylko jego `ModalSolver`; są rysowane w warstwie `loads` i zachowują swoją jednostkę, kg lub kg/m, nawet tam, gdzie [`units`](/pl/plot/functions#units-and-numbers) zostawiają obciążenia jako same liczby.
+
+### Postać drgań {#a-vibration-mode}
+
+Z `mode`, czyli indeksem w `modes` obliczonego `ModalSolver` (od najniższej), `results` niesie kształt tej postaci zamiast wyników przypadku obciążenia: `u` i `w` to kształt, `N`, `V` i `M` są zerowe, a `reactions` jest puste. Skala kształtu jest dowolna, więc rysuj go warstwą `w` z [`displacementValues: false`](/pl/plot/structure-plot#a-vibration-mode). Postać, która nie istnieje, albo solver, który nie jest `ModalSolver`, daje model bez `results`.
 
 ## Wielomiany przedziałami {#piecewise-polynomials}
 

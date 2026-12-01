@@ -11,7 +11,7 @@ source: site
 
 ### EduBeam とは何ですか？ {#what-is-edubeam}
 
-2D の梁、ラーメン、トラスの線形静的解析を行う、無料のオープンソースのアプリです。すぐにフィードバックが欲しい学生、教員、技術者のために作られ、ブラウザで動きます。できることとできないことは[はじめに](/ja/guide/introduction)にまとめています。
+2D の梁、ラーメン、トラスの線形静的解析と、固有振動数・モード形の計算を行う、無料のオープンソースのアプリです。すぐにフィードバックが欲しい学生、教員、技術者のために作られ、ブラウザで動きます。できることとできないことは[はじめに](/ja/guide/introduction)にまとめています。
 
 ### 本当に無料ですか？アカウントは必要ですか？ {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ source: site
 
 ### 自重はかけられますか？ {#can-i-apply-self-weight}
 
-自動ではかけられません。材料の密度は静的解析には使われないためです。等分布荷重 $f_z = \rho g A$ として加えてください。たとえば IPE 200 なら $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m、つまり 0.22 kN/m です。
+自動ではかけられません。材料の密度は静的解析には使われないためです。等分布荷重 $f_z = \rho g A$ として加えてください。たとえば IPE 200 なら $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m、つまり 0.22 kN/m です。[固有値解析](/ja/essentials/modal-analysis#what-a-mass-means)では、部材の自重を同じように要素質量 $\rho A = 22.4$ kg/m として加えます。
 
 ### 傾斜支点はモデル化できますか？ {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam はティモシェンコ梁要素を使うので、たわみには、教
 
 ### 結果の精度は？要素を増やす必要はありますか？ {#how-accurate-are-the-results-do-i-need-more-elements}
 
-線形静的解析では、EduBeam が扱うどの種類の荷重に対しても梁要素は厳密です。部材 1 本につき要素 1 つで十分で、細分化すべきメッシュはありません。節点を追加するのは、支点、ヒンジ、断面の変化、節点荷重を設けたい場所や、変位を読み取りたい場所だけです。[精度](/ja/essentials/results#precision-and-accuracy)をご覧ください。
+線形静的解析では、EduBeam が扱うどの種類の荷重に対しても梁要素は厳密です。部材 1 本につき要素 1 つで十分で、細分化すべきメッシュはありません。節点を追加するのは、支点、ヒンジ、断面の変化、節点荷重を設けたい場所や、変位を読み取りたい場所だけです。[精度](/ja/essentials/results#precision-and-accuracy)をご覧ください。[固有値解析](/ja/essentials/modal-analysis#divide-members)は例外で、部材に沿った質量があるときは、要素を増やすほど高次のモードを正しく表せます。
 
 ### EduBeam はどうやって結果を計算していますか？ {#how-does-edubeam-compute-the-results}
 

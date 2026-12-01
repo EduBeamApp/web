@@ -13,13 +13,14 @@ source: site
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // 또는 modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // ModalSolver의 최저차 모드
 ```
 
-`results`는 하중조건을 풀었을 때만 있습니다. 없으면 컴포넌트는 모델만 그리며, [`reactionLabels: 'names'`](/ko/plot/structure-plot#reactions-as-unknowns)를 주면 미지 반력도 그립니다. 그래서 풀지 않은 모델로도 연습 문제지를 만들 수 있습니다.
+`results`는 하중조건을 풀었을 때만, 또는 `mode`를 주었다면 고유치 솔버에 그 모드가 있을 때만 있습니다. 없으면 컴포넌트는 모델만 그리며, [`reactionLabels: 'names'`](/ko/plot/structure-plot#reactions-as-unknowns)를 주면 미지 반력도 그립니다. 그래서 풀지 않은 모델로도 연습 문제지를 만들 수 있습니다.
 
 ## 형식 {#the-format}
 
-모든 값은 SI 단위(m, N, N·m, N/m, K, rad)이고, 솔버의 좌표축을 따릅니다. x는 오른쪽, z는 아래쪽이며, 회전은 화면에서 반시계 방향이 양입니다.
+모든 값은 SI 단위(m, N, N·m, N/m, K, rad, kg, kg/m)이고, 솔버의 좌표축을 따릅니다. x는 오른쪽, z는 아래쪽이며, 회전은 화면에서 반시계 방향이 양입니다.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-하중은 일곱 종류 가운데 하나이며, `kind`로 구분합니다.
+하중은 아홉 종류 가운데 하나이며, `kind`로 구분합니다.
 
 | `kind` | 필드 | 내용 |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ interface PlotReaction {
 | `'pointMoment'` | `member`, `at`, `my` | 부재에 작용하는 집중모멘트 |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: 도심의 온도 변화, 그리고 하연 온도에서 상연 온도를 뺀 값 |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | 절점 좌표축 방향의 지점 변위, m와 rad |
+| `'nodalMass'` | `node`, `mass` | 진동 문제에서 절점의 집중 질량, kg. 속이 찬 원으로 그림 |
+| `'memberMass'` | `member`, `mass` | 부재를 따라 고르게 분포하는 질량, kg/m. 점을 한 줄로 늘어놓아 그림 |
 
 `local`은 성분이 전체 좌표계가 아니라 부재의 국부 x, z 방향일 때 `true`입니다.
+
+질량은 @edubeam/fem 0.4 하중조건의 `nodalMassList`와 `elementMassList`에서 옵니다. 이 목록은 `ModalSolver`만 읽습니다. 질량은 `loads` 레이어에 그려지며, [`units`](/ko/plot/functions#units-and-numbers)가 하중을 단위 없는 숫자로 두는 곳에서도 kg이나 kg/m 단위를 유지합니다.
+
+### 진동 모드 {#a-vibration-mode}
+
+`mode`에 풀린 `ModalSolver`의 `modes`(낮은 것부터) 인덱스를 주면, `results`에는 하중조건의 결과 대신 그 모드의 형상이 담깁니다. `u`와 `w`가 형상이고, `N`, `V`, `M`은 0이며 `reactions`는 비어 있습니다. 형상의 크기는 임의이므로 `w` 레이어와 [`displacementValues: false`](/ko/plot/structure-plot#a-vibration-mode)로 그리세요. 없는 모드를 주거나 솔버가 `ModalSolver`가 아니면 `results` 없는 모델이 됩니다.
 
 ## 구간별 다항식 {#piecewise-polynomials}
 

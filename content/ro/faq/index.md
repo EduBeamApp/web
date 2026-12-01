@@ -11,7 +11,7 @@ Răspunsuri scurte, fiecare cu un link către pagina care tratează subiectul pe
 
 ### Ce este EduBeam? {#what-is-edubeam}
 
-O aplicație gratuită și open source pentru calculul static liniar al grinzilor, cadrelor și grinzilor cu zăbrele plane, făcută pentru studenți, cadre didactice și ingineri care vor un răspuns imediat. Rulează în browser. [Introducerea](/ro/guide/introduction) arată ce poate și ce nu poate face.
+O aplicație gratuită și open source pentru calculul static liniar al grinzilor, cadrelor și grinzilor cu zăbrele plane, precum și pentru frecvențele proprii și formele lor proprii de vibrație, făcută pentru studenți, cadre didactice și ingineri care vor un răspuns imediat. Rulează în browser. [Introducerea](/ro/guide/introduction) arată ce poate și ce nu poate face.
 
 ### Este chiar gratuit? Am nevoie de cont? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Pentru un reazem, adaugă cu mouse-ul un nod pe grindă (butonul **Adaugă nod**
 
 ### Pot aplica greutatea proprie? {#can-i-apply-self-weight}
 
-Nu automat: densitatea materialului nu se folosește în calculul static. Adaug-o ca încărcare uniform distribuită $f_z = \rho g A$, de exemplu $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, adică 0,22 kN/m, pentru un IPE 200.
+Nu automat: densitatea materialului nu se folosește în calculul static. Adaug-o ca încărcare uniform distribuită $f_z = \rho g A$, de exemplu $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, adică 0,22 kN/m, pentru un IPE 200. Pentru [analiza modală](/ro/essentials/modal-analysis#what-a-mass-means), adaugă masa proprie a barei în același fel, ca masă pe element $\rho A = 22{,}4$ kg/m.
 
 ### Pot modela reazeme înclinate? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam folosește elemente de bară Timoshenko, deci o săgeată include și de
 
 ### Cât de precise sunt rezultatele? Am nevoie de mai multe elemente? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-În calculul static liniar, elementul de bară este exact pentru toate tipurile de încărcări pe care le oferă EduBeam, deci un element pe bară este suficient și nu există o rețea de discretizare de îndesit. Adaugă noduri doar acolo unde ai nevoie de un reazem, o articulație, o schimbare de secțiune, o încărcare nodală sau o deplasare de citit. Vezi [Precizie și exactitate](/ro/essentials/results#precision-and-accuracy).
+În calculul static liniar, elementul de bară este exact pentru toate tipurile de încărcări pe care le oferă EduBeam, deci un element pe bară este suficient și nu există o rețea de discretizare de îndesit. Adaugă noduri doar acolo unde ai nevoie de un reazem, o articulație, o schimbare de secțiune, o încărcare nodală sau o deplasare de citit. Vezi [Precizie și exactitate](/ro/essentials/results#precision-and-accuracy). [Analiza modală](/ro/essentials/modal-analysis#divide-members) este excepția: pentru o masă în lungul unei bare, mai multe elemente descriu mai bine modurile superioare.
 
 ### Cum calculează EduBeam rezultatele? {#how-does-edubeam-compute-the-results}
 

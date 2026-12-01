@@ -11,7 +11,7 @@ source: site
 
 ### EduBeam은 무엇인가요? {#what-is-edubeam}
 
-2D 보, 라멘, 트러스의 선형 정적 해석을 위한 무료 오픈 소스 앱으로, 즉각적인 피드백을 원하는 학생, 교수자, 엔지니어를 위해 만들었습니다. 브라우저에서 실행됩니다. 할 수 있는 일과 할 수 없는 일은 [소개](/ko/guide/introduction)에 정리되어 있습니다.
+2D 보, 라멘, 트러스의 선형 정적 해석과 고유진동수, 모드 형상 계산을 위한 무료 오픈 소스 앱으로, 즉각적인 피드백을 원하는 학생, 교수자, 엔지니어를 위해 만들었습니다. 브라우저에서 실행됩니다. 할 수 있는 일과 할 수 없는 일은 [소개](/ko/guide/introduction)에 정리되어 있습니다.
 
 ### 정말 무료인가요? 계정이 필요한가요? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ source: site
 
 ### 자중을 가할 수 있나요? {#can-i-apply-self-weight}
 
-자동으로는 안 됩니다. 재료의 밀도는 정적 해석에 쓰이지 않습니다. 등분포하중 $f_z = \rho g A$로 입력하세요. 예를 들어 IPE 200이라면 $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m, 즉 0.22 kN/m입니다.
+자동으로는 안 됩니다. 재료의 밀도는 정적 해석에 쓰이지 않습니다. 등분포하중 $f_z = \rho g A$로 입력하세요. 예를 들어 IPE 200이라면 $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m, 즉 0.22 kN/m입니다. [고유치 해석](/ko/essentials/modal-analysis#what-a-mass-means)에서는 부재의 자중 질량을 같은 방법으로 요소 질량 $\rho A = 22.4$ kg/m로 추가하세요.
 
 ### 경사 지점을 모델링할 수 있나요? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam은 Timoshenko 보 요소를 쓰므로, 처짐에 교과서 공식이 보
 
 ### 결과는 얼마나 정확한가요? 요소를 더 나눠야 하나요? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-선형 정적 해석에서 보 요소는 EduBeam이 제공하는 모든 하중 유형에 대해 정확해를 주므로, 부재 하나에 요소 하나면 충분하고 요소를 잘게 나눌 필요가 없습니다. 절점은 지점, 힌지, 단면 변화, 절점하중이 필요한 곳이나 변위를 읽을 곳에만 추가하세요. [정밀도와 정확도](/ko/essentials/results#precision-and-accuracy)를 참고하세요.
+선형 정적 해석에서 보 요소는 EduBeam이 제공하는 모든 하중 유형에 대해 정확해를 주므로, 부재 하나에 요소 하나면 충분하고 요소를 잘게 나눌 필요가 없습니다. 절점은 지점, 힌지, 단면 변화, 절점하중이 필요한 곳이나 변위를 읽을 곳에만 추가하세요. [정밀도와 정확도](/ko/essentials/results#precision-and-accuracy)를 참고하세요. 예외는 [고유치 해석](/ko/essentials/modal-analysis#divide-members)입니다. 부재를 따라 분포하는 질량이 있으면 요소를 더 나눌수록 고차 모드를 더 잘 나타냅니다.
 
 ### EduBeam은 결과를 어떻게 계산하나요? {#how-does-edubeam-compute-the-results}
 

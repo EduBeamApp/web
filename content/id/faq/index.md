@@ -11,7 +11,7 @@ Jawaban singkat, masing-masing dengan tautan ke halaman yang membahas topiknya s
 
 ### Apa itu EduBeam? {#what-is-edubeam}
 
-Aplikasi gratis dan bersumber terbuka untuk analisis statis linear balok, portal, dan rangka batang 2D, dibuat untuk mahasiswa, dosen, dan insinyur yang menginginkan umpan balik seketika. Aplikasi ini berjalan di browser. [Pendahuluan](/id/guide/introduction) mencantumkan apa yang dapat dan tidak dapat dilakukannya.
+Aplikasi gratis dan bersumber terbuka untuk analisis statis linear balok, portal, dan rangka batang 2D, serta untuk frekuensi alami dan bentuk modenya, dibuat untuk mahasiswa, dosen, dan insinyur yang menginginkan umpan balik seketika. Aplikasi ini berjalan di browser. [Pendahuluan](/id/guide/introduction) mencantumkan apa yang dapat dan tidak dapat dilakukannya.
 
 ### Apakah benar-benar gratis? Apakah perlu akun? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Untuk tumpuan, tambahkan joint pada balok dengan mouse (tombol **Tambah joint** 
 
 ### Bisakah memberikan berat sendiri? {#can-i-apply-self-weight}
 
-Tidak secara otomatis: massa jenis material tidak dipakai dalam analisis statis. Tambahkan berat sendiri sebagai beban merata $f_z = \rho g A$, misalnya $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, yaitu 0,22 kN/m, untuk IPE 200.
+Tidak secara otomatis: massa jenis material tidak dipakai dalam analisis statis. Tambahkan berat sendiri sebagai beban merata $f_z = \rho g A$, misalnya $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, yaitu 0,22 kN/m, untuk IPE 200. Untuk [analisis modal](/id/essentials/modal-analysis#what-a-mass-means), tambahkan massa batang itu sendiri dengan cara yang sama, sebagai massa elemen $\rho A = 22{,}4$ kg/m.
 
 ### Bisakah memodelkan tumpuan miring? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam memakai elemen balok Timoshenko, sehingga lendutan mencakup deformasi ge
 
 ### Seberapa akurat hasilnya? Apakah perlu lebih banyak elemen? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-Untuk statika linear, elemen balok eksak untuk setiap tipe beban yang tersedia di EduBeam, jadi satu elemen per batang sudah cukup dan tidak ada jaring elemen yang perlu diperhalus. Tambahkan joint hanya di tempat Anda memerlukan tumpuan, sendi, perubahan penampang, beban joint, atau perpindahan yang ingin dibaca. Lihat [Presisi dan akurasi](/id/essentials/results#precision-and-accuracy).
+Untuk statika linear, elemen balok eksak untuk setiap tipe beban yang tersedia di EduBeam, jadi satu elemen per batang sudah cukup dan tidak ada jaring elemen yang perlu diperhalus. Tambahkan joint hanya di tempat Anda memerlukan tumpuan, sendi, perubahan penampang, beban joint, atau perpindahan yang ingin dibaca. Lihat [Presisi dan akurasi](/id/essentials/results#precision-and-accuracy). [Analisis modal](/id/essentials/modal-analysis#divide-members) adalah pengecualiannya: untuk massa di sepanjang batang, lebih banyak elemen menggambarkan mode yang lebih tinggi dengan lebih baik.
 
 ### Bagaimana EduBeam menghitung hasilnya? {#how-does-edubeam-compute-the-results}
 

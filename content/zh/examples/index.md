@@ -1,5 +1,5 @@
 ---
-description: "六个已求解的梁、刚架和桁架模型，一键在 EduBeam 中打开，每个都附有练习、观察要点和答案，供你核对手算结果。"
+description: "九个已求解的梁、刚架和桁架模型，六个静力、三个振动，一键在 EduBeam 中打开，每个都附有练习、观察要点和答案，供你核对手算结果。"
 source: site
 ---
 
@@ -12,8 +12,8 @@ source: site
 
 应用中的 **☰ → 示例**里也有这些模型，[run.edubeam.app/?panel=examples](https://run.edubeam.app/?panel=examples&lang=cn){target="_blank"} 会直接打开这个示例库。
 
-::callout{type="info" title="六个示例使用同一种杆件"}
-六个示例都使用同一种钢杆件：$E = 210$ GPa，$I_y = 8356\ \text{cm}^4$（因此 $EI = 17\,548$ kNm²），面积为 $1\ \text{m}^2$，剪切刚度取得极大，因此轴向变形和剪切变形都可以忽略。因此，按细长梁的教材公式算出的结果与应用显示的每一位数字都吻合。截面高度取 $1$ m，它只影响温度荷载。
+::callout{type="info" title="所有示例使用同一种杆件"}
+每个示例都使用同一种钢杆件：$E = 210$ GPa，$I_y = 8356\ \text{cm}^4$（因此 $EI = 17\,548$ kNm²），面积为 $1\ \text{m}^2$，剪切刚度取得极大，因此轴向变形和剪切变形都可以忽略。因此，按细长梁的教材公式算出的结果与应用显示的每一位数字都吻合。截面高度取 $1$ m，它只影响温度荷载。只有剪切框架的楼板抗弯刚度是它的一百倍；振动示例的质量全部来自其上放置的质量：材料的密度不会被使用。
 ::
 
 ## 建议练习 {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - 静定梁可以自由伸长和弯曲，因此没有内力。B 向外滑动 $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1.92$ mm。较冷的下缘缩短，梁向上拱起，曲率 $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1.2 \cdot 10^{-4}$ 1/m：两端转动 $\kappa L/2 = 0.48$ mrad，跨中上升 $\kappa L^2/8 = 0.96$ mm。
 - 两端都约束水平位移：$N = -EA\alpha\Delta T_c = -50\,400$ kN，受压。数值这么大，是因为面积取的是占位值 1 m²；换成面积 28.48 cm² 的 IPE 200，轴力为 143.5 kN。
 - 两端都固定：全梁为常弯矩 $EI\alpha(\Delta T_b - \Delta T_t)/h = 2.11$ kNm。
+::
+
+## 振动 {#vibration}
+
+最后三个示例在[模态分析](/zh/essentials/modal-analysis)中打开：它们承载的不是荷载，而是质量，图形下方的振型栏给出每阶振型的频率 $f$、周期 $T$ 和圆频率 $\omega$。它们的答案是频率，请在振型栏或*结果*选项卡中核对。
+
+### 悬臂梁上的质量 {#exercise-mass-on-a-cantilever}
+
+一根 3 m 长的悬臂梁，A 端固定，自由端 B 有 500 kg 的质量。梁本身没有质量。
+
+::model-figure{caption="A 端固定，B 处 500 kg：第一振型"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. 求端部的刚度，即使端部产生 1 m 挠度所需的力，再求质量上下振动的 $\omega$、$f$ 和 $T$。与振型 1 比较。
+2. 把质量加倍到 1000 kg。频率变化多少？
+3. 恢复为 500 kg，把悬臂梁加长到 6 m：拖动 B，或在*节点*选项卡中修改它的 x。
+
+**注意观察**振型 2，它的频率高得多：质量在做什么运动，由哪种刚度抵抗？
+
+::callout{type="details" title="答案"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m，所以 $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62.45$ rad/s，$f = \omega/2\pi = 9.939$ Hz，$T = 1/f = 0.1006$ s。
+- $f \propto 1/\sqrt{m}$：质量加倍，频率为 $9.939/\sqrt{2} = 7.028$ Hz。
+- $f \propto L^{-3/2}$：长度加倍，频率为 $9.939/2^{3/2} = 3.514$ Hz。
+- 振型 2 中质量沿梁轴运动，只有轴向刚度 $EA/L = 7 \cdot 10^7$ kN/m 抵抗：$f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz，远高于弯曲振型。
+::
+
+### 两层剪切框架 {#exercise-two-storey-shear-frame}
+
+两层框架，每层高 3 m、宽 5 m，柱底在 A 和 B 处固定。楼板的抗弯刚度是柱的一百倍，每层楼板承载 4 t，两端各 2000 kg。
+
+::model-figure{caption="柔性柱上的 4 t 楼板：第一振型，两层同向摆动"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. 把楼板视为刚性：每层就是一个刚度为 $k = 2 \cdot 12EI/h^3$ 的弹簧（两根柱都两端固定），每层楼板是一个质量 $m$。写出两个运动方程，求 $f_1$ 和 $f_2$。
+2. 求振型：在每阶振型中，一层楼板每移动 1 m，顶层楼板移动多少？与振型 1 和振型 2 比较。
+3. 让楼板与柱一样柔：在*截面*选项卡中，给截面 2 取与截面 1 相同的 $I_y$。
+
+**注意观察**这两阶振型：第一阶两层楼板同向摆动，第二阶反向摆动。它们之上的六阶振型在数百赫兹，是柱和楼板沿各自轴线的伸缩。
+
+::callout{type="details" title="答案"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m，$m = 4000$ kg。由方程 $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ 和 $m\ddot{x}_2 - kx_1 + kx_2 = 0$ 得 $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$，所以 $f_1 = 6.142$ Hz，$f_2 = 16.08$ Hz。应用给出 6.087 Hz 和 16.03 Hz，略低一些，因为楼板虽然刚度很大，但并非刚性。
+- 在振型 1 中，顶层楼板的位移是一层楼板的 $x_2/x_1 = 1.618$ 倍（应用为 1.630），在振型 2 中为 $-0.618$ 倍（应用为 $-0.613$）。
+- 楼板变柔后，柱顶发生转动，各层刚度大大降低：3.922 Hz 和 13.66 Hz。剪切框架模型不再成立。
+::
+
+### 带自身质量的梁 {#exercise-beam-with-its-own-mass}
+
+一根 6 m 长的简支梁，质量为其自身质量 50 kg/m，分布在三个 2 m 长的单元上。
+
+::model-figure{caption="简支梁，50 kg/m：第一振型，一个正弦半波"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. 手算前三阶自振频率，$\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$。
+2. 与振型 1 到 3 比较。模型对哪阶振型描述得好，对哪阶不好？
+3. 把每个单元一分为二：点击它 → **从中点等分**。两半都保留 50 kg/m。再比较一次。
+
+**注意观察**振型：一个、两个和三个正弦半波，阶数越高，每个波上的单元越少。
+
+::callout{type="details" title="答案"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592.4$ m²/s，所以 $\omega_1 = (\pi/6)^2 \cdot 592.4 = 162.4$ rad/s：$f_1 = 25.85$ Hz，$f_2 = 4f_1 = 103.4$ Hz，$f_3 = 9f_1 = 232.6$ Hz。
+- 三个单元：25.87 Hz、104.6 Hz 和 258.2 Hz。第一阶误差在 0.1 % 以内，第二阶偏高 1 %，第三阶偏高 11 %：三个单元对应三个半波，每个单元一个三次形状无法跟上它。
+- 六个单元：25.85 Hz、103.5 Hz 和 233.6 Hz，第三阶误差已在 0.4 % 以内。与静力分析中的一切不同，沿单元分布的质量不是精确的，所以划分杆件是值得的；见[为高阶振型划分杆件](/zh/essentials/modal-analysis#divide-members)。
 ::
 
 ## 详解教程 {#worked-tutorials}

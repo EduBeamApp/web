@@ -34,7 +34,7 @@ Bibliothèques européenne et américaine, ou tout polygone que vous dessinez, a
 Diagrammes **N**, **V** et **M**, déformée, réactions, déplacements nodaux, efforts aux extrémités et matrices de rigidité élémentaires.
 :::
 :::card{title="Calcul" icon="lucide:calculator" to="/fr/elements/analysis"}
-Statique linéaire, exacte pour le modèle linéaire : il n’y a pas de maillage à raffiner. Quand une structure ne peut pas tenir, EduBeam explique pourquoi et anime son mouvement.
+Statique linéaire, exacte pour le modèle linéaire : il n’y a pas de maillage à raffiner. Quand une structure ne peut pas tenir, EduBeam explique pourquoi et anime son mouvement. Une [analyse modale](/fr/essentials/modal-analysis) détermine les fréquences propres et les déformées modales.
 :::
 :::card{title="Fichiers" icon="lucide:folder-open" to="/fr/essentials/import-export"}
 Projets en JSON, modèles complets sous forme de lien, dessins en PNG ou SVG, résultats en CSV. Les modèles remplacés sont conservés, et rien ne quitte votre appareil.
@@ -50,7 +50,7 @@ Connaître les limites dès le départ fait gagner du temps :
 
 ::div{.limits}
 - **2D uniquement.** Pas de comportement hors plan, pas de portiques 3D.
-- **Statique linéaire uniquement.** Pas d’effets du second ordre (P–Δ), ni flambement, ni dynamique, ni plasticité.
+- **Statique linéaire et vibrations libres uniquement.** Pas d’effets du second ordre (P–Δ), ni flambement, ni réponse à des charges variables dans le temps, ni plasticité.
 - **Un seul cas de charge.** Ni combinaisons ni enveloppes : enregistrez chaque cas dans son propre fichier ou lien.
 - **Pas de poids propre.** Saisissez-le comme une charge linéaire.
 - **Pas de vérifications réglementaires.** EduBeam donne les efforts internes et les déplacements ; les vérifications selon les normes restent à votre charge.

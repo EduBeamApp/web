@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Странице, которая показывает рисунок, тогда ничего не нужно рассчитывать: работа выполняется один раз, при сборке. Сторона компонента показана на странице [Встраивание](/ru/plot/embedding#ship-the-drawing-not-the-solver), а формат данных — на странице [Модель рисунка](/ru/plot/model).
 
+Форма колебаний `ModalSolver` рисуется по `modelFromSolver(modal, { mode: 0 })` вместе с массами: см. [Форма колебаний](/ru/plot/structure-plot#a-vibration-mode).
+
 Всё остальное, от цветов до всплывающих значений и перетаскиваемых нагрузок, описано в [документации @edubeam/plot](/ru/plot/getting-started).

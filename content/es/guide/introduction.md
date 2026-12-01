@@ -34,7 +34,7 @@ Bibliotecas europeas y estadounidenses, o cualquier polígono que dibujes, con $
 Diagramas de **N**, **V** y **M**, la deformada, las reacciones, los desplazamientos nodales, las fuerzas en los extremos y las matrices de rigidez de los elementos.
 :::
 :::card{title="Análisis" icon="lucide:calculator" to="/es/elements/analysis"}
-Estática lineal, exacta para el modelo lineal: no hay malla que refinar. Si una estructura no se sostiene, EduBeam explica por qué y anima cómo se mueve.
+Estática lineal, exacta para el modelo lineal: no hay malla que refinar. Si una estructura no se sostiene, EduBeam explica por qué y anima cómo se mueve. Un [análisis modal](/es/essentials/modal-analysis) calcula frecuencias naturales y formas modales.
 :::
 :::card{title="Archivos" icon="lucide:folder-open" to="/es/essentials/import-export"}
 Proyectos en JSON, modelos completos como enlaces, dibujos en PNG o SVG y resultados en CSV. Los modelos reemplazados se conservan y nada sale de tu dispositivo.
@@ -50,7 +50,7 @@ Conocer los límites de antemano ahorra tiempo:
 
 ::div{.limits}
 - **Solo 2D.** Sin comportamiento fuera del plano, sin pórticos 3D.
-- **Solo estática lineal.** Sin efectos de segundo orden (P–Δ), pandeo, dinámica ni plasticidad.
+- **Solo estática lineal y vibración libre.** Sin efectos de segundo orden (P–Δ), pandeo, respuesta a cargas que varían en el tiempo ni plasticidad.
 - **Un solo caso de carga.** Sin combinaciones ni envolventes: guarda cada caso en su propio archivo o enlace.
 - **Sin peso propio.** Introdúcelo como carga lineal.
 - **Sin dimensionamiento.** EduBeam da los esfuerzos y los desplazamientos; las comprobaciones según la normativa corren de tu cuenta.

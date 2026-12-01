@@ -39,6 +39,7 @@ Rysuje konstrukcję płaską i jej wyniki. Przewodnik: [StructurePlot](/pl/plot
 | `fontSize` | `number` | `13`, compact `11.5` | Wielkość tekstu |
 | `diagramSize` | `number` | `48`, compact `26` | Długość największej rzędnej wykresu |
 | `deformedSize` | `number` | `30`, compact `18` | Największe przemieszczenie na postaci odkształconej |
+| `displacementValues` | `boolean` | `true` | Wypisuje największe przemieszczenie postaci odkształconej; `false` dla [postaci drgań](/pl/plot/structure-plot#a-vibration-mode), której wielkość nic nie znaczy |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Stała liczba px na jednostkę SI dla danego wyniku; zastępuje `diagramSize` lub `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M po stronie rozciąganej; `false` po stronie ściskanej |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Wartości zapisane poziomo albo obrócone wzdłuż rzędnej |

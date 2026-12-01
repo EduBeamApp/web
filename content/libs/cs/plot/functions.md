@@ -50,7 +50,7 @@ Jak soubor použít:
 
 Stránka [Příklady a písemky](/cs/plot/exercises#figures-for-latex-and-word) zapíše pro příklad každého studenta soubor se zadáním a soubor s klíčem řešení.
 
-## Z řešiče {#a-standalone-svg-file}
+## Z řešiče {#from-a-solver}
 
 | Export | Signatura | Co dělá |
 | --- | --- | --- |

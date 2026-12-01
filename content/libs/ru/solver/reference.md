@@ -1,6 +1,6 @@
 ---
 title: Справочник API
-description: "Все классы, методы и аргументы @edubeam/fem 0.3 с единицами, значениями по умолчанию и формой возвращаемых значений."
+description: "Все классы, методы и аргументы @edubeam/fem 0.4 с единицами, значениями по умолчанию и формой возвращаемых значений."
 order: 16
 group: Справочник API
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Справочник API {#api-reference}
 
-Всё, что экспортирует `@edubeam/fem` 0.3, сгруппировано по назначению. Единицы везде СИ: м, Н, Н·м, Н/м, Па, К и рад. Метки (`LabelType`) имеют тип `string | number` и хранятся как строки. Методы, которых здесь нет, внутренние: в TypeScript они публичны лишь потому, что их вызывают собственные классы решателя.
+Всё, что экспортирует `@edubeam/fem` 0.4, сгруппировано по назначению. Единицы везде СИ: м, Н, Н·м, Н/м, Па, К, рад, кг, кг/м и Гц. Метки (`LabelType`) имеют тип `string | number` и хранятся как строки. Методы, которых здесь нет, внутренние: в TypeScript они публичны лишь потому, что их вызывают собственные классы решателя.
 
 ## Экспорт {#exports}
 
 | Экспорт | Вид | Раздел |
 | --- | --- | --- |
-| `LinearStaticSolver` | класс | [Виды расчёта](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | классы | [Виды расчёта](#analyses) |
 | `Solver` | абстрактный класс | [Виды расчёта](#analyses) |
 | `Domain` | класс | [Domain](#domain) |
 | `Node` | класс | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | классы | [Материалы и сечения](#materials-and-sections) |
 | `LoadCase` | класс | [Нагрузки](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | классы | [Нагрузки](#loads) |
+| `NodalMass`, `BeamMass` | классы | [Массы](#masses) |
 | `DofID` | перечисление | [DofID](#dofid) |
+| `Mode` | тип | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | типы | |
 
 ## Виды расчёта {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | Собранная глобальная матрица жёсткости, после расчёта |
 | `getNodeDofIDs(label)` | `number[]` | Степени свободы узла, после расчёта |
 
-`EigenValueDynamicSolver` есть в исходном коде, но не экспортируется.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Собственные частоты и формы колебаний, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, по массам из `loadCases[0]`: [Собственные колебания](/ru/solver/vibration). Его `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` и `getNodeDofIDs` такие же, как у `LinearStaticSolver`; опоры, шарниры и перенумерация работают так же.
+
+| Свойство или метод | Тип | Описание |
+| --- | --- | --- |
+| `solve()` | `void` | При необходимости нумерует уравнения, собирает матрицы жёсткости и масс, исключает конденсацией степени свободы без массы и находит все формы колебаний. Для механизма, не несущего массы, выбрасывает `RangeError`. |
+| `modes` | `Mode[]` | Начиная с низшей, по одной на каждую свободную степень свободы с массой; `[]` без масс или до расчёта |
+
+| `Mode` | Единица | Описание |
+| --- | --- | --- |
+| `omega` | рад/с | Круговая частота $\omega$; 0 для механизма |
+| `frequency` | Гц | $f = \omega/2\pi$ |
+| `period` | с | $T = 1/f$; `Infinity` для механизма |
+| `shape` | `number[]` | По одному значению на номер уравнения, как `lc.r`, закреплённые степени свободы равны 0; масштабирована так, что $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, наибольшая компонента положительна |
+
+Остатки задачи на собственные значения из прежних версий, которые никогда не экспортировались или никогда не работали, удалены в 0.4.0: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` и `eigenVectors`, `Node.getEigenValueUnknowns`, методы `…EigenMode` у `Beam2D` и `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | Поворачивает оси узла: `locx` — его ось x в глобальных составляющих, `locy` — `[0, 1, 0]`. Без аргумента возвращает исходные оси. |
 | `hasLcs()` | `boolean` | Повёрнуты ли оси |
 | `getUnknowns(lc, dofs)` | `Matrix` или `number` для одной степени свободы | Перемещения (м) и углы поворота (рад), в осях узла |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Перемещения и углы поворота узла в [форме колебаний](#modalsolver), в его осях |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Реакции по закреплённым степеням свободы в порядке `bcs`: Н, Н·м. `values` — матрица mathjs `Matrix`, если реакций несколько, массив из одного элемента, если реакция одна, и `[]` для свободного узла. Если `global` равен `true` и оси узла повёрнуты: все три степени свободы в глобальных осях, `dofs` — `[0, 2, 4]`, `values` — массив с 0 там, где ничего не закреплено. [Как их читать](/ru/solver/results#reactions). |
 
 ## Элементы {#elements}
@@ -97,6 +120,8 @@ const solver = new LinearStaticSolver()
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer` — локальная матрица жёсткости 6 × 6, шарниры исключены конденсацией |
 | `computeStiffness()` | `Matrix` | Глобальная матрица жёсткости 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | [Форма колебаний](#modalsolver) в n + 1 точках, глобальные оси x и z |
+| `computeMassMatrix(mu)` | `Matrix` | Согласованная матрица масс 6 × 6 в глобальных осях для `mu` кг/м, шарниры исключены конденсацией |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 В точке приложения сосредоточенной силы методы `…At` возвращают значение сразу за ней. `Element` — абстрактный базовый класс `Beam2D`; этот тип используют `domain.elements` и `getElement`.
@@ -108,7 +133,7 @@ const solver = new LinearStaticSolver()
 | `e` | Па | 1 | жёсткость |
 | `g` | Па | 1 | сдвиговая жёсткость |
 | `alpha` | 1/К | 1 | температурные нагрузки |
-| `d` | кг/м³ | 1 | в статике не используется |
+| `d` | кг/м³ | 1 | ни для чего, даже для масс |
 
 | `CrossSectionParameters` | Единица | По умолчанию | Для чего |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ const solver = new LinearStaticSolver()
 | `elementLoadList` | `BeamElementLoad[]` | Нагрузки на стержни и температурные нагрузки |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` после успешного расчёта |
+| `nodalMassList` | `NodalMass[]` | [Массы](#masses) в узлах |
+| `elementMassList` | `BeamMass[]` | [Массы](#masses) вдоль стержней |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Нагрузки на один стержень |
 
 Объекты нагрузок хранят значения в публичных свойствах, которые можно изменить перед новым расчётом: `values` (и `lcs`) у `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` и `BeamTemperatureLoad`; `startValues` и `endValues` у `BeamElementTrapezoidalEdgeLoad`; `prescribedValues` у `PrescribedDisplacement`. У каждой нагрузки есть `target` — метка объекта, на который она действует.
+
+### Массы {#masses}
+
+Их читает только `ModalSolver`; `LinearStaticSolver` их игнорирует.
+
+| Метод | Возвращает | Значения |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | кг, одинаково по x и z; без инерции вращения |
+| `createBeamMass(el, mass)` | `BeamMass` | кг/м, по всей длине стержня, с согласованной матрицей масс |
+
+Обе хранят `target`, метку, и `mass`, которую можно изменить перед новым расчётом.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ const solver = new LinearStaticSolver()
 | Деформированная схема, м | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Концевые усилия, Н и Н·м | `beam.computeEndForces(lc)` |
 | Рисунок всего этого | `StructurePlot` или `structureSvg` из [@edubeam/plot](/ru/solver/drawing) |
+| Форма колебаний, после `ModalSolver.solve()` | `modal.modes[i]`, затем `node.getModeDisplacements(mode, dofs)` и `beam.computeGlobalModeShape(mode, n)` |

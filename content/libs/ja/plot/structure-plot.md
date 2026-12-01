@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | 部材。ヒンジは小さな円 |
 | `supports` | 各支点の記号。傾斜支点では回転させて描く |
-| `loads` | 節点荷重と部材荷重、温度荷重、支点沈下と、その値 |
+| `loads` | 節点荷重と部材荷重、温度荷重、支点沈下と、その値。質量も描き、節点では円、部材では点の列 |
 | `reactions` | 反力。矢印と曲線の矢印に値を添えて描く。`reactionLabels: 'names'` では、演習問題の[記号で示す未知数](#reactions-as-unknowns)として描く |
 | `nodes` | 各節点を小さな円で |
 | `nodeLabels` | 節点ラベル |
 | `dimensions` | 演習プリントと同じ連続寸法。節点間と集中荷重間の各区間を構造物の下に、各階の高さを右側に、全体寸法をその外側の 2 段目に |
 | `N`, `V`, `M` | 軸力図、せん断力図、曲げモーメント図 |
-| `w` | 変位図 |
+| `w` | 変位図、または振動モードの形 |
 
 `layers` を省略すると、部材、支点、荷重、反力に加え、構造物に合わせて選んだ結果を 1 つ描きます。梁とラーメンでは `M`、トラスでは `N`、どの部材にも力が生じない場合（温度荷重を受けても自由に伸びられる梁など）は `w` です。
 
@@ -108,6 +108,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 このサイトの[例題](/ja/examples/)のページは、この方法で描いています。
+
+## 振動モード {#a-vibration-mode}
+
+@edubeam/fem の `ModalSolver` は、固有振動数とモード形を求めます。`solver` プロパティでは質量は描けますが、モードは描けません。`modelFromSolver(modal, { mode })` でモードを[描画モデル](/ja/plot/model#a-vibration-mode)に読み出し、それを `model` として渡してください。モードの大きさは任意なので、`:displacement-values="false"` で最大変位の値を省きます。
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // 最低次のモード
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="長さ 3 m の片持ち梁の先端に 500 kg の質量、その 1 次モード：f = 9.939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+振動数は図には含まれません。キャプションかタイトルに書いてください。固有値解析のモデルの作り方と読み方は[固有振動](/ja/solver/vibration)にあります。
 
 ## サイズ {#size}
 

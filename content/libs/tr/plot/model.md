@@ -13,13 +13,14 @@ source: site
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // veya modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // bir ModalSolver'ın en düşük modu
 ```
 
-`results` alanı yalnızca yükleme durumu çözülmüşse vardır. Bu alan olmadan bileşenler yalnızca modeli çizer; [`reactionLabels: 'names'`](/tr/plot/structure-plot#reactions-as-unknowns) ile bilinmeyen mesnet tepkilerini yine de çizerler. Böylece çözülmemiş bir model de bir föy olarak kullanılabilir.
+`results` alanı yalnızca yükleme durumu çözülmüşse ya da, `mode` ile, modal çözücüde o mod varsa bulunur. Bu alan olmadan bileşenler yalnızca modeli çizer; [`reactionLabels: 'names'`](/tr/plot/structure-plot#reactions-as-unknowns) ile bilinmeyen mesnet tepkilerini yine de çizerler. Böylece çözülmemiş bir model de bir föy olarak kullanılabilir.
 
 ## Biçim {#the-format}
 
-Her şey SI birimlerindedir (m, N, N·m, N/m, K, rad) ve çözücünün eksenlerine göredir: x sağa, z aşağı, dönmeler ekranda saat yönünün tersine pozitif.
+Her şey SI birimlerindedir (m, N, N·m, N/m, K, rad, kg, kg/m) ve çözücünün eksenlerine göredir: x sağa, z aşağı, dönmeler ekranda saat yönünün tersine pozitif.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Bir yük, `kind` alanıyla ayırt edilen yedi türden biridir:
+Bir yük, `kind` alanıyla ayırt edilen dokuz türden biridir:
 
 | `kind` | Alanlar | Anlamı |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Bir yük, `kind` alanıyla ayırt edilen yedi türden biridir:
 | `'pointMoment'` | `member`, `at`, `my` | bir çubuğa etkiyen tekil moment |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: ağırlık merkezindeki değişim ve alt lif ile üst lif arasındaki fark |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | düğüm eksenlerinde bir mesnet yer değiştirmesi, m ve rad |
+| `'nodalMass'` | `node`, `mass` | titreşim problemi için bir düğümdeki tekil kütle, kg; dolu bir top olarak çizilir |
+| `'memberMass'` | `member`, `mass` | çubuk boyunca düzgün yayılı bir kütle, kg/m; bir sıra nokta olarak çizilir |
 
 Bileşenler global eksenler yerine çubuğun yerel x ve z eksenlerine göre verilmişse `local` değeri `true` olur.
+
+Kütleler, bir @edubeam/fem 0.4 yükleme durumunun yalnızca `ModalSolver` tarafından okunan `nodalMassList` ve `elementMassList` listelerinden gelir; `loads` katmanında çizilirler ve [`units`](/tr/plot/functions#units-and-numbers) yükleri birimsiz sayı olarak bıraksa bile birimlerini, kg veya kg/m, korurlar.
+
+### Bir titreşim modu {#a-vibration-mode}
+
+`mode` ile, yani çözülmüş bir `ModalSolver`'ın `modes` listesindeki (en düşükten başlayan) bir indisle, `results` bir yükleme durumunun sonuçları yerine o modun şeklini taşır: `u` ve `w` şekildir, `N`, `V` ve `M` sıfırdır, `reactions` boştur. Şeklin ölçeği keyfîdir; bu yüzden onu `w` katmanıyla ve [`displacementValues: false`](/tr/plot/structure-plot#a-vibration-mode) ile çizin. Var olmayan bir mod veya `ModalSolver` olmayan bir çözücü, `results` içermeyen modeli verir.
 
 ## Parçalı polinomlar {#piecewise-polynomials}
 

@@ -34,7 +34,7 @@ Europäische und US-amerikanische Bibliotheken oder ein beliebiges selbst gezeic
 Verläufe von **N**, **V** und **M**, Verformungsfigur, Auflagerreaktionen, Knotenverschiebungen, Stabendkräfte und Elementsteifigkeitsmatrizen.
 :::
 :::card{title="Berechnung" icon="lucide:calculator" to="/de/elements/analysis"}
-Lineare Statik, für das lineare Modell exakt: Es gibt kein Netz, das verfeinert werden müsste. Ist ein Tragwerk kinematisch verschieblich, erklärt EduBeam, warum, und animiert die mögliche Bewegung.
+Lineare Statik, für das lineare Modell exakt: Es gibt kein Netz, das verfeinert werden müsste. Ist ein Tragwerk kinematisch verschieblich, erklärt EduBeam, warum, und animiert die mögliche Bewegung. Eine [Modalanalyse](/de/essentials/modal-analysis) findet Eigenfrequenzen und Eigenformen.
 :::
 :::card{title="Dateien" icon="lucide:folder-open" to="/de/essentials/import-export"}
 Projekte als JSON, ganze Modelle als Links, Zeichnungen als PNG oder SVG, Ergebnisse als CSV. Ersetzte Modelle bleiben erhalten, und nichts verlässt Ihr Gerät.
@@ -50,7 +50,7 @@ Wer die Grenzen vorab kennt, spart Zeit:
 
 ::div{.limits}
 - **Nur 2D.** Kein Verhalten aus der Ebene heraus, keine räumlichen Rahmen.
-- **Nur lineare Statik.** Keine Theorie II. Ordnung (P–Δ), kein Knicken, keine Dynamik, keine Plastizität.
+- **Nur lineare Statik und freie Schwingungen.** Keine Theorie II. Ordnung (P–Δ), kein Knicken, keine Antwort auf zeitlich veränderliche Lasten, keine Plastizität.
 - **Ein Lastfall.** Keine Lastfallkombinationen oder Umhüllenden: Speichern Sie jeden Lastfall als eigene Datei oder eigenen Link.
 - **Kein Eigengewicht.** Setzen Sie es als Streckenlast an.
 - **Keine Nachweise.** EduBeam liefert Schnittgrößen und Verformungen; die Bemessung nach Norm bleibt Ihre Aufgabe.

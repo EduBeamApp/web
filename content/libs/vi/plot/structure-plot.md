@@ -39,13 +39,13 @@ Hình gồm nhiều lớp, luôn được vẽ theo một thứ tự cố địn
 | --- | --- |
 | `members` | các thanh, khớp vẽ thành vòng tròn nhỏ |
 | `supports` | ký hiệu cho từng gối tựa, xoay nghiêng theo gối xiên |
-| `loads` | tải trọng nút và tải trọng trên thanh, tải nhiệt độ và lún gối tựa, kèm giá trị |
+| `loads` | tải trọng nút và tải trọng trên thanh, tải nhiệt độ và lún gối tựa, kèm giá trị; và khối lượng, một quả cầu tại nút và một hàng chấm dọc theo thanh |
 | `reactions` | phản lực, vẽ bằng mũi tên thẳng và mũi tên cong kèm giá trị; hoặc, với `reactionLabels: 'names'`, thành các [ẩn số có tên](#reactions-as-unknowns) của bài tập |
 | `nodes` | mỗi nút là một vòng tròn nhỏ |
 | `nodeLabels` | nhãn nút |
 | `dimensions` | kích thước nối tiếp như trên phiếu bài tập: mọi đoạn giữa các nút và lực tập trung ở phía dưới kết cấu, mọi tầng ở bên phải, và kích thước tổng ở hàng thứ hai |
 | `N`, `V`, `M` | biểu đồ lực dọc, lực cắt và mô men uốn |
-| `w` | sơ đồ biến dạng |
+| `w` | sơ đồ biến dạng, hoặc hình dạng của một dạng dao động |
 
 Nếu bỏ `layers`, hình vẽ thanh, gối tựa, tải trọng và phản lực, cùng một kết quả chọn theo kết cấu: `M` cho dầm và khung, `N` cho dàn, và `w` khi không có nội lực nào, ví dụ dầm được tự do giãn nở dưới tải nhiệt độ.
 
@@ -108,6 +108,47 @@ Tên không cần kết quả tính, nên một mô hình chưa giải vẫn v�
 ```
 
 Các hình ở trang [Ví dụ](/vi/examples/) của trang web này được vẽ theo cách đó.
+
+## Một dạng dao động {#a-vibration-mode}
+
+`ModalSolver` của @edubeam/fem cho tần số dao động riêng và dạng dao động. Prop `solver` vẽ các khối lượng, nhưng không vẽ dạng dao động: hãy đọc dạng dao động vào một [mô hình vẽ](/vi/plot/model#a-vibration-mode) bằng `modelFromSolver(modal, { mode })` rồi truyền nó vào `model`. Độ lớn của dạng dao động là tùy ý, nên hãy bỏ chuyển vị lớn nhất của nó đi bằng `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // dạng dao động thấp nhất
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Khối lượng 500 kg trên dầm công xôn dài 3 m, dạng dao động thứ nhất: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Tần số không phải là một phần của hình vẽ: hãy ghi nó vào chú thích hoặc tiêu đề. Trang [Dao động riêng](/vi/solver/vibration) dựng và đọc các mô hình dao động riêng.
 
 ## Cỡ hình {#size}
 

@@ -77,6 +77,6 @@ Modelin boyutu her iki katına çıktığında süre altı ila dokuz katına ç�
 
 Bir yapı statiği dersindeki her alıştırma, çerçeve ve kafes sistem bu sınırların rahatça içinde kalır. Çözücü binlerce çubuklu modeller için tasarlanmamıştır.
 
-## Başka analiz yok {#no-other-analyses}
+## Diğer analizler {#other-analyses}
 
-Bu sürüm yalnızca doğrusal statik analiz yapar. Kaynak kodda doğal frekanslar için bir özdeğer çözücüsü bulunur, ama yayımlanan pakete dahil değildir: `EigenValueDynamicSolver`, `@edubeam/fem` içinden import edilemez.
+0.4.0, doğrusal statik analizin yanı sıra `ModalSolver` ile doğal frekansları ve mod şekillerini de bulur: bkz. [Doğal titreşim](/tr/solver/vibration). Burkulma, ikinci mertebe veya zaman tanım alanında analiz yoktur. Önceki kaynaklardaki, hiç dışa aktarılmamış `EigenValueDynamicSolver` ve onun `LoadCase`, `Node` ve `Beam2D` üzerinde bıraktıkları kaldırıldı.

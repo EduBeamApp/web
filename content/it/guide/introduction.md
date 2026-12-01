@@ -34,7 +34,7 @@ Librerie europee e statunitensi, oppure qualsiasi poligono disegnato da te, con 
 Diagrammi di **N**, **V** e **M**, deformata, reazioni, spostamenti nodali, forze di estremità e matrici di rigidezza degli elementi.
 :::
 :::card{title="Analisi" icon="lucide:calculator" to="/it/elements/analysis"}
-Statica lineare, esatta per il modello lineare: non c’è una mesh da infittire. Se una struttura non sta in piedi, EduBeam spiega perché e ne anima il moto.
+Statica lineare, esatta per il modello lineare: non c’è una mesh da infittire. Se una struttura non sta in piedi, EduBeam spiega perché e ne anima il moto. Un’[analisi modale](/it/essentials/modal-analysis) trova le frequenze proprie e le forme modali.
 :::
 :::card{title="File" icon="lucide:folder-open" to="/it/essentials/import-export"}
 Progetti in JSON, interi modelli come link, disegni in PNG o SVG, risultati in CSV. I modelli sostituiti restano recuperabili e nulla esce dal tuo dispositivo.
@@ -50,7 +50,7 @@ Conoscere i limiti fin dall’inizio fa risparmiare tempo:
 
 ::div{.limits}
 - **Solo 2D.** Nessun comportamento fuori dal piano, nessun telaio 3D.
-- **Solo statica lineare.** Niente effetti del secondo ordine (P–Δ), instabilità, dinamica o plasticità.
+- **Solo statica lineare e vibrazioni libere.** Niente effetti del secondo ordine (P–Δ), instabilità, risposta a carichi variabili nel tempo o plasticità.
 - **Un solo caso di carico.** Niente combinazioni né inviluppi: salva ogni caso in un file o in un link a parte.
 - **Niente peso proprio.** Applicalo come carico distribuito.
 - **Nessuna verifica di progetto.** EduBeam fornisce forze interne e spostamenti; le verifiche normative spettano a te.

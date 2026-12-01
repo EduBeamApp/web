@@ -1,6 +1,6 @@
 ---
 title: API संदर्भ
-description: "@edubeam/fem 0.3 की हर class, method और argument, इकाइयों और डिफ़ॉल्ट मानों के साथ, और यह भी कि हर एक क्या लौटाता है।"
+description: "@edubeam/fem 0.4 की हर class, method और argument, इकाइयों और डिफ़ॉल्ट मानों के साथ, और यह भी कि हर एक क्या लौटाता है।"
 order: 16
 group: API संदर्भ
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # API संदर्भ {#api-reference}
 
-`@edubeam/fem` 0.3 क्या export करता है, उपयोग के अनुसार समूहों में। इकाइयाँ हर जगह SI हैं: m, N, N·m, N/m, Pa, K और rad। लेबल (`LabelType`) `string | number` होते हैं और स्ट्रिंग के रूप में संग्रहीत होते हैं। जो methods यहाँ सूचीबद्ध नहीं हैं, वे आंतरिक हैं: वे TypeScript में public केवल इसलिए हैं क्योंकि सॉल्वर की अपनी classes उन्हें कॉल करती हैं।
+`@edubeam/fem` 0.4 क्या export करता है, उपयोग के अनुसार समूहों में। इकाइयाँ हर जगह SI हैं: m, N, N·m, N/m, Pa, K, rad, kg, kg/m और Hz। लेबल (`LabelType`) `string | number` होते हैं और स्ट्रिंग के रूप में संग्रहीत होते हैं। जो methods यहाँ सूचीबद्ध नहीं हैं, वे आंतरिक हैं: वे TypeScript में public केवल इसलिए हैं क्योंकि सॉल्वर की अपनी classes उन्हें कॉल करती हैं।
 
 ## Exports {#exports}
 
 | Export | प्रकार | खंड |
 | --- | --- | --- |
-| `LinearStaticSolver` | class | [विश्लेषण](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | classes | [विश्लेषण](#analyses) |
 | `Solver` | abstract class | [विश्लेषण](#analyses) |
 | `Domain` | class | [Domain](#domain) |
 | `Node` | class | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | classes | [सामग्री और अनुप्रस्थ काट](#materials-and-sections) |
 | `LoadCase` | class | [भार](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | classes | [भार](#loads) |
+| `NodalMass`, `BeamMass` | classes | [द्रव्यमान](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | type | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | types | |
 
 ## विश्लेषण {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | असेंबल किया गया वैश्विक कठोरता मैट्रिक्स, हल के बाद |
 | `getNodeDofIDs(label)` | `number[]` | नोड की DOF, हल के बाद |
 
-`EigenValueDynamicSolver` स्रोत कोड में है, पर export नहीं होता।
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+प्राकृतिक आवृत्तियाँ और मोड आकार, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, `loadCases[0]` के द्रव्यमानों से: [प्राकृतिक कंपन](/hi/solver/vibration)। इसके `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` और `getNodeDofIDs` वही हैं जो `LinearStaticSolver` के; सपोर्ट, हिंज और पुनः क्रमांकन उसी तरह काम करते हैं।
+
+| Member | प्रकार | विवरण |
+| --- | --- | --- |
+| `solve()` | `void` | ज़रूरत हो तो समीकरणों का क्रमांकन करता है, कठोरता और द्रव्यमान असेंबल करता है, बिना द्रव्यमान वाली DOF को संघनित करता है और हर मोड ज्ञात करता है। ऐसे यंत्र पर, जिस पर कोई द्रव्यमान नहीं, `RangeError` फेंकता है। |
+| `modes` | `Mode[]` | सबसे निचला पहले, द्रव्यमान वाली हर मुक्त DOF के लिए एक; द्रव्यमान के बिना या हल से पहले `[]` |
+
+| `Mode` | इकाई | विवरण |
+| --- | --- | --- |
+| `omega` | rad/s | कोणीय आवृत्ति $\omega$; यंत्र के लिए 0 |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; यंत्र के लिए `Infinity` |
+| `shape` | `number[]` | `lc.r` की तरह हर समीकरण संख्या के लिए एक मान, सपोर्ट वाली DOF 0; $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$ पर स्केल किया हुआ, सबसे बड़ा घटक धनात्मक |
+
+पिछले संस्करणों के eigenvalue अवशेष, जो कभी export नहीं हुए या कभी काम नहीं करते थे, 0.4.0 में हटा दिए गए: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` और `eigenVectors`, `Node.getEigenValueUnknowns`, `Beam2D` की `…EigenMode` methods और `Beam2D.diagonalMassMatrix`।
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | नोड के अक्ष घुमाता है: `locx` वैश्विक घटकों में उसका x अक्ष, `locy` `[0, 1, 0]`। बिना argument के अक्ष वापस मूल स्थिति में आते हैं। |
 | `hasLcs()` | `boolean` | क्या अक्ष घुमाए गए हैं |
 | `getUnknowns(lc, dofs)` | `Matrix`, या एक DOF के लिए `number` | विस्थापन (m) और घूर्णन (rad), नोड के अक्षों में |
+| `getModeDisplacements(mode, dofs)` | `number[]` | नोड पर किसी [मोड](#modalsolver) के विस्थापन और घूर्णन, उसके अक्षों में |
 | `getReactions(lc, global?)` | `{ dofs, values }` | सपोर्ट वाली DOF पर प्रतिक्रियाएँ, `bcs` के क्रम में: N, N·m। कई हों तो `values` एक mathjs `Matrix` है, एक हो तो एक तत्व वाला array, मुक्त नोड के लिए `[]`। घुमाए गए नोड पर `global` `true` के साथ: वैश्विक अक्षों में तीनों DOF, `dofs` `[0, 2, 4]`, `values` एक array जिसमें जहाँ कुछ रोका नहीं गया वहाँ 0। [इन्हें पढ़ना](/hi/solver/results#reactions)। |
 
 ## अवयव {#elements}
@@ -97,6 +120,8 @@ x–z समतल में दो नोडों वाला Timoshenko ब�
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: 6 × 6 स्थानीय कठोरता, हिंज वाले घूर्णन संघनित करके हटाए गए |
 | `computeStiffness()` | `Matrix` | 6 × 6 वैश्विक कठोरता |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | n + 1 बिंदुओं पर किसी [मोड](#modalsolver) का आकार, वैश्विक x और z |
+| `computeMassMatrix(mu)` | `Matrix` | `mu` kg/m के लिए वैश्विक अक्षों में 6 × 6 संगत द्रव्यमान मैट्रिक्स, हिंज संघनित |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 बिंदु भार पर `…At` methods उसके ठीक आगे का मान लौटाते हैं। `Element`, `Beam2D` की abstract base class है; `domain.elements` और `getElement` यही type इस्तेमाल करते हैं।
@@ -108,7 +133,7 @@ x–z समतल में दो नोडों वाला Timoshenko ब�
 | `e` | Pa | 1 | कठोरता |
 | `g` | Pa | 1 | अपरूपण कठोरता |
 | `alpha` | 1/K | 1 | तापीय भार |
-| `d` | kg/m³ | 1 | स्थैतिकी में किसी काम का नहीं |
+| `d` | kg/m³ | 1 | किसी काम का नहीं, द्रव्यमानों के लिए भी नहीं |
 
 | `CrossSectionParameters` | इकाई | डिफ़ॉल्ट | किसके लिए |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ x–z समतल में दो नोडों वाला Timoshenko ब�
 | `elementLoadList` | `BeamElementLoad[]` | सदस्य भार और तापीय भार |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | सफल हल के बाद `true` |
+| `nodalMassList` | `NodalMass[]` | नोडों पर [द्रव्यमान](#masses) |
+| `elementMassList` | `BeamMass[]` | सदस्यों के अनुदिश [द्रव्यमान](#masses) |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | एक सदस्य पर लगे भार |
 
 भार objects अपने मान public properties में रखते हैं, जिन्हें दोबारा हल करने से पहले आप बदल सकते हैं: `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` और `BeamTemperatureLoad` पर `values` (और `lcs`); `BeamElementTrapezoidalEdgeLoad` पर `startValues` और `endValues`; `PrescribedDisplacement` पर `prescribedValues`। हर एक का एक `target` होता है, वह लेबल जिस पर वह लगता है।
+
+### द्रव्यमान {#masses}
+
+इन्हें केवल `ModalSolver` पढ़ता है; `LinearStaticSolver` इन्हें अनदेखा करता है।
+
+| Method | लौटाता है | मान |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, x और z में समान; कोई घूर्णी जड़त्व नहीं |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, पूरे सदस्य के अनुदिश, संगत द्रव्यमान मैट्रिक्स के साथ |
+
+दोनों `target`, यानी लेबल, और `mass` रखते हैं, जिसे दोबारा हल करने से पहले आप बदल सकते हैं।
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ x–z समतल में दो नोडों वाला Timoshenko ब�
 | विरूपित आकार, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | सिरा-बल, N और N·m | `beam.computeEndForces(lc)` |
 | इन सबका चित्र | [@edubeam/plot](/hi/solver/drawing) का `StructurePlot` या `structureSvg` |
+| `ModalSolver.solve()` के बाद कोई मोड | `modal.modes[i]`, फिर `node.getModeDisplacements(mode, dofs)` और `beam.computeGlobalModeShape(mode, n)` |

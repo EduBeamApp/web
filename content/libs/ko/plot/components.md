@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | 글자 크기 |
 | `diagramSize` | `number` | `48`, compact `26` | 다이어그램에서 가장 큰 종거의 길이 |
 | `deformedSize` | `number` | `30`, compact `18` | 변형 형상의 최대 변위 |
+| `displacementValues` | `boolean` | `true` | 변형 형상의 최대 변위 값을 씀. 크기에 의미가 없는 [진동 모드](/ko/plot/structure-plot#a-vibration-mode)에는 `false` |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | 결과별로 고정한 SI 단위당 px. `diagramSize`나 `deformedSize`보다 우선 |
 | `momentOnTensionSide` | `boolean` | `true` | M을 인장 측에 그림. `false`이면 압축 측 |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | 값을 똑바로 세워 쓸지, 종거 방향으로 돌려 쓸지 |

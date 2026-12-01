@@ -13,13 +13,14 @@ Todo lo que dibuja @edubeam/plot sale de un `PlotModel`: datos simples que `mode
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // o modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // el modo más bajo de un ModalSolver
 ```
 
-`results` solo existe cuando el caso de carga está resuelto. Sin él, los componentes dibujan solo el modelo y, con [`reactionLabels: 'names'`](/es/plot/structure-plot#reactions-as-unknowns), siguen dibujando las reacciones incógnita, así que un modelo sin resolver puede servir de enunciado de un ejercicio.
+`results` solo existe cuando el caso de carga está resuelto o, con `mode`, cuando el solver modal tiene ese modo. Sin él, los componentes dibujan solo el modelo y, con [`reactionLabels: 'names'`](/es/plot/structure-plot#reactions-as-unknowns), siguen dibujando las reacciones incógnita, así que un modelo sin resolver puede servir de enunciado de un ejercicio.
 
 ## El formato {#the-format}
 
-Todo está en unidades SI (m, N, N·m, N/m, K, rad) y en los ejes del solver: x hacia la derecha, z hacia abajo, giros positivos en sentido antihorario en pantalla.
+Todo está en unidades SI (m, N, N·m, N/m, K, rad, kg, kg/m) y en los ejes del solver: x hacia la derecha, z hacia abajo, giros positivos en sentido antihorario en pantalla.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Una carga es de uno de siete tipos, que se distinguen por `kind`:
+Una carga es de uno de nueve tipos, que se distinguen por `kind`:
 
 | `kind` | Campos | Es |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Una carga es de uno de siete tipos, que se distinguen por `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | un momento puntual en una barra |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: la variación en el centro de gravedad, y la diferencia entre la cara inferior y la superior |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | un desplazamiento impuesto del apoyo en los ejes del nodo, m y rad |
+| `'nodalMass'` | `node`, `mass` | una masa puntual en un nodo, kg, para un problema de vibración; se dibuja como una bola maciza |
+| `'memberMass'` | `member`, `mass` | una masa repartida uniformemente a lo largo de una barra, kg/m; se dibuja como una fila de puntos |
 
 `local` vale `true` cuando las componentes van según los ejes locales x y z de la barra en lugar de los ejes globales.
+
+Las masas proceden de las listas `nodalMassList` y `elementMassList` de un caso de carga de @edubeam/fem 0.4, que solo lee su `ModalSolver`; se dibujan en la capa `loads` y conservan su unidad, kg o kg/m, incluso donde las [`units`](/es/plot/functions#units-and-numbers) dejan las cargas como números sin unidad.
+
+### Un modo de vibración {#a-vibration-mode}
+
+Con `mode`, un índice en los `modes` de un `ModalSolver` resuelto (del más bajo al más alto), `results` lleva la forma de ese modo en lugar de los resultados de un caso de carga: `u` y `w` son la forma, `N`, `V` y `M` valen cero y `reactions` está vacío. La escala de la forma es arbitraria, así que dibújala con la capa `w` y [`displacementValues: false`](/es/plot/structure-plot#a-vibration-mode). Un modo que no existe, o un solver que no es un `ModalSolver`, da el modelo sin `results`.
 
 ## Polinomios por tramos {#piecewise-polynomials}
 

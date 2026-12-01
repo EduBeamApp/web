@@ -1,5 +1,5 @@
 ---
-description: "Das Weggrößenverfahren in EduBeam, von Hand am einseitig eingespannten Träger: Nummerierung, Assemblierung, Lager, Auflagerreaktionen und Stabergebnisse."
+description: "Das Weggrößenverfahren in EduBeam, von Hand am einseitig eingespannten Träger: Nummerierung, Assemblierung, Lager, Auflagerreaktionen und Stabergebnisse, dazu die Modalanalyse der Eigenfrequenzen."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Ein Tragwerk, das sich bewegen kann, ohne sich zu verformen, hat eine singuläre
 3. **Nach der Berechnung** bedeutet eine Verschiebung oder Verdrehung größer als $10^6$ m bzw. rad, dass die Matrix bis auf Rundungsfehler singulär war. EduBeam nennt die Knoten und Richtungen, die sich bewegen: *Die Struktur ist instabil. Praktisch ohne Widerstand beweglich: …* Hier landen Sie auch, wenn ein Material oder Querschnitt mit null oder in der falschen Einheit eingegeben ist.
 
 Sind an einem Knoten alle Stäbe gelenkig angeschlossen, ist mit seiner Verdrehung nichts verbunden. Das ist kein Mechanismus: Der Solver setzt diese Verdrehung zu null. Die Seite [Fehlerbehebung](/de/reference/troubleshooting#no-results-are-drawn) erklärt jede Meldung und wie Sie die Ursache beheben.
+
+## Eigenschwingungen {#modal-analysis}
+
+Die [Modalanalyse](/de/essentials/modal-analysis) verwendet dieselbe Nummerierung, dieselben Elementsteifigkeitsmatrizen und dieselbe Aufteilung in freie und gelagerte Freiheitsgrade. Statt eines Lastvektors assembliert sie eine **Massenmatrix** $\mathbf{M}$, und statt eines Gleichungssystems löst sie ein Eigenwertproblem. Ein freies, ungedämpftes Tragwerk, das sich als $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ bewegt, erfüllt $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, also
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Jede Lösung ist eine Eigenform: mit ihrer Kreisfrequenz $\omega$, ihrer Frequenz $f = \omega/2\pi$, ihrer Periode $T = 1/f$ und ihrer Form $\mathbf{x}$. Die Lager halten ihre Freiheitsgrade auf null, es wirken also nur die freien Blöcke mit; Lasten spielen überhaupt keine Rolle.
+
+**Die Massenmatrix.** Eine Knotenmasse $m$ trägt $m$ auf der Diagonale bei $u$ und $w$ des Knotens ein und nichts bei $\varphi$: Eine Punktmasse hat keine Drehträgheit. Eine Elementmasse $\mu$ [kg/m] trägt die **konsistente** Massenmatrix des Elements ein, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, gebildet aus denselben Ansatzfunktionen $\mathbf{N}$ wie die Durchbiegung und wie die Steifigkeit in globale Achsen transformiert. Für einen schlanken Stab ist ihr Biegeanteil der klassische
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+für $(w_1, \varphi_1, w_2, \varphi_2)$, mit den Vorzeichen der [Achsen von EduBeam, z nach unten, gegen den Uhrzeigersinn](/de/elements/beam#local-stiffness-matrix), und ihr Längsanteil $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ für $(u_1, u_2)$. Ein gelenkiges Ende wird wie bei der Steifigkeit kondensiert. Anders als die Steifigkeit ist diese Matrix nicht exakt: Eine kubische Form beschreibt die niedrigste Eigenform eines Stabs gut, seine höheren, deren Wellen kürzer sind als der Stab, immer schlechter. Deshalb wird die Modalanalyse, anders als die statische Berechnung, genauer, wenn ein Stab [in mehrere Elemente unterteilt](/de/essentials/modal-analysis#divide-members) wird.
+
+**Masselose Freiheitsgrade.** Ein Freiheitsgrad ohne Masse, etwa die Verdrehung unter einer Punktmasse, hat keine Trägheit: Er nimmt in jedem Augenblick die Lage ein, die ihm seine Steifigkeit gibt. Teilt man die freien Freiheitsgrade in die mit Masse, $m$, und die ohne, $s$, so besagen die Zeilen der masselosen $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Sie werden statisch kondensiert, wie ein Endgelenk:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Es gibt also so viele Eigenformen wie Freiheitsgrade mit Masse. Für die [Masse am Kragträger](/de/essentials/modal-analysis#check-by-hand) bleibt nach dem Herauskondensieren der Endverdrehung aus dem Endblock des Trägers $3EI/L^3$ für die Durchbiegung am Ende, und die eine Biegeeigenform ist $\omega^2 = 3EI/(mL^3)$.
+
+**Lösen.** $\mathbf{M}_{mm}$ ist symmetrisch und positiv definit, sein Cholesky-Faktor $\mathbf{L}$ macht daraus also ein gewöhnliches symmetrisches Problem, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ mit $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, das mit Householder-Reduktion und QL-Iterationen für alle Eigenwerte auf einmal gelöst wird. Die Eigenformen werden aufsteigend sortiert, und jede Form wird so skaliert, dass $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; darüber hinaus hat ihre Größe keine Bedeutung. Ein Mechanismus, der Masse trägt, ergibt $\omega = 0$, eine Eigenform bei 0 Hz. Ein Mechanismus ohne Masse macht $\mathbf{K}_{ss}$ singulär und wird als Fehler gemeldet.
 
 ## Den Solver selbst ausführen {#library}
 

@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Strona, która pokazuje rysunek, niczego wtedy nie rozwiązuje: obliczenia wykonuje się raz, podczas buildu. Część [Osadzanie](/pl/plot/embedding#ship-the-drawing-not-the-solver) pokazuje, jak wygląda to po stronie komponentu, a strona [Model rysunku](/pl/plot/model) opisuje format danych.
 
+Postać drgań `ModalSolver` rysuje się z `modelFromSolver(modal, { mode: 0 })`, razem z masami: zob. [Postać drgań](/pl/plot/structure-plot#a-vibration-mode).
+
 Wszystko inne, od kolorów po odczyt wartości po najechaniu kursorem i przeciągane obciążenia, opisuje [dokumentacja @edubeam/plot](/pl/plot/getting-started).

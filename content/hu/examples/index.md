@@ -1,5 +1,5 @@
 ---
-description: "Hat kiszámított tartó, keret és rácsos tartó, amelyek egy kattintással megnyílnak az EduBeamben, feladatokkal és megoldásokkal a kézi számítás ellenőrzéséhez."
+description: "Kilenc kiszámított tartó, keret és rácsos tartó, hat statikai és három rezgő, amelyek egy kattintással megnyílnak az EduBeamben, feladatokkal és megoldásokkal a kézi számítás ellenőrzéséhez."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Az alábbi kártyák mindegyike élő, kiszámított modell. Kattints egyre, hog
 
 Ugyanezek a modellek az alkalmazásban is megtalálhatók a **☰ → Példák** alatt, a [run.edubeam.app/?panel=examples&lang=hu](https://run.edubeam.app/?panel=examples&lang=hu){target="_blank"} link pedig közvetlenül ezt a példatárat nyitja meg.
 
-::callout{type="info" title="Mind a hat példában ugyanaz a rúd"}
-Minden példa ugyanazt az acélrudat használja: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (így $EI = 17\,548$ kNm²), $1\ \text{m}^2$ keresztmetszeti terület és olyan nagy nyírási merevség, hogy a tengelyirányú és a nyírási alakváltozás elhanyagolható. A karcsú tartókra vonatkozó tankönyvi képletek ezért minden kiírt számjegyig egyeznek az alkalmazással. A keresztmetszet magassága $1$ m, ami csak a hőmérsékleti tehernél számít.
+::callout{type="info" title="Minden példában ugyanaz a rúd"}
+Minden példa ugyanazt az acélrudat használja: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (így $EI = 17\,548$ kNm²), $1\ \text{m}^2$ keresztmetszeti terület és olyan nagy nyírási merevség, hogy a tengelyirányú és a nyírási alakváltozás elhanyagolható. A karcsú tartókra vonatkozó tankönyvi képletek ezért minden kiírt számjegyig egyeznek az alkalmazással. A keresztmetszet magassága $1$ m, ami csak a hőmérsékleti tehernél számít. Csak a kétszintes keret födémei százszor merevebbek hajlításra, a rezgési példák pedig kizárólag a rájuk helyezett tömegekből kapják a tömegüket: az anyag sűrűségét a program nem használja.
 ::
 
 ## Javasolt feladatok {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - A statikailag határozott tartó szabadon megnyúlhat és meghajolhat, így nem keletkeznek igénybevételek. A B pont $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm-t csúszik kifelé. A hidegebb alsó szál megrövidül, így a tartó felfelé görbül $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m görbülettel: a végek $\kappa L/2 = 0{,}48$ mrad-dal fordulnak el, a támaszköz közepe $\kappa L^2/8 = 0{,}96$ mm-t emelkedik.
 - Ha mindkét vég x irányban rögzített: $N = -EA\alpha\Delta T_c = -50\,400$ kN, nyomás. A nagyság a helyettesítő 1 m²-es területből adódik; egy 28,48 cm² területű IPE 200-ban 143,5 kN lenne.
 - Ha mindkét vég befogott: a teljes tartó mentén állandó $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm nyomaték.
+::
+
+## Rezgés {#vibration}
+
+Az utolsó három példa a [modális analízisben](/hu/essentials/modal-analysis) nyílik meg: terhek helyett tömegek vannak rajtuk, és a rajz alatti rezgésalak-sáv minden rezgésalak $f$ frekvenciáját, $T$ periódusidejét és $\omega$ körfrekvenciáját megadja. A megoldásaik frekvenciák, ezeket a rezgésalak-sávban vagy az *Eredmények* fülön ellenőrizd.
+
+### Tömeg a konzolon {#exercise-mass-on-a-cantilever}
+
+3 m-es konzol, az A pontban befogva, a szabad B végén 500 kg tömeggel. Magának a tartónak nincs tömege.
+
+::model-figure{caption="Befogás az A pontban, 500 kg a B pontban: az 1. rezgésalak"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Határozd meg a konzolvég merevségét, vagyis azt az erőt, amely 1 m-rel hajlítja le, majd a fel-le lengő tömeg $\omega$, $f$ és $T$ értékét. Hasonlítsd össze őket az 1. rezgésalakkal.
+2. Duplázd meg a tömeget 1000 kg-ra. Mennyivel változik a frekvencia?
+3. Állítsd vissza az 500 kg-ot, és legyen a konzol 6 m hosszú: húzd el a B pontot, vagy írd át az x koordinátáját a *Csomópontok* fülön.
+
+**Figyeld meg** a jóval magasabb frekvenciájú 2. rezgésalakot: mit csinál ott a tömeg, és melyik merevség tartja?
+
+::callout{type="details" title="Megoldások"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, így $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz és $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: kétszeres tömeggel $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: kétszeres hosszal $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- A 2. rezgésalakban a tömeg a tartó tengelye mentén mozdul el, amelynek csak az $EA/L = 7 \cdot 10^7$ kN/m normálmerevség áll ellen: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, messze a hajlítási rezgésalak fölött.
+::
+
+### Kétszintes keret {#exercise-two-storey-shear-frame}
+
+Két szint, mindegyik 3 m magas és 5 m széles, az A és B pontban befogott oszlopokon. A födémek hajlításra százszor merevebbek az oszlopoknál, és mindegyik 4 t tömeget hord, mindkét végén 2000 kg-ot.
+
+::model-figure{caption="4 t-s födémek hajlékony oszlopokon: az 1. rezgésalak, mindkét szint egy irányba leng ki"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Tekintsd a födémeket merevnek: ekkor minden szint egy $k = 2 \cdot 12EI/h^3$ merevségű rugó, két mindkét végén befogott oszloppal, minden födém pedig egy $m$ tömeg. Írd fel a két mozgásegyenletet, és határozd meg $f_1$-et és $f_2$-t.
+2. Határozd meg a rezgésalakokat: az első födém minden méterére mennyit mozdul el a felső födém az egyes rezgésalakokban? Hasonlítsd össze őket az 1. és 2. rezgésalakkal.
+3. Legyenek a födémek ugyanolyan hajlékonyak, mint az oszlopok: a *Keresztmetszetek* fülön add meg a 2. keresztmetszetnek ugyanazt az $I_y$ értéket, mint az 1.-nek.
+
+**Figyeld meg** a két rezgésalakot: az elsőben a két födém egy irányba leng ki, a másodikban egymással szemben. A fölöttük lévő hat rezgésalak, több száz hertzen, a tengelyük mentén nyújtja meg az oszlopokat és a födémeket.
+
+::callout{type="details" title="Megoldások"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m és $m = 4000$ kg. Az $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ és $m\ddot{x}_2 - kx_1 + kx_2 = 0$ egyenletekből $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, így $f_1 = 6{,}142$ Hz és $f_2 = 16{,}08$ Hz. Az alkalmazás 6,087 és 16,03 Hz-et ad, valamivel kevesebbet, mert a födémek merevek, de nem végtelenül merevek.
+- A felső födém az 1. rezgésalakban $x_2/x_1 = 1{,}618$-szor annyit mozdul el, mint az első (az alkalmazásban 1,630), a 2. rezgésalakban $-0{,}618$-szor annyit (az alkalmazásban $-0{,}613$).
+- Hajlékony födémekkel az oszlopok teteje elfordul, és a szintek jóval puhábbak: 3,922 Hz és 13,66 Hz. A nyírási keret modellje már nem érvényes.
+::
+
+### Gerenda saját tömeggel {#exercise-beam-with-its-own-mass}
+
+6 m-es kéttámaszú tartó, amelynek tömege a saját, 50 kg/m-es tömege, három 2 m-es elem mentén megoszlva.
+
+::model-figure{caption="Kéttámaszú tartó, 50 kg/m: az 1. rezgésalak, egy fél szinuszhullám"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Határozd meg kézzel az első három sajátfrekvenciát: $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Hasonlítsd össze őket az 1–3. rezgésalakkal. Melyik rezgésalakot írja le jól a modell, és melyiket nem?
+3. Oszd ketté mindegyik elemet: kattints rá → **Felezés**. Mindkét fele megtartja az 50 kg/m-t. Hasonlítsd össze újra.
+
+**Figyeld meg** a rezgésalakokat: egy, kettő és három fél szinuszhullám, a magasabbak hullámonként egyre kevesebb elemmel rajzolva.
+
+::callout{type="details" title="Megoldások"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, így $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz és $f_3 = 9f_1 = 232{,}6$ Hz.
+- Három elemmel: 25,87 Hz, 104,6 Hz és 258,2 Hz. Az első rezgésalak 0,1 %-on belül van, a második 1 %-kal, a harmadik 11 %-kal nagyobb: három félhullámra három elemmel az elemenkénti harmadfokú alak nem tudja követni.
+- Hat elemmel: 25,85 Hz, 103,5 Hz és 233,6 Hz, a harmadik már 0,4 %-on belül. Az elem mentén megoszló tömeg, a statikai számítás mindenével ellentétben, nem pontos, ezért megéri felosztani a rudakat; lásd: [Oszd fel a rudakat a magasabb rezgésalakokhoz](/hu/essentials/modal-analysis#divide-members).
 ::
 
 ## Kidolgozott oktatóanyagok {#worked-tutorials}

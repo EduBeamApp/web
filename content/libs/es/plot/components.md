@@ -39,6 +39,7 @@ Dibuja una estructura plana y sus resultados. Guía: [StructurePlot](/es/plot/st
 | `fontSize` | `number` | `13`; con `compact`, `11.5` | Tamaño del texto |
 | `diagramSize` | `number` | `48`; con `compact`, `26` | Longitud de la mayor ordenada de un diagrama |
 | `deformedSize` | `number` | `30`; con `compact`, `18` | Mayor desplazamiento en la deformada |
+| `displacementValues` | `boolean` | `true` | Escribir el mayor desplazamiento de la deformada; `false` para un [modo de vibración](/es/plot/structure-plot#a-vibration-mode), cuyo tamaño no significa nada |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Escala fija en px por unidad SI para un resultado; sustituye a `diagramSize` o `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M en el lado traccionado; `false` para el lado comprimido |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Valores en horizontal, o girados en la dirección de su ordenada |

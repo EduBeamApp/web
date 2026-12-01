@@ -12,13 +12,14 @@ Alles, was @edubeam/plot zeichnet, stammt aus einem `PlotModel`: einfachen Daten
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // oder modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // die niedrigste Eigenform eines ModalSolver
 ```
 
-`results` ist nur vorhanden, wenn der Lastfall berechnet ist. Ohne Ergebnisse zeichnen die Komponenten nur das Modell, und mit [`reactionLabels: 'names'`](/de/plot/structure-plot#reactions-as-unknowns) trotzdem die unbekannten Auflagerreaktionen; ein nicht berechnetes Modell kann also ein Übungsblatt sein.
+`results` ist nur vorhanden, wenn der Lastfall berechnet ist, oder, mit `mode`, wenn der modale Solver diese Eigenform hat. Ohne Ergebnisse zeichnen die Komponenten nur das Modell, und mit [`reactionLabels: 'names'`](/de/plot/structure-plot#reactions-as-unknowns) trotzdem die unbekannten Auflagerreaktionen; ein nicht berechnetes Modell kann also ein Übungsblatt sein.
 
 ## Das Format {#the-format}
 
-Alles ist in SI-Einheiten (m, N, N·m, N/m, K, rad) und in den Achsen des Solvers angegeben: x nach rechts, z nach unten, Verdrehungen auf dem Bildschirm gegen den Uhrzeigersinn positiv.
+Alles ist in SI-Einheiten (m, N, N·m, N/m, K, rad, kg, kg/m) und in den Achsen des Solvers angegeben: x nach rechts, z nach unten, Verdrehungen auf dem Bildschirm gegen den Uhrzeigersinn positiv.
 
 ```ts
 interface PlotModel {
@@ -63,7 +64,7 @@ interface PlotReaction {
 }
 ```
 
-Es gibt sieben Arten von Lasten, unterschieden durch `kind`:
+Es gibt neun Arten von Lasten, unterschieden durch `kind`:
 
 | `kind` | Felder | Bedeutet |
 | --- | --- | --- |
@@ -74,8 +75,16 @@ Es gibt sieben Arten von Lasten, unterschieden durch `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | ein Einzelmoment auf einem Stab |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: die Änderung im Schwerpunkt und unten minus oben |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | eine Lagerverschiebung in den Knotenachsen, m und rad |
+| `'nodalMass'` | `node`, `mass` | eine Punktmasse an einem Knoten, kg, für eine Schwingungsaufgabe; als ausgefüllte Kugel gezeichnet |
+| `'memberMass'` | `member`, `mass` | eine gleichmäßig entlang eines Stabs verteilte Masse, kg/m; als Punktreihe gezeichnet |
 
 `local` ist `true`, wenn die Komponenten in Richtung der lokalen x- und z-Achse des Stabs statt der globalen Achsen angegeben sind.
+
+Die Massen stammen aus `nodalMassList` und `elementMassList` eines Lastfalls von @edubeam/fem 0.4, die nur dessen `ModalSolver` liest; sie werden auf der Ebene `loads` gezeichnet und behalten ihre Einheit, kg oder kg/m, auch dort, wo [`units`](/de/plot/functions#units-and-numbers) Lasten als bloße Zahlen lassen.
+
+### Eine Eigenform {#a-vibration-mode}
+
+Mit `mode`, einem Index in `modes` eines berechneten `ModalSolver` (die niedrigste zuerst), enthält `results` die Form dieser Eigenform statt der Ergebnisse eines Lastfalls: `u` und `w` sind die Form, `N`, `V` und `M` sind null, und `reactions` ist leer. Der Maßstab der Form ist willkürlich; zeichnen Sie sie daher mit der Ebene `w` und [`displacementValues: false`](/de/plot/structure-plot#a-vibration-mode). Eine Eigenform, die es nicht gibt, oder ein Solver, der kein `ModalSolver` ist, ergibt das Modell ohne `results`.
 
 ## Stückweise Polynome {#piecewise-polynomials}
 

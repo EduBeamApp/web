@@ -1,5 +1,5 @@
 ---
-description: "Šesť vyriešených nosníkov, rámov a priehradových konštrukcií, ktoré otvoríte v EduBeame jedným kliknutím, s námetmi na cvičenia a výsledkami na kontrolu ručného výpočtu."
+description: "Deväť vyriešených nosníkov, rámov a priehradových konštrukcií, šesť statických a tri kmitajúce, ktoré otvoríte v EduBeame jedným kliknutím, s námetmi na cvičenia a výsledkami na kontrolu ručného výpočtu."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Každá dlaždica nižšie je živý, vyriešený model. Po kliknutí sa otvorí
 
 Tie isté modely nájdete v aplikácii v ponuke **☰ → Príklady** a odkaz [run.edubeam.app/?panel=examples&lang=sk](https://run.edubeam.app/?panel=examples&lang=sk){target="_blank"} otvorí galériu priamo.
 
-::callout{type="info" title="Rovnaké prvky vo všetkých šiestich príkladoch"}
-Všetky príklady používajú rovnaké oceľové prvky: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (takže $EI = 17\,548$ kNm²), plochu $1\ \text{m}^2$ a takú veľkú šmykovú tuhosť, že osové aj šmykové deformácie sú zanedbateľné. Učebnicové vzorce pre štíhle nosníky sa preto s výsledkami aplikácie zhodujú vo všetkých zobrazených čísliciach. Výška prierezu je $1$ m; uplatní sa iba pri teplotnom zaťažení.
+::callout{type="info" title="Rovnaké prvky vo všetkých príkladoch"}
+Všetky príklady používajú rovnaké oceľové prvky: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (takže $EI = 17\,548$ kNm²), plochu $1\ \text{m}^2$ a takú veľkú šmykovú tuhosť, že osové aj šmykové deformácie sú zanedbateľné. Učebnicové vzorce pre štíhle nosníky sa preto s výsledkami aplikácie zhodujú vo všetkých zobrazených čísliciach. Výška prierezu je $1$ m; uplatní sa iba pri teplotnom zaťažení. Iba stropy dvojpodlažného rámu sú v ohybe stokrát tuhšie a príklady kmitania majú len tie hmoty, ktoré sú v nich zadané: hustota materiálu sa nepoužíva.
 ::
 
 ## Námety na cvičenia {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Staticky určitý nosník sa môže voľne predĺžiť aj prehnúť, takže nevzniknú žiadne vnútorné sily. Bod B sa posunie von o $\alpha \Delta T_s L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. Chladnejšie dolné vlákna sa skrátia, takže sa nosník vyklene nahor s krivosťou $\kappa = \alpha (\Delta T_d - \Delta T_h)/h = -1{,}2 \cdot 10^{-4}$ 1/m: konce sa pootočia o $\kappa L/2 = 0{,}48$ mrad a stred rozpätia sa zdvihne o $\kappa L^2/8 = 0{,}96$ mm.
 - Keď sú oba konce zachytené v smere x: $N = -EA\alpha\Delta T_s = -50\,400$ kN, tlak. Taká veľká sila vychádza z modelovej plochy 1 m²; IPE 200 s plochou 28,48 cm² by prenášal 143,5 kN.
 - Keď sú oba konce votknuté: konštantný moment $EI\alpha(\Delta T_d - \Delta T_h)/h = 2{,}11$ kNm po celej dĺžke nosníka.
+::
+
+## Kmitanie {#vibration}
+
+Posledné tri príklady sa otvoria v [modálnej analýze](/sk/essentials/modal-analysis): namiesto zaťaženia nesú hmoty a lišta vlastných tvarov pod výkresom uvádza pri každom tvare frekvenciu $f$, periódu $T$ a kruhovú frekvenciu $\omega$. Výsledkom sú frekvencie, takže ich overte v lište alebo na karte *Výsledky*.
+
+### Hmota na konzole {#exercise-mass-on-a-cantilever}
+
+Konzola dĺžky 3 m, votknutá v A, s hmotou 500 kg na voľnom konci B. Nosník sám nemá žiadnu hmotnosť.
+
+::model-figure{caption="Votknutie v A, 500 kg v B: 1. vlastný tvar"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Určte tuhosť konca konzoly, teda silu, ktorá ho prehne o 1 m, a z nej $\omega$, $f$ a $T$ hmoty kmitajúcej hore a dole. Porovnajte ich s 1. vlastným tvarom.
+2. Zdvojnásobte hmotu na 1000 kg. Ako sa zmení frekvencia?
+3. Vráťte hmotu na 500 kg a predĺžte konzolu na 6 m: presuňte uzol B alebo zmeňte jeho súradnicu x na karte *Uzly*.
+
+**Všimnite si** 2. vlastný tvar s oveľa vyššou frekvenciou: čo v ňom robí hmota a aká tuhosť ju drží?
+
+::callout{type="details" title="Riešenie"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, takže $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz a $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: dvojnásobná hmota dá $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: dvojnásobná dĺžka dá $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- 2. vlastný tvar pohybuje hmotou pozdĺž nosníka, kde jej bráni iba osová tuhosť $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, vysoko nad ohybovým tvarom.
+::
+
+### Dvojpodlažný rám {#exercise-two-storey-shear-frame}
+
+Dve podlažia, každé vysoké 3 m a široké 5 m, na stĺpoch votknutých v A a B. Stropy sú v ohybe stokrát tuhšie ako stĺpy a každý nesie 4 t, po 2000 kg na každom konci.
+
+::model-figure{caption="Stropy po 4 t na poddajných stĺpoch: 1. vlastný tvar, obe podlažia sa kývajú rovnakým smerom"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Považujte stropy za tuhé: každé podlažie je potom pružina s tuhosťou $k = 2 \cdot 12EI/h^3$, s dvoma stĺpmi votknutými na oboch koncoch, a každý strop hmota $m$. Zostavte dve pohybové rovnice a určte $f_1$ a $f_2$.
+2. Určte vlastné tvary: o koľko sa v každom tvare posunie horný strop na každý meter posunutia prvého stropu? Porovnajte ich s 1. a 2. vlastným tvarom.
+3. Urobte stropy rovnako poddajné ako stĺpy: na karte *Prierezy* zadajte prierezu 2 rovnaké $I_y$, aké má prierez 1.
+
+**Všimnite si** oba tvary: v prvom sa stropy kývajú rovnakým smerom, v druhom proti sebe. Šesť tvarov nad nimi, so stovkami hertzov, naťahuje a stláča stĺpy a stropy v ich osiach.
+
+::callout{type="details" title="Riešenie"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m a $m = 4000$ kg. Rovnice $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ a $m\ddot{x}_2 - kx_1 + kx_2 = 0$ dávajú $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, takže $f_1 = 6{,}142$ Hz a $f_2 = 16{,}08$ Hz. Aplikácia dáva 6,087 a 16,03 Hz, o niečo menej, pretože stropy sú tuhé, ale nie nekonečne.
+- Horný strop sa v 1. tvare posunie $x_2/x_1 = 1{,}618$-krát viac ako prvý strop (aplikácia 1,630) a v 2. tvare $-0{,}618$-krát (aplikácia $-0{,}613$).
+- S poddajnými stropmi sa hlavy stĺpov pootáčajú a podlažia sú oveľa mäkšie: 3,922 Hz a 13,66 Hz. Predpoklad tuhých stropov už neplatí.
+::
+
+### Nosník s vlastnou hmotou {#exercise-beam-with-its-own-mass}
+
+Prostý nosník dĺžky 6 m, ktorého hmota je jeho vlastná, 50 kg/m, rozložená na tri prvky po 2 m.
+
+::model-figure{caption="Prostý nosník, 50 kg/m: 1. vlastný tvar, jedna polvlna sínusoidy"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Určte ručne prvé tri vlastné frekvencie, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Porovnajte ich s 1. až 3. vlastným tvarom. Ktorý tvar model opisuje dobre a ktorý nie?
+3. Rozdeľte každý prvok na dva: kliknite naň → **Rozdeliť na polovice**. Obe polovice si ponechajú 50 kg/m. Porovnajte znova.
+
+**Všimnite si** vlastné tvary: jedna, dve a tri polvlny sínusoidy, tie vyššie opísané stále menším počtom prvkov na vlnu.
+
+::callout{type="details" title="Riešenie"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, takže $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz a $f_3 = 9f_1 = 232{,}6$ Hz.
+- Tri prvky: 25,87 Hz, 104,6 Hz a 258,2 Hz. Prvý tvar sa líši o menej ako 0,1 %, druhý je o 1 % vyššie, tretí o 11 %: s tromi prvkami na tri polvlny ho kubický priebeh na každom prvku nedokáže sledovať.
+- Šesť prvkov: 25,85 Hz, 103,5 Hz a 233,6 Hz, tretí tvar už s odchýlkou 0,4 %. Hmota na prvku nie je presná, na rozdiel od všetkého v statickom výpočte, takže sa delenie prútov oplatí; pozrite [Pre vyššie tvary rozdeľte prúty](/sk/essentials/modal-analysis#divide-members).
 ::
 
 ## Riešené návody {#worked-tutorials}

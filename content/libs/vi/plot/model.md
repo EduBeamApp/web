@@ -13,13 +13,14 @@ Mọi thứ @edubeam/plot vẽ đều lấy từ một `PlotModel`: dữ liệu 
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // hoặc modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // dạng dao động thấp nhất của một ModalSolver
 ```
 
-`results` chỉ có khi trường hợp tải đã được giải. Khi không có, các component chỉ vẽ mô hình, và với [`reactionLabels: 'names'`](/vi/plot/structure-plot#reactions-as-unknowns) chúng vẫn vẽ các phản lực chưa biết, nên một mô hình chưa giải vẫn có thể làm phiếu bài tập.
+`results` chỉ có khi trường hợp tải đã được giải, hoặc, với `mode`, khi bộ giải dao động riêng có dạng dao động đó. Khi không có, các component chỉ vẽ mô hình, và với [`reactionLabels: 'names'`](/vi/plot/structure-plot#reactions-as-unknowns) chúng vẫn vẽ các phản lực chưa biết, nên một mô hình chưa giải vẫn có thể làm phiếu bài tập.
 
 ## Định dạng {#the-format}
 
-Mọi giá trị đều theo đơn vị SI (m, N, N·m, N/m, K, rad) và theo hệ trục của bộ giải: x sang phải, z hướng xuống, góc xoay dương khi ngược chiều kim đồng hồ trên màn hình.
+Mọi giá trị đều theo đơn vị SI (m, N, N·m, N/m, K, rad, kg, kg/m) và theo hệ trục của bộ giải: x sang phải, z hướng xuống, góc xoay dương khi ngược chiều kim đồng hồ trên màn hình.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Tải trọng thuộc một trong bảy loại, phân biệt bằng `kind`:
+Tải trọng thuộc một trong chín loại, phân biệt bằng `kind`:
 
 | `kind` | Trường | Là |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Tải trọng thuộc một trong bảy loại, phân biệt bằng `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | mô men tập trung trên thanh |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: thay đổi nhiệt độ tại trọng tâm, và chênh lệch thớ dưới trừ thớ trên |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | chuyển vị cưỡng bức của gối tựa theo trục nút, m và rad |
+| `'nodalMass'` | `node`, `mass` | khối lượng tập trung tại nút, kg, cho bài toán dao động; vẽ thành một quả cầu đặc |
+| `'memberMass'` | `member`, `mass` | khối lượng phân bố đều dọc theo thanh, kg/m; vẽ thành một hàng chấm |
 
 `local` là `true` khi các thành phần lấy theo trục x và z địa phương của thanh thay vì hệ trục tổng thể.
+
+Các khối lượng lấy từ `nodalMassList` và `elementMassList` của một trường hợp tải @edubeam/fem 0.4, mà chỉ `ModalSolver` của nó đọc; chúng được vẽ trên lớp `loads` và giữ nguyên đơn vị, kg hoặc kg/m, kể cả khi [`units`](/vi/plot/functions#units-and-numbers) để tải trọng ở dạng số trần.
+
+### Một dạng dao động {#a-vibration-mode}
+
+Với `mode`, một chỉ số trong `modes` của một `ModalSolver` đã giải (xếp từ thấp nhất), `results` mang hình dạng của dạng dao động đó thay cho kết quả của một trường hợp tải: `u` và `w` là hình dạng, `N`, `V` và `M` bằng không và `reactions` rỗng. Tỷ lệ của hình dạng là tùy ý, nên hãy vẽ nó bằng lớp `w` với [`displacementValues: false`](/vi/plot/structure-plot#a-vibration-mode). Dạng dao động không tồn tại, hoặc bộ giải không phải `ModalSolver`, cho mô hình không có `results`.
 
 ## Đa thức từng đoạn {#piecewise-polynomials}
 

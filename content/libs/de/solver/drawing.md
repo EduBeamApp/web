@@ -100,4 +100,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Eine Seite, die die Abbildung zeigt, berechnet dann nichts mehr: Die Rechenarbeit fällt einmal an, beim Build. [Einbinden](/de/plot/embedding#ship-the-drawing-not-the-solver) zeigt, wie die Komponente solche Daten zeichnet, und [Zeichenmodell](/de/plot/model) beschreibt das Format.
 
+Die Eigenform eines `ModalSolver` wird mit `modelFromSolver(modal, { mode: 0 })` gezeichnet, zusammen mit den Massen: siehe [Eine Eigenform](/de/plot/structure-plot#a-vibration-mode).
+
 Alles Weitere, von Farben über Tooltips mit Messwerten bis zu verschiebbaren Lasten, steht in der [Dokumentation von @edubeam/plot](/de/plot/getting-started).

@@ -1,5 +1,5 @@
 ---
-description: "Seis vigas, pórticos y celosías resueltos que se abren en EduBeam con un clic, con ejercicios, qué observar y soluciones para comprobar tu cálculo a mano."
+description: "Nueve vigas, pórticos y celosías resueltos, seis estáticos y tres que vibran, que se abren en EduBeam con un clic, con ejercicios, qué observar y soluciones para comprobar tu cálculo a mano."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Cada tarjeta de abajo es un modelo interactivo ya resuelto. Haz clic en una para
 
 Los mismos modelos están en la aplicación en **☰ → Ejemplos**, y [run.edubeam.app/?panel=examples&lang=es](https://run.edubeam.app/?panel=examples&lang=es){target="_blank"} abre directamente esa galería.
 
-::callout{type="info" title="La misma barra en los seis ejemplos"}
-Todos los ejemplos usan la misma barra de acero: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (es decir, $EI = 17\,548$ kNm²), un área de $1\ \text{m}^2$ y una rigidez a cortante tan grande que las deformaciones por axil y por cortante son despreciables. Por eso las fórmulas de los libros de texto para vigas esbeltas coinciden con la aplicación en todas las cifras que muestra. El canto de la sección es $1$ m, que solo importa en la carga térmica.
+::callout{type="info" title="La misma barra en todos los ejemplos"}
+Todos los ejemplos usan la misma barra de acero: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (es decir, $EI = 17\,548$ kNm²), un área de $1\ \text{m}^2$ y una rigidez a cortante tan grande que las deformaciones por axil y por cortante son despreciables. Por eso las fórmulas de los libros de texto para vigas esbeltas coinciden con la aplicación en todas las cifras que muestra. El canto de la sección es $1$ m, que solo importa en la carga térmica. Solo los forjados del pórtico de dos plantas son cien veces más rígidos a flexión, y los ejemplos de vibración obtienen su masa únicamente de las masas colocadas en ellos: la densidad del material no se usa.
 ::
 
 ## Ejercicios propuestos {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Una viga isostática puede dilatarse y curvarse libremente, así que no aparecen esfuerzos. B se desplaza hacia fuera $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. La cara inferior, más fría, se acorta, de modo que la viga se arquea hacia arriba con curvatura $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m: los extremos giran $\kappa L/2 = 0{,}48$ mrad y el centro del vano sube $\kappa L^2/8 = 0{,}96$ mm.
 - Con los dos extremos sujetos en x: $N = -EA\alpha\Delta T_c = -50\,400$ kN, de compresión. El valor tan grande se debe al área ficticia de 1 m²; en un IPE 200, con 28,48 cm², el axil sería de 143,5 kN.
 - Con los dos extremos empotrados: un momento constante $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm en toda la viga.
+::
+
+## Vibración {#vibration}
+
+Los tres últimos ejemplos se abren en el [análisis modal](/es/essentials/modal-analysis): en lugar de cargas llevan masas, y la barra de modos bajo el dibujo da para cada modo su frecuencia $f$, su periodo $T$ y su frecuencia circular $\omega$. Sus soluciones son frecuencias, así que compruébalas en la barra de modos o en la pestaña *Resultados*.
+
+### Masa en un voladizo {#exercise-mass-on-a-cantilever}
+
+Un voladizo de 3 m, empotrado en A, con una masa de 500 kg en su extremo libre B. La viga en sí no tiene masa.
+
+::model-figure{caption="Empotramiento en A, 500 kg en B: el primer modo"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Determinar la rigidez del extremo, la fuerza que lo desplaza 1 m, y después $\omega$, $f$ y $T$ de la masa oscilando arriba y abajo. Compararlos con el modo 1.
+2. Duplicar la masa a 1000 kg. ¿Cuánto cambia la frecuencia?
+3. De nuevo con 500 kg, alargar el voladizo a 6 m: arrastrar B o cambiar su x en la pestaña *Nodos*.
+
+**Observa** el modo 2, con una frecuencia mucho mayor: ¿qué hace ahí la masa y qué rigidez la sujeta?
+
+::callout{type="details" title="Soluciones"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, así que $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz y $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: el doble de masa da $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: el doble de longitud da $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- El modo 2 mueve la masa a lo largo de la viga, y a eso solo se opone la rigidez axil $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, muy por encima del modo de flexión.
+::
+
+### Pórtico de dos plantas {#exercise-two-storey-shear-frame}
+
+Dos plantas, cada una de 3 m de altura y 5 m de ancho, sobre pilares empotrados en A y B. Los forjados son cien veces más rígidos a flexión que los pilares, y cada uno lleva 4 t, 2000 kg en cada extremo.
+
+::model-figure{caption="Forjados de 4 t sobre pilares flexibles: el primer modo, las dos plantas oscilan en el mismo sentido"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Considerar los forjados rígidos: cada planta es entonces un resorte de rigidez $k = 2 \cdot 12EI/h^3$, con sus dos pilares biempotrados, y cada forjado una masa $m$. Plantear las dos ecuaciones del movimiento y hallar $f_1$ y $f_2$.
+2. Hallar las formas modales: ¿cuánto se mueve el forjado superior por cada metro que se mueve el primero, en cada modo? Compararlas con los modos 1 y 2.
+3. Hacer los forjados tan flexibles como los pilares: en la pestaña *Secciones*, dar a la sección 2 la misma $I_y$ que a la sección 1.
+
+**Observa** los dos modos: en el primero los dos forjados oscilan en el mismo sentido, en el segundo en sentidos opuestos. Los seis modos superiores, de cientos de hercios, estiran los pilares y los forjados según su eje.
+
+::callout{type="details" title="Soluciones"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m y $m = 4000$ kg. Las ecuaciones $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ y $m\ddot{x}_2 - kx_1 + kx_2 = 0$ dan $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, así que $f_1 = 6{,}142$ Hz y $f_2 = 16{,}08$ Hz. La aplicación da 6,087 y 16,03 Hz, algo menos, porque los forjados son rígidos pero no infinitamente.
+- El forjado superior se mueve $x_2/x_1 = 1{,}618$ veces lo que el primero en el modo 1 (la aplicación, 1,630) y $-0{,}618$ veces en el modo 2 (la aplicación, $-0{,}613$).
+- Con forjados flexibles las cabezas de los pilares giran y las plantas son mucho más blandas: 3,922 Hz y 13,66 Hz. El modelo de pórtico de cortante deja de valer.
+::
+
+### Viga con masa propia {#exercise-beam-with-its-own-mass}
+
+Una viga biapoyada de 6 m cuya masa es la suya propia, 50 kg/m, repartida en tres elementos de 2 m.
+
+::model-figure{caption="Biapoyada, 50 kg/m: el primer modo, una semionda senoidal"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Hallar a mano las tres primeras frecuencias naturales, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Compararlas con los modos 1 a 3. ¿Qué modo describe bien el modelo y cuál no?
+3. Dividir cada elemento en dos: hacer clic en él → **Dividir por la mitad**. Las dos mitades conservan los 50 kg/m. Comparar de nuevo.
+
+**Observa** las formas modales: una, dos y tres semiondas senoidales, las superiores dibujadas con cada vez menos elementos por onda.
+
+::callout{type="details" title="Soluciones"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, así que $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz y $f_3 = 9f_1 = 232{,}6$ Hz.
+- Tres elementos: 25,87 Hz, 104,6 Hz y 258,2 Hz. El primer modo difiere menos de un 0,1 %, el segundo es un 1 % alto y el tercero un 11 %: con tres elementos para tres semiondas, una forma cúbica por elemento no puede seguirlo.
+- Seis elementos: 25,85 Hz, 103,5 Hz y 233,6 Hz, y el tercero difiere ya menos de un 0,4 %. Una masa a lo largo de un elemento no es exacta, a diferencia de todo lo del análisis estático, así que dividir las barras compensa; consulta [Divide las barras para los modos altos](/es/essentials/modal-analysis#divide-members).
 ::
 
 ## Tutoriales resueltos {#worked-tutorials}

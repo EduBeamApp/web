@@ -1,6 +1,6 @@
 ---
 title: API 参考
-description: "@edubeam/fem 0.3 的所有类、方法和参数，附单位、默认值以及各自返回值的数据结构。"
+description: "@edubeam/fem 0.4 的所有类、方法和参数，附单位、默认值以及各自返回值的数据结构。"
 order: 16
 group: API 参考
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # API 参考 {#api-reference}
 
-`@edubeam/fem` 0.3 导出的内容，按用途分组。单位一律为 SI：m、N、N·m、N/m、Pa、K 和 rad。标签（`LabelType`）为 `string | number`，以字符串保存。此处未列出的方法都是内部方法：它们在 TypeScript 中是公开的，只是因为求解器自身的类要调用它们。
+`@edubeam/fem` 0.4 导出的内容，按用途分组。单位一律为 SI：m、N、N·m、N/m、Pa、K、rad、kg、kg/m 和 Hz。标签（`LabelType`）为 `string | number`，以字符串保存。此处未列出的方法都是内部方法：它们在 TypeScript 中是公开的，只是因为求解器自身的类要调用它们。
 
 ## 导出 {#exports}
 
 | 导出 | 类别 | 章节 |
 | --- | --- | --- |
-| `LinearStaticSolver` | 类 | [分析](#analyses) |
+| `LinearStaticSolver`、`ModalSolver` | 类 | [分析](#analyses) |
 | `Solver` | 抽象类 | [分析](#analyses) |
 | `Domain` | 类 | [Domain](#domain) |
 | `Node` | 类 | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`、`CrossSection` | 类 | [材料与截面](#materials-and-sections) |
 | `LoadCase` | 类 | [荷载](#loads) |
 | `NodalLoad`、`BeamConcentratedLoad`、`BeamElementUniformEdgeLoad`、`BeamElementTrapezoidalEdgeLoad`、`BeamTemperatureLoad`、`PrescribedDisplacement`、`Load`、`BeamElementLoad` | 类 | [荷载](#loads) |
+| `NodalMass`、`BeamMass` | 类 | [质量](#masses) |
 | `DofID` | 枚举 | [DofID](#dofid) |
+| `Mode` | 类型 | [`ModalSolver`](#modalsolver) |
 | `LabelType`、`EnumDictionary`、`MaterialParameters`、`CrossSectionParameters` | 类型 | |
 
 ## 分析 {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | 求解后，集成好的整体刚度矩阵 |
 | `getNodeDofIDs(label)` | `number[]` | 求解后，节点具有的自由度 |
 
-`EigenValueDynamicSolver` 存在于源代码中，但没有导出。
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+由 `loadCases[0]` 中的质量求自振频率和振型，$\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$：参见[自由振动](/zh/solver/vibration)。它的 `domain`、`loadCases`、`codeNumberGenerated`、`neq`、`pneq` 和 `getNodeDofIDs` 与 `LinearStaticSolver` 相同；支座、铰和重新编号的用法也一样。
+
+| 成员 | 类型 | 说明 |
+| --- | --- | --- |
+| `solve()` | `void` | 必要时对方程编号，集成刚度矩阵和质量矩阵，凝聚掉无质量的自由度，求出全部振型。对不带质量的机构抛出 `RangeError`。 |
+| `modes` | `Mode[]` | 从低到高排列，每个有质量的未约束自由度对应一个；没有质量或求解前为 `[]` |
+
+| `Mode` | 单位 | 说明 |
+| --- | --- | --- |
+| `omega` | rad/s | 圆频率 $\omega$；机构为 0 |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$；机构为 `Infinity` |
+| `shape` | `number[]` | 与 `lc.r` 一样，每个方程编号一个值，受约束自由度为 0；归一化为 $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$，最大分量为正 |
+
+早期版本中从未导出或从未能用的特征值相关遗留代码，已在 0.4.0 中删除：`EigenValueDynamicSolver`、`LoadCase.eigenNumbers` 和 `eigenVectors`、`Node.getEigenValueUnknowns`、`Beam2D` 的 `…EigenMode` 方法以及 `Beam2D.diagonalMassMatrix`。
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | 旋转节点坐标轴：`locx` 为其 x 轴在整体坐标系中的分量，`locy` 为 `[0, 1, 0]`。不带参数时复位。 |
 | `hasLcs()` | `boolean` | 坐标轴是否已旋转 |
 | `getUnknowns(lc, dofs)` | `Matrix`，单个自由度时为 `number` | 位移（m）和转角（rad），在节点坐标系中 |
+| `getModeDisplacements(mode, dofs)` | `number[]` | 某阶[振型](#modalsolver)在该节点处的位移和转角，在节点坐标系中 |
 | `getReactions(lc, global?)` | `{ dofs, values }` | 受约束自由度上的支反力，按 `bcs` 的顺序：N、N·m。有多个时 `values` 是 mathjs `Matrix`，只有一个时是单元素数组，自由节点为 `[]`。对旋转过坐标轴的节点，`global` 为 `true` 时：返回整体坐标下的全部三个自由度，`dofs` 为 `[0, 2, 4]`，`values` 是数组，未约束处为 0。[读取方法](/zh/solver/results#reactions)。 |
 
 ## 单元 {#elements}
@@ -97,6 +120,8 @@ x–z 平面内的两节点 Timoshenko 梁单元，每个节点三个自由度�
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`：6 × 6 局部刚度矩阵，已凝聚掉铰端的转角 |
 | `computeStiffness()` | `Matrix` | 6 × 6 整体刚度矩阵 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | 某阶[振型](#modalsolver)在 n + 1 个点处的形状，整体坐标 x 和 z |
+| `computeMassMatrix(mu)` | `Matrix` | `mu` kg/m 对应的 6 × 6 一致质量矩阵，整体坐标，已凝聚铰端 |
 | `getMaterial()`、`getCS()` | `Material`、`CrossSection` | |
 
 在集中荷载处，`…At` 方法返回紧接其后的值。`Element` 是 `Beam2D` 的抽象基类，`domain.elements` 和 `getElement` 使用的就是这个类型。
@@ -108,7 +133,7 @@ x–z 平面内的两节点 Timoshenko 梁单元，每个节点三个自由度�
 | `e` | Pa | 1 | 刚度 |
 | `g` | Pa | 1 | 剪切刚度 |
 | `alpha` | 1/K | 1 | 温度荷载 |
-| `d` | kg/m³ | 1 | 静力分析中不使用 |
+| `d` | kg/m³ | 1 | 不使用，质量也不使用它 |
 
 | `CrossSectionParameters` | 单位 | 默认值 | 用途 |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ x–z 平面内的两节点 Timoshenko 梁单元，每个节点三个自由度�
 | `elementLoadList` | `BeamElementLoad[]` | 杆件荷载和温度荷载 |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | 成功求解后为 `true` |
+| `nodalMassList` | `NodalMass[]` | 节点上的[质量](#masses) |
+| `elementMassList` | `BeamMass[]` | 沿杆件的[质量](#masses) |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | 某一根杆件上的荷载 |
 
 荷载对象把数值保存在公开属性中，重新求解前可以修改：`NodalLoad`、`BeamElementUniformEdgeLoad`、`BeamConcentratedLoad` 和 `BeamTemperatureLoad` 上的 `values`（以及 `lcs`）；`BeamElementTrapezoidalEdgeLoad` 上的 `startValues` 和 `endValues`；`PrescribedDisplacement` 上的 `prescribedValues`。每个荷载对象都有一个 `target`，即它所作用对象的标签。
+
+### 质量 {#masses}
+
+只有 `ModalSolver` 读取质量；`LinearStaticSolver` 忽略它们。
+
+| 方法 | 返回 | 数值 |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg，x 和 z 方向相同；没有转动惯量 |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m，沿整根杆件，采用一致质量矩阵 |
+
+两者都保存 `target`（标签）和 `mass`，重新求解前可以修改 `mass`。
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ x–z 平面内的两节点 Timoshenko 梁单元，每个节点三个自由度�
 | 变形曲线，m | `beam.computeLocalDefl(lc, n)`、`computeGlobalDefl` |
 | 杆端力，N 和 N·m | `beam.computeEndForces(lc)` |
 | 把这一切画成图 | [@edubeam/plot](/zh/solver/drawing) 的 `StructurePlot` 或 `structureSvg` |
+| `ModalSolver.solve()` 之后的振型 | `modal.modes[i]`，然后 `node.getModeDisplacements(mode, dofs)` 和 `beam.computeGlobalModeShape(mode, n)` |

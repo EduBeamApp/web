@@ -39,6 +39,7 @@ Vykreslí rovinnú konštrukciu a jej výsledky. Návod: [StructurePlot](/sk/plo
 | `fontSize` | `number` | `13`, compact `11.5` | Veľkosť textu |
 | `diagramSize` | `number` | `48`, compact `26` | Dĺžka najväčšej poradnice priebehu |
 | `deformedSize` | `number` | `30`, compact `18` | Najväčšie posunutie na deformovanom tvare |
+| `displacementValues` | `boolean` | `true` | Vypísať najväčšie posunutie deformovaného tvaru; `false` pre [vlastný tvar kmitania](/sk/plot/structure-plot#a-vibration-mode), ktorého veľkosť nič neznamená |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Pevný počet px na jednotku SI pre výsledok; prepíše `diagramSize` alebo `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M na ťahanej strane; `false` pre tlačenú stranu |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Hodnoty písané vodorovne alebo natočené pozdĺž poradnice |

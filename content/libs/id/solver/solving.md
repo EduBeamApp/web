@@ -77,6 +77,6 @@ Setiap kali ukuran model dilipatgandakan, waktunya menjadi enam sampai sembilan 
 
 Setiap soal latihan, portal, dan rangka batang dalam mata kuliah analisis struktur dapat ditangani dengan mudah. Solver ini tidak ditujukan untuk model dengan ribuan batang.
 
-## Tidak ada analisis lain {#no-other-analyses}
+## Analisis lain {#other-analyses}
 
-Versi ini hanya menghitung statika linear. Kode sumbernya memuat solver nilai eigen untuk frekuensi alami, tetapi solver itu bukan bagian dari paket yang dipublikasikan: `EigenValueDynamicSolver` tidak dapat diimpor dari `@edubeam/fem`.
+Selain statika linear, 0.4.0 mencari frekuensi alami dan bentuk mode dengan `ModalSolver`: lihat [Getaran alami](/id/solver/vibration). Tidak ada analisis tekuk, orde kedua, atau riwayat waktu. `EigenValueDynamicSolver` dari kode sumber sebelumnya, yang tidak pernah diekspor, sudah dihapus, bersama sisa-sisanya pada `LoadCase`, `Node`, dan `Beam2D`.

@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Beban suhu",
         "blurb": "Balok sederhana 8 m dengan beban suhu merata dan tidak merata."
+      },
+      "massOnCantilever": {
+        "title": "Massa pada kantilever",
+        "blurb": "Massa 500 kg pada kantilever ringan 3 m: satu mode melintang yang bisa diperiksa manual, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Portal dua lantai",
+        "blurb": "Pelat lantai kaku 4 t di atas kolom fleksibel: pada mode 1 lantai bergoyang bersama, pada mode 2 berlawanan."
+      },
+      "beamOwnMass": {
+        "title": "Balok dengan massanya sendiri",
+        "blurb": "Balok sederhana 6 m dengan 50 kg/m: mode-modenya berupa setengah gelombang sinus, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Satuan SI atau AS, sumbu z ke bawah atau y ke atas seperti di buku teks."
         }
       }
+    },
+    "modal": {
+      "title": "Frekuensi alami dan bentuk mode",
+      "lede": "Ubah analisis dari Statik linear ke Modal, dan model yang sama memberikan frekuensi alami dan bentuk modenya. Sebagai pengganti beban, Anda memberikan massa.",
+      "items": {
+        "masses": {
+          "title": "Massa diletakkan seperti beban",
+          "body": "Massa nodal dalam kg pada joint, massa elemen dalam kg/m di sepanjang elemen, diletakkan dengan alat beban atau dari menu joint atau elemen. Massa jenis material tidak dipakai, jadi Anda yang menentukan apa yang bermassa."
+        },
+        "modes": {
+          "title": "Telusuri mode satu per satu",
+          "body": "Bilah mode memberikan frekuensi f, periode T, dan frekuensi sudut ω setiap mode. Telusuri mode-modenya, dari yang terendah, dan animasikan mode yang sedang ditampilkan."
+        },
+        "results": {
+          "title": "Di tabel dan laporan",
+          "body": "Tab Hasil mencantumkan setiap mode dan bentuknya di joint. Laporan mencetak model beserta massanya dan paling banyak enam mode."
+        }
+      },
+      "link": "Cara kerja analisis modal",
+      "examplesLink": "Tiga contoh getaran",
+      "modeOf": "Mode {n} dari {count}",
+      "prevMode": "Mode sebelumnya",
+      "nextMode": "Mode berikutnya",
+      "caption": "Portal geser dua lantai dari aplikasi, dihitung di halaman ini: lantai 4 t di atas kolom fleksibel."
     },
     "heritage": {
       "title": "Sumber terbuka, berakar di ruang kuliah",

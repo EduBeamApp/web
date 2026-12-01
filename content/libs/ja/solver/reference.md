@@ -1,6 +1,6 @@
 ---
 title: API リファレンス
-description: "@edubeam/fem 0.3 のすべてのクラス、メソッド、引数を、単位、既定値、戻り値の形とともにまとめます。"
+description: "@edubeam/fem 0.4 のすべてのクラス、メソッド、引数を、単位、既定値、戻り値の形とともにまとめます。"
 order: 16
 group: API リファレンス
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # API リファレンス {#api-reference}
 
-`@edubeam/fem` 0.3 がエクスポートするものを、用途別にまとめます。単位はすべて SI（m、N、N·m、N/m、Pa、K、rad）です。ラベル（`LabelType`）は `string | number` で、文字列として保存されます。ここに載っていないメソッドは内部用です。TypeScript で public になっているのは、ソルバー自身のクラスから呼び出すためにすぎません。
+`@edubeam/fem` 0.4 がエクスポートするものを、用途別にまとめます。単位はすべて SI（m、N、N·m、N/m、Pa、K、rad、kg、kg/m、Hz）です。ラベル（`LabelType`）は `string | number` で、文字列として保存されます。ここに載っていないメソッドは内部用です。TypeScript で public になっているのは、ソルバー自身のクラスから呼び出すためにすぎません。
 
 ## エクスポート {#exports}
 
 | エクスポート | 種類 | セクション |
 | --- | --- | --- |
-| `LinearStaticSolver` | クラス | [解析](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | クラス | [解析](#analyses) |
 | `Solver` | 抽象クラス | [解析](#analyses) |
 | `Domain` | クラス | [Domain](#domain) |
 | `Node` | クラス | [Node](#node) |
@@ -22,7 +22,9 @@ source: site
 | `Material`, `CrossSection` | クラス | [材料と断面](#materials-and-sections) |
 | `LoadCase` | クラス | [荷重](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | クラス | [荷重](#loads) |
+| `NodalMass`, `BeamMass` | クラス | [質量](#masses) |
 | `DofID` | 列挙型 | [DofID](#dofid) |
+| `Mode` | 型 | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | 型 | |
 
 ## 解析 {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs の `Matrix` | 組み立てた全体剛性マトリクス（解析後） |
 | `getNodeDofIDs(label)` | `number[]` | 節点が持つ自由度（解析後） |
 
-`EigenValueDynamicSolver` はソースコードにありますが、エクスポートされていません。
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+`loadCases[0]` の質量から、固有振動数とモード形 $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$ を求めます：[固有振動](/ja/solver/vibration)。`domain`、`loadCases`、`codeNumberGenerated`、`neq`、`pneq`、`getNodeDofIDs` は `LinearStaticSolver` と同じで、支点、ヒンジ、番号の付け直しも同じように働きます。
+
+| 名前 | 型 | 説明 |
+| --- | --- | --- |
+| `solve()` | `void` | 必要に応じて方程式に番号を付け、剛性と質量を組み立て、質量のない自由度を縮約して、すべてのモードを求める。質量をもたない不安定構造では `RangeError` を投げる |
+| `modes` | `Mode[]` | 低次から順。質量のある自由な自由度 1 つにつき 1 つ。質量がないとき、または解析前は `[]` |
+
+| `Mode` | 単位 | 説明 |
+| --- | --- | --- |
+| `omega` | rad/s | 円振動数 $\omega$。不安定構造では 0 |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$。不安定構造では `Infinity` |
+| `shape` | `number[]` | `lc.r` と同じく方程式番号ごとに 1 つの値、拘束された自由度は 0。$\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$ に正規化し、最大の成分を正とする |
+
+以前のバージョンに残っていた、エクスポートされていないか動作しなかった固有値関連のコードは、0.4.0 で削除されました：`EigenValueDynamicSolver`、`LoadCase.eigenNumbers` と `eigenVectors`、`Node.getEigenValueUnknowns`、`Beam2D` の `…EigenMode` メソッド、`Beam2D.diagonalMassMatrix`。
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ const solver = new LinearStaticSolver()
 | `updateLcs({ locx, locy }?)` | `void` | 節点の座標軸を回転させる。`locx` はグローバル成分で表した x 軸、`locy` は `[0, 1, 0]`。引数なしで元に戻す |
 | `hasLcs()` | `boolean` | 座標軸が回転しているかどうか |
 | `getUnknowns(lc, dofs)` | `Matrix`、自由度 1 つなら `number` | 変位（m）と回転角（rad）。節点の座標軸で表す |
+| `getModeDisplacements(mode, dofs)` | `number[]` | 節点での[モード](#modalsolver)の変位と回転角。節点の座標軸で表す |
 | `getReactions(lc, global?)` | `{ dofs, values }` | 拘束された自由度の反力（`bcs` の順、N、N·m）。`values` は複数なら mathjs の `Matrix`、1 つなら要素 1 個の配列、自由な節点なら `[]`。座標軸を回転させた節点で `global` を `true` にすると、3 つの自由度すべてをグローバル座標系で返す。`dofs` は `[0, 2, 4]`、`values` は拘束していない自由度を 0 とした配列。[読み出し方](/ja/solver/results#reactions) |
 
 ## 要素 {#elements}
@@ -97,6 +120,8 @@ x–z 平面内の 2 節点ティモシェンコ梁で、節点あたり 3 つ�
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`：ローカル座標系の 6 × 6 剛性マトリクス（ヒンジは縮約済み） |
 | `computeStiffness()` | `Matrix` | グローバル座標系の 6 × 6 剛性マトリクス |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | n + 1 点での[モード](#modalsolver)の形。グローバル座標系の x と z |
+| `computeMassMatrix(mu)` | `Matrix` | `mu` kg/m に対するグローバル座標系の 6 × 6 整合質量マトリクス（ヒンジは縮約済み） |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 集中荷重の位置では、`…At` メソッドは荷重を過ぎた直後の値を返します。`Element` は `Beam2D` の抽象基底クラスで、`domain.elements` と `getElement` が使う型です。
@@ -108,7 +133,7 @@ x–z 平面内の 2 節点ティモシェンコ梁で、節点あたり 3 つ�
 | `e` | Pa | 1 | 剛性 |
 | `g` | Pa | 1 | せん断剛性 |
 | `alpha` | 1/K | 1 | 温度荷重 |
-| `d` | kg/m³ | 1 | 静的解析では使わない |
+| `d` | kg/m³ | 1 | 何にも使わない。質量にも使わない |
 
 | `CrossSectionParameters` | 単位 | 既定値 | 用途 |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ x–z 平面内の 2 節点ティモシェンコ梁で、節点あたり 3 つ�
 | `elementLoadList` | `BeamElementLoad[]` | 部材荷重と温度荷重 |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | 解析が成功すると `true` |
+| `nodalMassList` | `NodalMass[]` | 節点の[質量](#masses) |
+| `elementMassList` | `BeamMass[]` | 部材に沿った[質量](#masses) |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | 1 つの部材にかかる荷重 |
 
 荷重オブジェクトは値を public なプロパティに保持していて、解き直す前に変更できます。`NodalLoad`、`BeamElementUniformEdgeLoad`、`BeamConcentratedLoad`、`BeamTemperatureLoad` では `values`（と `lcs`）、`BeamElementTrapezoidalEdgeLoad` では `startValues` と `endValues`、`PrescribedDisplacement` では `prescribedValues` です。どの荷重にも、作用する対象のラベルを表す `target` があります。
+
+### 質量 {#masses}
+
+質量を読むのは `ModalSolver` だけで、`LinearStaticSolver` は無視します。
+
+| メソッド | 戻り値 | 値 |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg。x と z で同じ。回転慣性なし |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m。部材全長にわたり、整合質量マトリクスを使う |
+
+どちらもラベル `target` と、解き直す前に変更できる `mass` を保持します。
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ x–z 平面内の 2 節点ティモシェンコ梁で、節点あたり 3 つ�
 | 変位図（m） | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | 材端力（N、N·m） | `beam.computeEndForces(lc)` |
 | すべてを図にする | [@edubeam/plot](/ja/solver/drawing) の `StructurePlot` または `structureSvg` |
+| モード（`ModalSolver.solve()` の後） | `modal.modes[i]`、続いて `node.getModeDisplacements(mode, dofs)` と `beam.computeGlobalModeShape(mode, n)` |

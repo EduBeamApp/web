@@ -11,7 +11,7 @@ Des réponses courtes, chacune avec un lien vers la page qui traite le sujet en 
 
 ### Qu’est-ce qu’EduBeam ? {#what-is-edubeam}
 
-Une application gratuite et open source de calcul statique linéaire des poutres, portiques et treillis 2D, conçue pour les étudiants, les enseignants et les ingénieurs qui veulent un retour immédiat. Elle fonctionne dans le navigateur. L’[Introduction](/fr/guide/introduction) liste ce qu’elle fait et ce qu’elle ne fait pas.
+Une application gratuite et open source de calcul statique linéaire des poutres, portiques et treillis 2D, et de leurs fréquences propres et déformées modales, conçue pour les étudiants, les enseignants et les ingénieurs qui veulent un retour immédiat. Elle fonctionne dans le navigateur. L’[Introduction](/fr/guide/introduction) liste ce qu’elle fait et ce qu’elle ne fait pas.
 
 ### Est-ce vraiment gratuit ? Faut-il un compte ? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Pour un appui, ajoutez un nœud sur la poutre à la souris (le bouton **Ajouter 
 
 ### Puis-je appliquer le poids propre ? {#can-i-apply-self-weight}
 
-Pas automatiquement : la masse volumique du matériau n’est pas utilisée en calcul statique. Ajoutez le poids propre comme charge uniformément répartie $f_z = \rho g A$, par exemple $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, soit 0,22 kN/m, pour un IPE 200.
+Pas automatiquement : la masse volumique du matériau n’est pas utilisée en calcul statique. Ajoutez le poids propre comme charge uniformément répartie $f_z = \rho g A$, par exemple $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, soit 0,22 kN/m, pour un IPE 200. Pour l’[analyse modale](/fr/essentials/modal-analysis#what-a-mass-means), ajoutez de la même façon la masse propre de la barre, comme masse d’élément $\rho A = 22{,}4$ kg/m.
 
 ### Puis-je modéliser des appuis inclinés ? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam utilise des éléments poutre de Timoshenko : une flèche inclut donc l
 
 ### Quelle est la précision des résultats ? Faut-il plus d’éléments ? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-En statique linéaire, l’élément poutre est exact pour tous les types de charge que propose EduBeam : un seul élément par barre suffit, et il n’y a pas de maillage à raffiner. N’ajoutez des nœuds que là où vous avez besoin d’un appui, d’une rotule, d’un changement de section, d’une charge nodale ou d’un déplacement à lire. Voir [Précision et exactitude](/fr/essentials/results#precision-and-accuracy).
+En statique linéaire, l’élément poutre est exact pour tous les types de charge que propose EduBeam : un seul élément par barre suffit, et il n’y a pas de maillage à raffiner. N’ajoutez des nœuds que là où vous avez besoin d’un appui, d’une rotule, d’un changement de section, d’une charge nodale ou d’un déplacement à lire. Voir [Précision et exactitude](/fr/essentials/results#precision-and-accuracy). L’[analyse modale](/fr/essentials/modal-analysis#divide-members) fait exception : pour une masse le long d’une barre, davantage d’éléments décrivent mieux les modes supérieurs.
 
 ### Comment EduBeam calcule-t-il les résultats ? {#how-does-edubeam-compute-the-results}
 

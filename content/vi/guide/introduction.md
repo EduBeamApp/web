@@ -34,7 +34,7 @@ Thư viện tiết diện châu Âu và Mỹ, hoặc hình đa giác bất kỳ 
 Biểu đồ **N**, **V** và **M**, sơ đồ biến dạng, phản lực, chuyển vị nút, nội lực đầu phần tử và ma trận độ cứng phần tử.
 :::
 :::card{title="Phân tích" icon="lucide:calculator" to="/vi/elements/analysis"}
-Phân tích tĩnh tuyến tính, chính xác cho mô hình tuyến tính: không cần chia lưới mịn hơn. Khi kết cấu không đứng vững được, EduBeam giải thích lý do và cho thấy hệ chuyển động ra sao bằng hoạt ảnh.
+Phân tích tĩnh tuyến tính, chính xác cho mô hình tuyến tính: không cần chia lưới mịn hơn. Khi kết cấu không đứng vững được, EduBeam giải thích lý do và cho thấy hệ chuyển động ra sao bằng hoạt ảnh. [Phân tích dao động riêng](/vi/essentials/modal-analysis) tìm tần số dao động riêng và dạng dao động.
 :::
 :::card{title="Tệp" icon="lucide:folder-open" to="/vi/essentials/import-export"}
 Dự án dạng JSON, cả mô hình gói trong một liên kết, hình vẽ ra PNG hoặc SVG, kết quả ra CSV. Mô hình cũ không bị mất khi bạn thay bằng mô hình khác, và dữ liệu không rời khỏi thiết bị của bạn.
@@ -50,7 +50,7 @@ Biết trước các giới hạn sẽ giúp bạn tiết kiệm thời gian:
 
 ::div{.limits}
 - **Chỉ 2D.** Không xét ứng xử ngoài mặt phẳng, không có khung không gian.
-- **Chỉ tĩnh tuyến tính.** Không xét hiệu ứng bậc hai (P–Δ), mất ổn định, động lực học hay biến dạng dẻo.
+- **Chỉ tĩnh tuyến tính và dao động tự do.** Không xét hiệu ứng bậc hai (P–Δ), mất ổn định, phản ứng dưới tải trọng thay đổi theo thời gian hay biến dạng dẻo.
 - **Một trường hợp tải.** Không có tổ hợp tải trọng hay biểu đồ bao: lưu mỗi trường hợp thành một tệp hoặc một liên kết riêng.
 - **Không tự tính trọng lượng bản thân.** Hãy nhập trọng lượng bản thân thành tải phân bố trên thanh.
 - **Không kiểm tra thiết kế.** EduBeam cho bạn nội lực và chuyển vị; kiểm tra theo tiêu chuẩn là phần việc của bạn.

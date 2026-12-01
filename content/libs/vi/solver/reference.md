@@ -1,6 +1,6 @@
 ---
 title: Tham chiếu API
-description: "Mọi lớp, phương thức và đối số của @edubeam/fem 0.3, kèm đơn vị, giá trị mặc định và dạng dữ liệu mà mỗi phương thức trả về."
+description: "Mọi lớp, phương thức và đối số của @edubeam/fem 0.4, kèm đơn vị, giá trị mặc định và dạng dữ liệu mà mỗi phương thức trả về."
 order: 16
 group: Tham chiếu API
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Tham chiếu API {#api-reference}
 
-Những gì `@edubeam/fem` 0.3 export, nhóm theo mục đích sử dụng. Mọi đơn vị đều theo SI: m, N, N·m, N/m, Pa, K và rad. Nhãn (`LabelType`) là `string | number`, lưu dưới dạng chuỗi. Các phương thức không có trong danh sách này là phương thức nội bộ: chúng là public trong TypeScript chỉ vì các lớp của chính bộ giải cần gọi đến chúng.
+Những gì `@edubeam/fem` 0.4 export, nhóm theo mục đích sử dụng. Mọi đơn vị đều theo SI: m, N, N·m, N/m, Pa, K, rad, kg, kg/m và Hz. Nhãn (`LabelType`) là `string | number`, lưu dưới dạng chuỗi. Các phương thức không có trong danh sách này là phương thức nội bộ: chúng là public trong TypeScript chỉ vì các lớp của chính bộ giải cần gọi đến chúng.
 
 ## Các export {#exports}
 
 | Export | Loại | Mục |
 | --- | --- | --- |
-| `LinearStaticSolver` | lớp | [Phân tích](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | lớp | [Phân tích](#analyses) |
 | `Solver` | lớp trừu tượng | [Phân tích](#analyses) |
 | `Domain` | lớp | [Domain](#domain) |
 | `Node` | lớp | [Node](#node) |
@@ -22,7 +22,9 @@ Những gì `@edubeam/fem` 0.3 export, nhóm theo mục đích sử dụng. Mọ
 | `Material`, `CrossSection` | lớp | [Vật liệu và tiết diện](#materials-and-sections) |
 | `LoadCase` | lớp | [Tải trọng](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | lớp | [Tải trọng](#loads) |
+| `NodalMass`, `BeamMass` | lớp | [Khối lượng](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | kiểu | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | kiểu | |
 
 ## Phân tích {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | Ma trận độ cứng tổng thể đã ghép, sau khi giải |
 | `getNodeDofIDs(label)` | `number[]` | Các bậc tự do của một nút, sau khi giải |
 
-`EigenValueDynamicSolver` có trong mã nguồn nhưng không được export.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Tần số dao động riêng và dạng dao động, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, từ các khối lượng của `loadCases[0]`: [Dao động riêng](/vi/solver/vibration). Các thành viên `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` và `getNodeDofIDs` giống như của `LinearStaticSolver`; gối tựa, khớp và việc đánh số lại hoạt động như nhau.
+
+| Thành viên | Kiểu | Mô tả |
+| --- | --- | --- |
+| `solve()` | `void` | Đánh số phương trình nếu cần, ghép ma trận độ cứng và ma trận khối lượng, ngưng tụ các bậc tự do không có khối lượng và tìm mọi dạng dao động. Ném `RangeError` khi gặp hệ biến hình không mang khối lượng. |
+| `modes` | `Mode[]` | Xếp từ thấp nhất, mỗi bậc tự do tự do có khối lượng một dạng; `[]` khi không có khối lượng hoặc trước khi giải |
+
+| `Mode` | Đơn vị | Mô tả |
+| --- | --- | --- |
+| `omega` | rad/s | Tần số vòng $\omega$; bằng 0 với hệ biến hình |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; `Infinity` với hệ biến hình |
+| `shape` | `number[]` | Mỗi số hiệu phương trình một giá trị, như `lc.r`, bậc tự do bị chặn bằng 0; chuẩn hóa theo $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, thành phần lớn nhất dương |
+
+Những phần còn sót lại liên quan đến trị riêng ở các phiên bản trước, chưa bao giờ được export hoặc chưa bao giờ hoạt động, đã bị xóa trong 0.4.0: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` và `eigenVectors`, `Node.getEigenValueUnknowns`, các phương thức `…EigenMode` của `Beam2D` và `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Tạo đối tượng với một nhãn đã dùng sẽ thay thế đối tượ
 | `updateLcs({ locx, locy }?)` | `void` | Xoay hệ trục của nút: `locx` là trục x của nút theo các thành phần tổng thể, `locy` là `[0, 1, 0]`. Không có đối số thì đưa hệ trục về như cũ. |
 | `hasLcs()` | `boolean` | Hệ trục có bị xoay hay không |
 | `getUnknowns(lc, dofs)` | `Matrix`, hoặc `number` khi chỉ có một bậc tự do | Chuyển vị (m) và góc xoay (rad), theo hệ trục của nút |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Chuyển vị và góc xoay của một [dạng dao động](#modalsolver) tại nút, theo hệ trục của nút |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Phản lực tại các bậc tự do bị chặn, theo thứ tự của `bcs`: N, N·m. `values` là `Matrix` của mathjs khi có nhiều phản lực, mảng một phần tử khi chỉ có một, `[]` với nút tự do. Với `global` là `true` trên nút đã xoay: cả ba bậc tự do theo hệ trục tổng thể, `dofs` là `[0, 2, 4]`, `values` là mảng có 0 ở những chỗ không bị chặn. [Cách đọc](/vi/solver/results#reactions). |
 
 ## Phần tử {#elements}
@@ -97,6 +120,8 @@ Dầm Timoshenko hai nút trong mặt phẳng x–z, mỗi nút có ba bậc t�
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: ma trận độ cứng địa phương 6 × 6, đã ngưng tụ bậc tự do tại khớp |
 | `computeStiffness()` | `Matrix` | Ma trận độ cứng tổng thể 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | Hình dạng của một [dạng dao động](#modalsolver) tại n + 1 điểm, theo x và z tổng thể |
+| `computeMassMatrix(mu)` | `Matrix` | Ma trận khối lượng nhất quán 6 × 6 trong hệ trục tổng thể cho `mu` kg/m, đã ngưng tụ bậc tự do tại khớp |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 Tại vị trí lực tập trung, các phương thức `…At` trả về giá trị ngay sau lực. `Element` là lớp cơ sở trừu tượng của `Beam2D`; đó là kiểu mà `domain.elements` và `getElement` dùng.
@@ -108,7 +133,7 @@ Tại vị trí lực tập trung, các phương thức `…At` trả về giá 
 | `e` | Pa | 1 | độ cứng |
 | `g` | Pa | 1 | độ cứng chống cắt |
 | `alpha` | 1/K | 1 | tải nhiệt độ |
-| `d` | kg/m³ | 1 | không dùng trong phân tích tĩnh |
+| `d` | kg/m³ | 1 | không dùng, kể cả cho khối lượng |
 
 | `CrossSectionParameters` | Đơn vị | Mặc định | Dùng cho |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Với tải trên thanh, `lcs` là `true` nghĩa là hệ trục địa phương
 | `elementLoadList` | `BeamElementLoad[]` | Tải trên thanh và tải nhiệt độ |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` sau khi giải thành công |
+| `nodalMassList` | `NodalMass[]` | [Khối lượng](#masses) tại nút |
+| `elementMassList` | `BeamMass[]` | [Khối lượng](#masses) dọc theo thanh |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Các tải trọng trên một thanh |
 
 Các đối tượng tải trọng giữ giá trị trong những thuộc tính public mà bạn có thể đổi trước khi giải lại: `values` (và `lcs`) trên `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` và `BeamTemperatureLoad`; `startValues` và `endValues` trên `BeamElementTrapezoidalEdgeLoad`; `prescribedValues` trên `PrescribedDisplacement`. Mỗi đối tượng có một `target`, là nhãn của nút hoặc thanh mà tải tác dụng lên.
+
+### Khối lượng {#masses}
+
+Chỉ `ModalSolver` đọc chúng; `LinearStaticSolver` bỏ qua chúng.
+
+| Phương thức | Trả về | Giá trị |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, như nhau theo x và z; không có quán tính xoay |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, trên toàn bộ thanh, với ma trận khối lượng nhất quán |
+
+Cả hai giữ `target`, là nhãn, và `mass`, mà bạn có thể đổi trước khi giải lại.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ Kết quả được đọc từ `Beam2D` (nội lực, độ võng, nội lực
 | Đường đàn hồi, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Nội lực đầu phần tử, N và N·m | `beam.computeEndForces(lc)` |
 | Hình vẽ của tất cả các kết quả trên | `StructurePlot` hoặc `structureSvg` từ [@edubeam/plot](/vi/solver/drawing) |
+| Một dạng dao động, sau `ModalSolver.solve()` | `modal.modes[i]`, rồi `node.getModeDisplacements(mode, dofs)` và `beam.computeGlobalModeShape(mode, n)` |

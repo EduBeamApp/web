@@ -77,6 +77,6 @@ Error: Linear system cannot be solved since matrix is singular
 
 结构力学课程中的习题、刚架和桁架，它都能轻松应对；但它不是为上千根杆件的模型设计的。
 
-## 不支持其他分析 {#no-other-analyses}
+## 其他分析 {#other-analyses}
 
-此版本只做线性静力分析。源代码中包含一个求自振频率的特征值求解器，但它不属于发布的包：无法从 `@edubeam/fem` 导入 `EigenValueDynamicSolver`。
+除线性静力分析外，0.4.0 版还可以用 `ModalSolver` 求自振频率和振型：参见[自由振动](/zh/solver/vibration)。没有屈曲分析、二阶分析或时程分析。早期源代码中从未导出的 `EigenValueDynamicSolver` 已被删除，它在 `LoadCase`、`Node` 和 `Beam2D` 上留下的代码也一并删除。

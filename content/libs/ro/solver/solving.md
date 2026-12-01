@@ -77,6 +77,6 @@ Fiecare dublare a modelului înseamnă un timp de șase până la nouă ori mai 
 
 Toate exercițiile, cadrele și grinzile cu zăbrele dintr-un curs de Statica construcțiilor încap fără probleme. Nu este gândit pentru modele cu mii de bare.
 
-## Fără alte tipuri de calcul {#no-other-analyses}
+## Alte tipuri de calcul {#other-analyses}
 
-Această versiune face doar calcul static liniar. Codul sursă conține un program de calcul pentru valori proprii, pentru frecvențele proprii de vibrație, dar acesta nu face parte din pachetul publicat: `EigenValueDynamicSolver` nu poate fi importat din `@edubeam/fem`.
+Pe lângă calculul static liniar, versiunea 0.4.0 găsește frecvențele proprii și formele proprii de vibrație cu `ModalSolver`: vezi [Vibrații proprii](/ro/solver/vibration). Nu există calcul la flambaj, calcul de ordinul II sau calcul dinamic în timp. `EigenValueDynamicSolver` din sursele anterioare, care nu a fost niciodată exportat, a dispărut, împreună cu ce lăsase în urmă în `LoadCase`, `Node` și `Beam2D`.

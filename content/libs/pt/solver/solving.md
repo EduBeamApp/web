@@ -77,6 +77,6 @@ Cada vez que o modelo dobra de tamanho, o tempo fica de seis a nove vezes maior.
 
 Todos os exercícios, pórticos e treliças de uma disciplina de análise estrutural cabem com folga. O solver não foi feito para modelos com milhares de barras.
 
-## Nenhuma outra análise {#no-other-analyses}
+## Outras análises {#other-analyses}
 
-Esta versão resolve apenas a estática linear. O código-fonte contém um solver de autovalores para frequências naturais, mas ele não faz parte do pacote publicado: `EigenValueDynamicSolver` não pode ser importado de `@edubeam/fem`.
+Além da estática linear, a 0.4.0 encontra frequências naturais e formas modais com o `ModalSolver`: veja [Vibração livre](/pt/solver/vibration). Não há análise de flambagem, de segunda ordem nem no domínio do tempo. O `EigenValueDynamicSolver` das versões anteriores do código-fonte, nunca exportado, deixou de existir, junto com o que ele deixou em `LoadCase`, `Node` e `Beam2D`.

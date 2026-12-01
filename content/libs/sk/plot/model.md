@@ -13,13 +13,14 @@ Všetko, čo @edubeam/plot kreslí, pochádza z `PlotModel`: z jednoduchých dá
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // alebo modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // najnižší vlastný tvar ModalSolver
 ```
 
-`results` je k dispozícii iba vtedy, keď je zaťažovací stav vypočítaný. Bez výsledkov komponenty vykreslia samotný model a s [`reactionLabels: 'names'`](/sk/plot/structure-plot#reactions-as-unknowns) nakreslia aj neznáme reakcie, takže nevypočítaný model môže poslúžiť ako zadanie príkladu.
+`results` je k dispozícii iba vtedy, keď je zaťažovací stav vypočítaný, alebo s `mode` vtedy, keď modálny riešič daný vlastný tvar má. Bez výsledkov komponenty vykreslia samotný model a s [`reactionLabels: 'names'`](/sk/plot/structure-plot#reactions-as-unknowns) nakreslia aj neznáme reakcie, takže nevypočítaný model môže poslúžiť ako zadanie príkladu.
 
 ## Formát {#the-format}
 
-Všetko je v jednotkách SI (m, N, N·m, N/m, K, rad) a v osiach riešiča: x doprava, z nadol, pootočenie kladné proti smeru hodinových ručičiek na obrazovke.
+Všetko je v jednotkách SI (m, N, N·m, N/m, K, rad, kg, kg/m) a v osiach riešiča: x doprava, z nadol, pootočenie kladné proti smeru hodinových ručičiek na obrazovke.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-Každé zaťaženie patrí k jednému zo siedmich druhov, ktoré rozlišuje pole `kind`:
+Každé zaťaženie patrí k jednému z deviatich druhov, ktoré rozlišuje pole `kind`:
 
 | `kind` | Polia | Význam |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ Každé zaťaženie patrí k jednému zo siedmich druhov, ktoré rozlišuje pole
 | `'pointMoment'` | `member`, `at`, `my` | osamelý moment na prvku |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: zmena teploty v ťažisku a rozdiel dolné mínus horné vlákna |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | predpísané posunutie podpery v osiach uzla, m a rad |
+| `'nodalMass'` | `node`, `mass` | sústredená hmota v uzle, kg, pre úlohu kmitania; kreslí sa ako plná gulička |
+| `'memberMass'` | `member`, `mass` | hmota rovnomerne rozložená po prvku, kg/m; kreslí sa ako rad bodiek |
 
 `local` je `true`, keď zložky smerujú pozdĺž lokálnych osí x a z prvku, a nie pozdĺž globálnych osí.
+
+Hmoty pochádzajú z `nodalMassList` a `elementMassList` zaťažovacieho stavu @edubeam/fem 0.4, ktoré číta iba jeho `ModalSolver`; kreslia sa vo vrstve `loads` a svoju jednotku, kg alebo kg/m, si ponechajú aj tam, kde [`units`](/sk/plot/functions#units-and-numbers) nechávajú zaťaženie ako holé čísla.
+
+### Vlastný tvar kmitania {#a-vibration-mode}
+
+S `mode`, indexom do `modes` vypočítaného `ModalSolver` (od najnižšieho), nesú `results` namiesto výsledkov zaťažovacieho stavu daný vlastný tvar: `u` a `w` sú tvar, `N`, `V` a `M` sú nulové a `reactions` je prázdne. Mierka tvaru je ľubovoľná, takže ho kreslite vrstvou `w` s [`displacementValues: false`](/sk/plot/structure-plot#a-vibration-mode). Vlastný tvar, ktorý neexistuje, alebo riešič, ktorý nie je `ModalSolver`, dá model bez `results`.
 
 ## Po častiach definované polynómy {#piecewise-polynomials}
 

@@ -1,5 +1,5 @@
 ---
-description: "El método directo de la rigidez como lo aplica EduBeam, resuelto a mano en una viga empotrada y apoyada: GDL, ensamblaje, apoyos, reacciones y esfuerzos."
+description: "El método directo de la rigidez como lo aplica EduBeam, resuelto a mano en una viga empotrada y apoyada: GDL, ensamblaje, apoyos, reacciones y esfuerzos, y el análisis modal de las frecuencias naturales."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Una estructura que puede moverse sin deformarse tiene una matriz de rigidez sing
 3. **Después de resolver**, un desplazamiento o un giro mayor que $10^6$ m o rad significa que la matriz era singular salvo por el redondeo. EduBeam indica los nodos y las direcciones que se mueven: *La estructura es inestable; se mueve prácticamente sin resistencia: …* Un material o una sección introducidos como cero, o en una unidad equivocada, acaban también aquí.
 
 Un giro al que no está conectado nada, en un nodo donde todas las barras tienen rótula, no es un mecanismo: el solver lo deja en cero. [Solución de problemas](/es/reference/troubleshooting#no-results-are-drawn) explica cada mensaje y cómo resolverlo.
+
+## Vibración libre {#modal-analysis}
+
+El [análisis modal](/es/essentials/modal-analysis) usa la misma numeración, las mismas matrices de rigidez de los elementos y la misma separación entre GDL libres y restringidos. En lugar de un vector de cargas ensambla una **matriz de masas** $\mathbf{M}$, y en lugar de un sistema de ecuaciones resuelve un problema de valores propios. Una estructura libre y no amortiguada que se mueve como $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ cumple $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, es decir,
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Cada solución es un modo: su frecuencia circular $\omega$, su frecuencia $f = \omega/2\pi$, su periodo $T = 1/f$ y su forma $\mathbf{x}$. Los apoyos mantienen sus GDL en cero, así que solo intervienen los bloques libres; las cargas no intervienen en absoluto.
+
+**La matriz de masas.** Una masa nodal $m$ suma $m$ en la diagonal en los GDL $u$ y $w$ del nodo, y nada en $\varphi$: una masa puntual no tiene inercia rotacional. Una masa de elemento $\mu$ [kg/m] suma la matriz de masas **consistente** del elemento, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, construida con las mismas funciones de forma $\mathbf{N}$ que la flecha y llevada a ejes globales igual que la rigidez. Para una barra esbelta, su parte de flexión es la clásica
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+sobre $(w_1, \varphi_1, w_2, \varphi_2)$, con los signos de los [ejes de EduBeam, z hacia abajo y giros antihorarios](/es/elements/beam#local-stiffness-matrix), y su parte axil es $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ sobre $(u_1, u_2)$. Un extremo con rótula se condensa como en la rigidez. A diferencia de la rigidez, esta matriz no es exacta: una forma cúbica describe bien el modo más bajo de una barra y cada vez peor los superiores, con ondas más cortas que la barra. Por eso el análisis modal, a diferencia del estático, mejora cuando una barra se [divide en varios elementos](/es/essentials/modal-analysis#divide-members).
+
+**GDL sin masa.** Un GDL sin masa, como el giro bajo una masa puntual, no tiene inercia: en cada instante adopta la posición que le da su rigidez. Si los GDL libres se separan en los que tienen masa, $m$, y los que no, $s$, las filas de los que no tienen masa dicen $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Se eliminan por condensación, igual que una rótula de extremo:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Así que hay tantos modos como GDL con masa. En la [masa en un voladizo](/es/essentials/modal-analysis#check-by-hand), al condensar el giro del extremo en el bloque final de la viga queda $3EI/L^3$ para la flecha del extremo, y el único modo de flexión es $\omega^2 = 3EI/(mL^3)$.
+
+**Resolución.** $\mathbf{M}_{mm}$ es simétrica y definida positiva, así que su factor de Cholesky $\mathbf{L}$ convierte el problema en uno simétrico ordinario, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ con $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, que se resuelve para todos sus valores propios a la vez mediante la reducción de Householder e iteraciones QL. Los modos se ordenan del más bajo al más alto, y cada forma se escala de modo que $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; su tamaño no significa nada más. Un mecanismo que lleva masa da $\omega = 0$, un modo de 0 Hz. Un mecanismo sin masa hace singular $\mathbf{K}_{ss}$ y se indica como error.
 
 ## Ejecuta tú mismo el solver {#library}
 

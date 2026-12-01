@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Carico termico",
         "blurb": "Trave semplicemente appoggiata di 8 m con carico termico uniforme e non uniforme."
+      },
+      "massOnCantilever": {
+        "title": "Massa su una mensola",
+        "blurb": "Una massa di 500 kg su una mensola leggera di 3 m: un modo trasversale da verificare a mano, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Telaio a due piani",
+        "blurb": "Solai rigidi da 4 t su pilastri flessibili: nel 1° modo i piani oscillano insieme, nel 2° in opposizione."
+      },
+      "beamOwnMass": {
+        "title": "Trave con massa propria",
+        "blurb": "Trave semplicemente appoggiata di 6 m da 50 kg/m: i suoi modi sono semionde sinusoidali, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Unità SI o statunitensi, asse z verso il basso o asse y verso l’alto come nei libri di testo."
         }
       }
+    },
+    "modal": {
+      "title": "Frequenze proprie e forme modali",
+      "lede": "Passa l’analisi da Statica lineare a Modale, e lo stesso modello fornisce le sue frequenze proprie e forme modali. Al posto dei carichi gli assegni delle masse.",
+      "items": {
+        "masses": {
+          "title": "Masse applicate come i carichi",
+          "body": "Una massa nodale in kg su un nodo, una massa dell’elemento in kg/m lungo un elemento, applicate con lo strumento dei carichi o dal menu di un nodo o di un elemento. La densità del materiale non viene usata, quindi decidi tu che cosa ha massa."
+        },
+        "modes": {
+          "title": "Scorri i modi",
+          "body": "La barra dei modi dà per ogni modo la frequenza f, il periodo T e la pulsazione ω. Scorri i modi, dal più basso, e anima quello mostrato."
+        },
+        "results": {
+          "title": "Nelle tabelle e nella relazione",
+          "body": "La scheda Risultati elenca tutti i modi e la loro forma nei nodi. La relazione riporta il modello con le sue masse e fino a sei modi."
+        }
+      },
+      "link": "Come funziona l’analisi modale",
+      "examplesLink": "Tre esempi di vibrazioni",
+      "modeOf": "Modo {n} di {count}",
+      "prevMode": "Modo precedente",
+      "nextMode": "Modo successivo",
+      "caption": "Il telaio a due piani dell’app, risolto in questa pagina: solai da 4 t su pilastri flessibili."
     },
     "heritage": {
       "title": "Open source, con radici in aula",

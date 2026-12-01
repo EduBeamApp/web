@@ -34,7 +34,7 @@ Pustaka profil Eropa dan AS, atau poligon apa pun yang Anda gambar. EduBeam meng
 Diagram **N**, **V**, dan **M**, bentuk deformasi, reaksi, perpindahan joint, gaya ujung, dan matriks kekakuan elemen.
 :::
 :::card{title="Analisis" icon="lucide:calculator" to="/id/elements/analysis"}
-Analisis statis linear, eksak untuk model linear: tidak ada jaring elemen yang perlu diperhalus. Jika struktur tidak stabil, EduBeam menjelaskan sebabnya dan menganimasikan gerakannya.
+Analisis statis linear, eksak untuk model linear: tidak ada jaring elemen yang perlu diperhalus. Jika struktur tidak stabil, EduBeam menjelaskan sebabnya dan menganimasikan gerakannya. [Analisis modal](/id/essentials/modal-analysis) mencari frekuensi alami dan bentuk mode.
 :::
 :::card{title="File" icon="lucide:folder-open" to="/id/essentials/import-export"}
 Proyek sebagai JSON, seluruh model sebagai tautan, gambar sebagai PNG atau SVG, hasil sebagai CSV. Model yang diganti tetap tersimpan, dan tidak ada data yang meninggalkan perangkat Anda.
@@ -50,7 +50,7 @@ Mengetahui batasannya sejak awal menghemat waktu:
 
 ::div{.limits}
 - **Hanya 2D.** Tidak ada perilaku di luar bidang dan tidak ada portal 3D.
-- **Hanya statis linear.** Tidak ada efek orde kedua (P–Δ), tekuk, dinamika, atau plastisitas.
+- **Hanya statis linear dan getaran bebas.** Tidak ada efek orde kedua (P–Δ), tekuk, respons terhadap beban yang berubah terhadap waktu, atau plastisitas.
 - **Satu kasus beban.** Tidak ada kombinasi beban atau envelope (selubung): simpan setiap kasus sebagai file atau tautan tersendiri.
 - **Tanpa berat sendiri.** Masukkan sebagai beban garis.
 - **Tanpa pemeriksaan desain.** EduBeam memberikan gaya dalam dan perpindahan; pemeriksaan menurut standar menjadi tugas Anda.

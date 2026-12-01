@@ -11,7 +11,7 @@ source: site
 
 ### EduBeam 是什么？ {#what-is-edubeam}
 
-一款免费、开源的应用，用于二维梁、刚架和桁架的线性静力分析，面向希望获得即时反馈的学生、教师和工程师。它在浏览器中运行。[简介](/zh/guide/introduction)列出了它能做什么、不能做什么。
+一款免费、开源的应用，用于二维梁、刚架和桁架的线性静力分析以及自振频率和振型的计算，面向希望获得即时反馈的学生、教师和工程师。它在浏览器中运行。[简介](/zh/guide/introduction)列出了它能做什么、不能做什么。
 
 ### 真的免费吗？需要注册账号吗？ {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ source: site
 
 ### 可以施加自重吗？ {#can-i-apply-self-weight}
 
-不能自动施加：静力分析不使用材料的密度。请把自重作为均布荷载 $f_z = \rho g A$ 施加，例如 IPE 200 为 $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m，即 0.22 kN/m。
+不能自动施加：静力分析不使用材料的密度。请把自重作为均布荷载 $f_z = \rho g A$ 施加，例如 IPE 200 为 $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m，即 0.22 kN/m。对于[模态分析](/zh/essentials/modal-analysis#what-a-mass-means)，杆件的自身质量也按同样方法添加，作为单元质量 $\rho A = 22.4$ kg/m。
 
 ### 可以设置斜支座吗？ {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam 使用 Timoshenko 梁单元，因此挠度包含了教材公式通常忽
 
 ### 结果有多精确？需要更多单元吗？ {#how-accurate-are-the-results-do-i-need-more-elements}
 
-对线性静力分析，梁单元在 EduBeam 提供的每种荷载下都是精确的，因此每根杆件用一个单元就够了，没有需要加密的网格。只有在需要设置支座、铰、变截面、节点荷载，或要读取某处位移时，才需要加节点。见[精度与准确性](/zh/essentials/results#precision-and-accuracy)。
+对线性静力分析，梁单元在 EduBeam 提供的每种荷载下都是精确的，因此每根杆件用一个单元就够了，没有需要加密的网格。只有在需要设置支座、铰、变截面、节点荷载，或要读取某处位移时，才需要加节点。见[精度与准确性](/zh/essentials/results#precision-and-accuracy)。[模态分析](/zh/essentials/modal-analysis#divide-members)是个例外：对于沿杆件分布的质量，单元越多，对高阶振型的描述越好。
 
 ### EduBeam 如何计算结果？ {#how-does-edubeam-compute-the-results}
 

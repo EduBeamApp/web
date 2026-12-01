@@ -77,6 +77,6 @@ Cada vez que el modelo dobla su tamaño, el cálculo tarda entre seis y nueve ve
 
 Todos los ejercicios, pórticos y celosías de un curso de análisis estructural caben con holgura. No está pensado para modelos de miles de barras.
 
-## Sin otros tipos de análisis {#no-other-analyses}
+## Otros tipos de análisis {#other-analyses}
 
-Esta versión solo resuelve estática lineal. El código fuente contiene un solver de valores propios para frecuencias naturales, pero no forma parte del paquete publicado: `EigenValueDynamicSolver` no se puede importar desde `@edubeam/fem`.
+Además de la estática lineal, la 0.4.0 calcula frecuencias naturales y formas modales con `ModalSolver`: consulta [Vibración libre](/es/solver/vibration). No hay análisis de pandeo, de segundo orden ni en el dominio del tiempo. El `EigenValueDynamicSolver` de fuentes anteriores, que nunca se exportó, ha desaparecido, junto con lo que dejaba en `LoadCase`, `Node` y `Beam2D`.

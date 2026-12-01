@@ -76,6 +76,6 @@ Jede Verdopplung des Modells kostet sechs- bis neunmal so viel Zeit.
 
 Jede Aufgabe, jeder Rahmen und jedes Fachwerk einer Statikvorlesung passt problemlos hinein. Für Modelle mit Tausenden von Stäben ist der Solver nicht gedacht.
 
-## Keine weiteren Berechnungsarten {#no-other-analyses}
+## Weitere Berechnungsarten {#other-analyses}
 
-Diese Version berechnet nur lineare Statik. Der Quellcode enthält einen Eigenwertlöser für Eigenfrequenzen, er gehört aber nicht zum veröffentlichten Paket: `EigenValueDynamicSolver` lässt sich nicht aus `@edubeam/fem` importieren.
+Neben der linearen Statik bestimmt 0.4.0 mit `ModalSolver` Eigenfrequenzen und Eigenformen: siehe [Eigenschwingungen](/de/solver/vibration). Eine Knick-, Theorie-II.-Ordnung- oder Zeitverlaufsberechnung gibt es nicht. Der nie exportierte `EigenValueDynamicSolver` früherer Quellen ist entfernt, ebenso das, was er an `LoadCase`, `Node` und `Beam2D` hinterlassen hatte.

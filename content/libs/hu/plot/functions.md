@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | A hátteret `paper` színnel festi ki; `false` esetén átlátszó marad |
 | `title` | nincs | Az SVG `<title>` elemeként íródik ki |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | nincs | Rétegek, feliratstílusok és támaszerő-feliratstílusok, amelyeknek a kirajzoltakon kívül helyet kell hagyni, hogy a fokozatosan felépülő rajz fájljai fedjék egymást: [Fokozatos felépítés Beamerben](/hu/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | mint a `StructurePlot` esetén | Jelentésük ugyanaz, mint a komponens propjaié |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | mint a `StructurePlot` esetén | Jelentésük ugyanaz, mint a komponens propjaié |
 
 A `PRINT_COLORS` az EduBeam alkalmazás színei fehér alapon: tinta `#16182b`, normálerő `#2222ff`, nyíróerő `#00af00`, hajlítónyomaték `#ff2222`, terhek `#ff8700`, támaszerők `#a020f0`. Minden felirat kétszer íródik ki, a szöveg alatt háttérszínű körvonallal, mert nem minden SVG-program ismeri a `paint-order` tulajdonságot; az alsó index pedig, mint az *A<sub>x</sub>* támaszerőnévben, egyszerű számokat tartalmazó `tspan`, amelyet a Word és az Inkscape is helyesen olvas. `reserve` nélkül a fájl a kirajzolt rétegekhez igazodik.
 
@@ -51,12 +51,12 @@ A fájl felhasználása:
 
 A [Feladatok és dolgozatok](/hu/plot/exercises#figures-for-latex-and-word) oldal minden hallgató feladatához és megoldókulcsához kiír egy fájlt.
 
-## Számítómagból {#a-standalone-svg-file}
+## Számítómagból {#from-a-solver}
 
 | Export | Szignatúra | Mit csinál |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Egy számítómagot [a rajz egyszerű modelljébe](/hu/plot/model) olvas ki; eredményeket csak kiszámított terhelési esetre ad |
-| `FromSolverOptions` | típus | `{ loadCase?: number }`, index a `solver.loadCases` tömbben |
+| `FromSolverOptions` | típus | `{ loadCase?: number; mode?: number }`: index a `solver.loadCases` tömbben, kiszámított `ModalSolver` esetén pedig index a `solver.modes` tömbben, ekkor az eredmények annak a rezgésalaknak az alakját tartalmazzák: [Rezgésalak](/hu/plot/model#a-vibration-mode) |
 
 ## Szakaszonként definiált polinomok {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Típusok: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicS
 | `formatNumber` | `(value, format?) => string` | A szám valódi mínuszjellel, soha nem −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: SI-érték az adott mértékegységben, keskeny nem törhető szóközzel |
 
-Egy `Unit` alakja `{ symbol, scale }`, ahol a megjelenített érték = SI-érték × `scale`. A `Units` minden `UnitKind` fajtához tartalmaz egyet: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` és `temperature`.
+Egy `Unit` alakja `{ symbol, scale }`, ahol a megjelenített érték = SI-érték × `scale`. A `Units` minden `UnitKind` fajtához tartalmaz egyet: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, valamint a 0.4.0-s verziótól `mass` és `massPerLength`, kg és kg/m mind a `KN_UNITS`, mind az `SI_UNITS` készletben. Egy teljesen saját kezűleg megírt `Units` objektumba a két tömegegység is kell; a `resolveUnits` kitölti őket.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

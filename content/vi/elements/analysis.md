@@ -1,5 +1,5 @@
 ---
-description: "Phương pháp độ cứng trực tiếp trong EduBeam, giải tay trên dầm một đầu ngàm, một đầu gối di động: đánh số bậc tự do, ghép ma trận, gối tựa, phản lực, nội lực."
+description: "Phương pháp độ cứng trực tiếp trong EduBeam, giải tay trên dầm một đầu ngàm, một đầu gối di động: đánh số bậc tự do, ghép ma trận, gối tựa, phản lực, nội lực, cùng phân tích dao động riêng để tìm tần số dao động riêng."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Kết cấu có thể chuyển động mà không biến dạng thì có ma tr�
 3. **Sau khi giải**, chuyển vị hoặc góc xoay lớn hơn $10^6$ m hoặc rad cho thấy ma trận thực chất đã suy biến, chỉ có sai số làm tròn che mất điều đó. EduBeam nêu tên các nút và phương chuyển vị: *Kết cấu không ổn định: … chuyển động gần như không có sức cản.* Vật liệu hoặc tiết diện nhập bằng không, hoặc nhập sai đơn vị, cũng rơi vào trường hợp này.
 
 Góc xoay không liên kết với thanh nào, tại nút mà mọi thanh đều nối khớp, không làm kết cấu thành hệ biến hình: bộ giải cho nó bằng không. Trang [Khắc phục sự cố](/vi/reference/troubleshooting#no-results-are-drawn) giải thích mọi thông báo và cách khắc phục.
+
+## Dao động riêng {#modal-analysis}
+
+[Phân tích dao động riêng](/vi/essentials/modal-analysis) dùng cùng cách đánh số, cùng các ma trận độ cứng phần tử và cùng cách chia bậc tự do thành nhóm tự do và nhóm bị gối tựa chặn. Thay cho véc tơ tải trọng, bộ giải ghép một **ma trận khối lượng** $\mathbf{M}$, và thay cho hệ phương trình, nó giải một bài toán trị riêng. Kết cấu dao động tự do, không cản, theo $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ thỏa mãn $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, tức là
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Mỗi nghiệm là một dạng dao động: tần số vòng $\omega$, tần số $f = \omega/2\pi$, chu kỳ $T = 1/f$ và hình dạng $\mathbf{x}$ của nó. Gối tựa giữ các bậc tự do của chúng bằng không, nên chỉ các khối tự do tham gia; tải trọng hoàn toàn không đóng vai trò gì.
+
+**Ma trận khối lượng.** Khối lượng nút $m$ cộng $m$ vào đường chéo tại $u$ và $w$ của nút, và không cộng gì tại $\varphi$: khối lượng tập trung không có quán tính xoay. Khối lượng phần tử $\mu$ [kg/m] cộng ma trận khối lượng **nhất quán** của phần tử, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, lập từ chính các hàm dạng $\mathbf{N}$ dùng cho độ võng và chuyển sang hệ trục tổng thể giống như ma trận độ cứng. Với thanh mảnh, phần uốn của nó là ma trận quen thuộc
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+theo $(w_1, \varphi_1, w_2, \varphi_2)$, với dấu theo [hệ trục z hướng xuống, góc xoay dương ngược chiều kim đồng hồ](/vi/elements/beam#local-stiffness-matrix) của EduBeam, còn phần dọc trục là $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ theo $(u_1, u_2)$. Đầu thanh có khớp được ngưng tụ như với ma trận độ cứng. Khác với ma trận độ cứng, ma trận này không chính xác: hàm dạng bậc ba mô tả tốt dạng dao động thấp nhất của thanh, còn các dạng cao hơn, với bước sóng ngắn hơn thanh, thì ngày càng kém. Vì vậy phân tích dao động riêng, khác với phân tích tĩnh, chính xác hơn khi thanh được [chia thành nhiều phần tử](/vi/essentials/modal-analysis#divide-members).
+
+**Bậc tự do không có khối lượng.** Bậc tự do không mang khối lượng, chẳng hạn góc xoay dưới một khối lượng tập trung, không có quán tính: tại mọi thời điểm nó nằm đúng ở vị trí mà độ cứng của nó quy định. Chia các bậc tự do tự do thành nhóm có khối lượng, $m$, và nhóm không có, $s$, các hàng của nhóm không có khối lượng cho $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Chúng được khử bằng ngưng tụ tĩnh, giống như khớp đầu thanh:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Như vậy số dạng dao động bằng số bậc tự do có khối lượng. Với [khối lượng trên dầm công xôn](/vi/essentials/modal-analysis#check-by-hand), ngưng tụ góc xoay ở đầu tự do khỏi khối ma trận tại đầu dầm còn lại $3EI/L^3$ cho độ võng đầu tự do, và dạng uốn duy nhất là $\omega^2 = 3EI/(mL^3)$.
+
+**Giải.** $\mathbf{M}_{mm}$ đối xứng và xác định dương, nên thừa số Cholesky $\mathbf{L}$ của nó đưa bài toán về dạng đối xứng thông thường, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ với $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, và mọi trị riêng được tìm cùng lúc bằng phép rút gọn Householder và các vòng lặp QL. Các dạng dao động được sắp xếp từ thấp nhất, và mỗi hình dạng được chuẩn hóa sao cho $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; độ lớn của nó không mang ý nghĩa nào khác. Hệ biến hình mang khối lượng cho $\omega = 0$, một dạng dao động ở 0 Hz. Hệ biến hình không có khối lượng làm $\mathbf{K}_{ss}$ suy biến và được báo là lỗi.
 
 ## Tự chạy bộ giải {#library}
 

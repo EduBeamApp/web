@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Colorează fundalul cu `paper`; `false` îl lasă transparent |
 | `title` | niciunul | Scris ca `<title>` al SVG-ului |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | niciunul | Straturi, stiluri de etichete și stiluri de etichete ale reacțiunilor pentru care se păstrează loc pe lângă cele desenate, ca fișierele unei construcții pas cu pas să se suprapună exact: [Construcție pas cu pas în Beamer](/ro/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | ca la `StructurePlot` | Aceeași semnificație ca props-urile componentei |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | ca la `StructurePlot` | Aceeași semnificație ca props-urile componentei |
 
 `PRINT_COLORS` sunt culorile aplicației EduBeam pe alb: cerneala `#16182b`, forța axială `#2222ff`, forța tăietoare `#00af00`, momentul încovoietor `#ff2222`, încărcările `#ff8700`, reacțiunile `#a020f0`. Fiecare etichetă este scrisă de două ori, cu un contur în culoarea fundalului sub text, pentru că nu orice program SVG înțelege `paint-order`, iar un indice, ca în denumirile reacțiunilor *A<sub>x</sub>*, este un `tspan` cu numere simple, pe care Word și Inkscape le citesc corect. Fără `reserve`, un fișier este încadrat pe straturile pe care le desenează.
 
@@ -51,12 +51,12 @@ Cum folosești fișierul:
 
 Scriptul de pe pagina [Exerciții și teste](/ro/plot/exercises#figures-for-latex-and-word) scrie câte un fișier pentru exercițiul și baremul fiecărui student.
 
-## Dintr-un solver {#a-standalone-svg-file}
+## Dintr-un solver {#from-a-solver}
 
 | Export | Semnătură | Ce face |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Transformă un `solver` în [modelul de desen](/ro/plot/model) simplu; rezultate doar pentru un caz de încărcare calculat |
-| `FromSolverOptions` | tip | `{ loadCase?: number }`, un index în `solver.loadCases` |
+| `FromSolverOptions` | tip | `{ loadCase?: number; mode?: number }`: un index în `solver.loadCases` și, pentru un `ModalSolver` calculat, un index în `solver.modes`, a cărui formă o poartă atunci rezultatele: [Un mod propriu de vibrație](/ro/plot/model#a-vibration-mode) |
 
 ## Polinoame pe porțiuni {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Tipuri: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSeg
 | `formatNumber` | `(value, format?) => string` | Numărul cu un semn minus adevărat, niciodată −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: o valoare SI într-o unitate, cu un spațiu îngust neseparabil |
 
-Un `Unit` este `{ symbol, scale }`, iar valoarea afișată = valoarea SI × `scale`. `Units` are câte una pentru fiecare `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` și `temperature`.
+Un `Unit` este `{ symbol, scale }`, iar valoarea afișată = valoarea SI × `scale`. `Units` are câte una pentru fiecare `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature` și, începând cu 0.4.0, `mass` și `massPerLength`, kg și kg/m atât în `KN_UNITS`, cât și în `SI_UNITS`. Un obiect `Units` pe care îl scrii complet are nevoie și de cele două unități de masă; `resolveUnits` le completează.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

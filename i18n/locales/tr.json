@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Sıcaklık yüklemesi",
         "blurb": "Düzgün ve düzgün olmayan sıcaklık değişimi etkisindeki 8 m'lik basit mesnetli kiriş."
+      },
+      "massOnCantilever": {
+        "title": "Konsolda kütle",
+        "blurb": "Hafif 3 m'lik bir konsolda 500 kg kütle: elle kontrol edilebilen tek bir enine mod, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "İki katlı çerçeve",
+        "blurb": "Esnek kolonlar üzerinde 4 t'luk rijit döşemeler: 1. modda katlar birlikte, 2. modda zıt yönde salınır."
+      },
+      "beamOwnMass": {
+        "title": "Kendi kütlesi olan kiriş",
+        "blurb": "50 kg/m'lik 6 m basit kiriş: modları yarım sinüs dalgalarıdır, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "SI ya da ABD birimleri; z aşağı ya da ders kitaplarındaki gibi y yukarı eksenler."
         }
       }
+    },
+    "modal": {
+      "title": "Doğal frekanslar ve mod şekilleri",
+      "lede": "Analizi Doğrusal statik'ten Modal'a çevirin; aynı model doğal frekanslarını ve mod şekillerini verir. Yükler yerine kütle tanımlarsınız.",
+      "items": {
+        "masses": {
+          "title": "Yükler gibi yerleştirilen kütleler",
+          "body": "Bir düğüme kg cinsinden düğüm kütlesi, bir eleman boyunca kg/m cinsinden eleman kütlesi; yük aracıyla ya da düğümün veya elemanın menüsünden yerleştirilir. Malzemenin yoğunluğu kullanılmaz; neyin kütlesi olacağına siz karar verirsiniz."
+        },
+        "modes": {
+          "title": "Modlar arasında gezinin",
+          "body": "Mod çubuğu her modun frekansını f, periyodunu T ve açısal frekansını ω verir. Modlar arasında en düşükten başlayarak geçin ve gösterilen modu canlandırın."
+        },
+        "results": {
+          "title": "Tablolarda ve raporda",
+          "body": "Sonuçlar sekmesi her modu ve düğümlerdeki şeklini listeler. Rapor modeli kütleleriyle birlikte ve en fazla altı modu yazdırır."
+        }
+      },
+      "link": "Modal analiz nasıl çalışır",
+      "examplesLink": "Üç titreşim örneği",
+      "modeOf": "Mod {n} / {count}",
+      "prevMode": "Önceki mod",
+      "nextMode": "Sonraki mod",
+      "caption": "Uygulamadaki iki katlı kayma çerçevesi, bu sayfada çözülmüş hâlde: esnek kolonlar üzerinde 4 t'luk döşemeler."
     },
     "heritage": {
       "title": "Açık kaynaklı, kökleri derslikte",

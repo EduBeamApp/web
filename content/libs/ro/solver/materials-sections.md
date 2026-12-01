@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Modulul de elasticitate longitudinal (Young) $E$ | Pa | întotdeauna |
 | `g` | Modulul de elasticitate transversal $G$ | Pa | întotdeauna, cu excepția cazului în care `k` este uriaș (fără deformație din forfecare) |
 | `alpha` | Coeficientul de dilatare termică $\alpha$ | 1/K | încărcări din variație de temperatură |
-| `d` | Densitatea $\rho$ | kg/m³ | nimic într-un calcul static |
+| `d` | Densitatea $\rho$ | kg/m³ | nimic: nici [`ModalSolver`](/ro/solver/vibration#masses) nu o citește |
 
 Un parametru pe care îl omiți are valoarea **1**, nu o valoare tipică, și nimic nu te avertizează. Uită `g` la grinda din Primii pași și săgeata ei va fi de 22 700 km.
 

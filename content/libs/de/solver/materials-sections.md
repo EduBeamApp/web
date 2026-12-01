@@ -25,7 +25,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Elastizitätsmodul $E$ | Pa | immer |
 | `g` | Schubmodul $G$ | Pa | immer, außer `k` ist riesig (keine Schubverformung) |
 | `alpha` | Wärmeausdehnungskoeffizient $\alpha$ | 1/K | Temperaturlasten |
-| `d` | Dichte $\rho$ | kg/m³ | nichts in einer statischen Berechnung |
+| `d` | Dichte $\rho$ | kg/m³ | nichts: Auch [`ModalSolver`](/de/solver/vibration#masses) liest sie nicht |
 
 Ein weggelassener Parameter erhält den Wert **1**, keinen typischen Wert, und es gibt keine Warnung. Vergessen Sie `g` beim Träger aus „Erste Schritte“, beträgt seine Durchbiegung 22 700 km.
 

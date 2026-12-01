@@ -1,6 +1,6 @@
 ---
 title: Referencia API
-description: "Všetky triedy, metódy a argumenty @edubeam/fem 0.3, s jednotkami, predvolenými hodnotami a podobou toho, čo ktorá metóda vracia."
+description: "Všetky triedy, metódy a argumenty @edubeam/fem 0.4, s jednotkami, predvolenými hodnotami a podobou toho, čo ktorá metóda vracia."
 order: 16
 group: Referencia
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Referencia API {#api-reference}
 
-Prehľad toho, čo `@edubeam/fem` 0.3 exportuje, zoradený podľa toho, na čo to použijete. Všade sa používajú jednotky SI: m, N, N·m, N/m, Pa, K a rad. Označenia (`LabelType`) sú `string | number` a ukladajú sa ako reťazce. Metódy, ktoré tu nie sú uvedené, sú interné: v TypeScripte sú verejné len preto, že ich volajú vlastné triedy riešiča.
+Prehľad toho, čo `@edubeam/fem` 0.4 exportuje, zoradený podľa toho, na čo to použijete. Všade sa používajú jednotky SI: m, N, N·m, N/m, Pa, K, rad, kg, kg/m a Hz. Označenia (`LabelType`) sú `string | number` a ukladajú sa ako reťazce. Metódy, ktoré tu nie sú uvedené, sú interné: v TypeScripte sú verejné len preto, že ich volajú vlastné triedy riešiča.
 
 ## Exporty {#exports}
 
 | Export | Druh | Časť |
 | --- | --- | --- |
-| `LinearStaticSolver` | trieda | [Výpočty](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | triedy | [Výpočty](#analyses) |
 | `Solver` | abstraktná trieda | [Výpočty](#analyses) |
 | `Domain` | trieda | [Domain](#domain) |
 | `Node` | trieda | [Node](#node) |
@@ -22,7 +22,9 @@ Prehľad toho, čo `@edubeam/fem` 0.3 exportuje, zoradený podľa toho, na čo t
 | `Material`, `CrossSection` | triedy | [Materiály a prierezy](#materials-and-sections) |
 | `LoadCase` | trieda | [Zaťaženie](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | triedy | [Zaťaženie](#loads) |
+| `NodalMass`, `BeamMass` | triedy | [Hmoty](#masses) |
 | `DofID` | enum | [DofID](#dofid) |
+| `Mode` | typ | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | typy | |
 
 ## Výpočty {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | Zostavená globálna matica tuhosti, po výpočte |
 | `getNodeDofIDs(label)` | `number[]` | Stupne voľnosti uzla, po výpočte |
 
-`EigenValueDynamicSolver` v zdrojovom kóde existuje, ale exportovaný nie je.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Vlastné frekvencie a vlastné tvary, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, z hmôt v `loadCases[0]`: [Vlastné kmitanie](/sk/solver/vibration). Jeho `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` a `getNodeDofIDs` sú rovnaké ako pri `LinearStaticSolver`; podpery, kĺby aj prečíslovanie fungujú rovnako.
+
+| Člen | Typ | Popis |
+| --- | --- | --- |
+| `solve()` | `void` | V prípade potreby očísluje rovnice, zostaví maticu tuhosti a hmotnosti, kondenzáciou vylúči stupne voľnosti bez hmoty a nájde všetky vlastné tvary. Pri mechanizme, ktorý nenesie žiadnu hmotu, vyhodí `RangeError`. |
+| `modes` | `Mode[]` | Od najnižšieho, jeden na každý voľný stupeň voľnosti s hmotou; `[]` bez hmôt alebo pred výpočtom |
+
+| `Mode` | Jednotka | Popis |
+| --- | --- | --- |
+| `omega` | rad/s | Kruhová frekvencia $\omega$; 0 pri mechanizme |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; `Infinity` pri mechanizme |
+| `shape` | `number[]` | Jedna hodnota na každé číslo rovnice ako `lc.r`, podopreté stupne voľnosti 0; normovaný na $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, s kladnou najväčšou zložkou |
+
+Pozostatky výpočtu vlastných čísel z predchádzajúcich verzií, ktoré nikdy neboli exportované alebo nikdy nefungovali, verzia 0.4.0 odstránila: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` a `eigenVectors`, `Node.getEigenValueUnknowns`, metódy `…EigenMode` triedy `Beam2D` a `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Vytvorenie objektu s označením, ktoré je už použité, nahradí pôvodný ob
 | `updateLcs({ locx, locy }?)` | `void` | Pootočí osi uzla: `locx` je jeho os x v globálnych zložkách, `locy` `[0, 1, 0]`. Bez argumentu vráti osi do východiskovej polohy. |
 | `hasLcs()` | `boolean` | Či sú osi pootočené |
 | `getUnknowns(lc, dofs)` | `Matrix` alebo `number` pre jeden stupeň voľnosti | Posunutia (m) a pootočenia (rad) v osiach uzla |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Posunutia a pootočenia [vlastného tvaru](#modalsolver) v uzle, v jeho osiach |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Reakcie v podopretých stupňoch voľnosti v poradí `bcs`: N, N·m. `values` je pre viac reakcií matica mathjs `Matrix`, pre jednu jednoprvkové pole, pre voľný uzol `[]`. S `global` `true` pri pootočenom uzle: všetky tri stupne voľnosti v globálnych osiach, `dofs` `[0, 2, 4]`, `values` pole s nulou tam, kde podpera nič nedrží. [Ako ich čítať](/sk/solver/results#reactions). |
 
 ## Prvky {#elements}
@@ -97,6 +120,8 @@ Dvojuzlový Timošenkov nosníkový prvok v rovine x–z s tromi stupňami voľn
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: lokálna matica tuhosti 6 × 6 s kĺbmi odstránenými statickou kondenzáciou |
 | `computeStiffness()` | `Matrix` | Globálna matica tuhosti 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | [Vlastný tvar](#modalsolver) v n + 1 bodoch, v globálnych osiach x a z |
+| `computeMassMatrix(mu)` | `Matrix` | Konzistentná matica hmotnosti 6 × 6 v globálnych osiach pre `mu` kg/m, s kondenzovanými kĺbmi |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 V mieste osamelej sily vracajú metódy `…At` hodnotu tesne za ňou. `Element` je abstraktná základná trieda `Beam2D`; tento typ používajú `domain.elements` a `getElement`.
@@ -108,7 +133,7 @@ V mieste osamelej sily vracajú metódy `…At` hodnotu tesne za ňou. `Element`
 | `e` | Pa | 1 | tuhosť |
 | `g` | Pa | 1 | šmyková tuhosť |
 | `alpha` | 1/K | 1 | zmena teploty |
-| `d` | kg/m³ | 1 | v statike sa nepoužíva |
+| `d` | kg/m³ | 1 | nepoužíva sa, ani pre hmoty |
 
 | `CrossSectionParameters` | Jednotka | Predvolená | Na čo slúži |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Pri prvkovom zaťažení znamená `lcs` `true` lokálne osi (x v smere prvku, z 
 | `elementLoadList` | `BeamElementLoad[]` | Prvkové a teplotné zaťaženie |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` po úspešnom výpočte |
+| `nodalMassList` | `NodalMass[]` | [Hmoty](#masses) v uzloch |
+| `elementMassList` | `BeamMass[]` | [Hmoty](#masses) na prvkoch |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Zaťaženia na jednom prvku |
 
 Objekty zaťaženia uchovávajú svoje hodnoty vo verejných vlastnostiach, ktoré môžete pred ďalším výpočtom zmeniť: `values` (a `lcs`) pri `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` a `BeamTemperatureLoad`; `startValues` a `endValues` pri `BeamElementTrapezoidalEdgeLoad`; `prescribedValues` pri `PrescribedDisplacement`. Každý má `target`, označenie objektu, na ktorý pôsobí.
+
+### Hmoty {#masses}
+
+Číta ich iba `ModalSolver`; `LinearStaticSolver` ich ignoruje.
+
+| Metóda | Vracia | Hodnoty |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, rovnaká v smere x aj z; bez rotačnej zotrvačnosti |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, po celom prvku, s konzistentnou maticou hmotnosti |
+
+Obe uchovávajú `target`, označenie, a `mass`, ktorú môžete pred ďalším výpočtom zmeniť.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ Výsledky sa čítajú z `Beam2D` (vnútorné sily, priehyby, koncové sily) a z
 | Deformovaný tvar, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Koncové sily, N a N·m | `beam.computeEndForces(lc)` |
 | Obrázok toho všetkého | `StructurePlot` alebo `structureSvg` z [@edubeam/plot](/sk/solver/drawing) |
+| Vlastný tvar, po `ModalSolver.solve()` | `modal.modes[i]`, potom `node.getModeDisplacements(mode, dofs)` a `beam.computeGlobalModeShape(mode, n)` |

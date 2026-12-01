@@ -1,5 +1,5 @@
 ---
-description: "Sei travi, telai e travature già risolti, da aprire in EduBeam con un clic, ognuno con esercizi, cosa osservare e soluzioni per verificare il calcolo a mano."
+description: "Nove travi, telai e travature già risolti, sei statici e tre in vibrazione, da aprire in EduBeam con un clic, ognuno con esercizi, cosa osservare e soluzioni per verificare il calcolo a mano."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Ogni riquadro qui sotto è un modello risolto e interattivo. Fai clic su un riqu
 
 Gli stessi modelli si trovano nell’app in **☰ → Esempi**, e [run.edubeam.app/?panel=examples](https://run.edubeam.app/?panel=examples&lang=it){target="_blank"} apre direttamente quella galleria.
 
-::callout{type="info" title="Un solo tipo di asta per tutti e sei"}
-Tutti gli esempi usano la stessa asta in acciaio: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (quindi $EI = 17\,548$ kNm²), un’area di $1\ \text{m}^2$ e una rigidezza a taglio così grande che la deformazione assiale e quella a taglio sono trascurabili. Le formule dei manuali per le travi snelle coincidono quindi con l’app in tutte le cifre mostrate. L’altezza della sezione è $1$ m, e conta solo per il carico termico.
+::callout{type="info" title="Un solo tipo di asta per tutti"}
+Tutti gli esempi usano la stessa asta in acciaio: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (quindi $EI = 17\,548$ kNm²), un’area di $1\ \text{m}^2$ e una rigidezza a taglio così grande che la deformazione assiale e quella a taglio sono trascurabili. Le formule dei manuali per le travi snelle coincidono quindi con l’app in tutte le cifre mostrate. L’altezza della sezione è $1$ m, e conta solo per il carico termico. Solo i solai del telaio a due piani sono cento volte più rigidi a flessione, e gli esempi di vibrazione ricevono la loro massa solo dalle masse applicate: la densità del materiale non viene usata.
 ::
 
 ## Esercizi suggeriti {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Una trave isostatica è libera di dilatarsi e di inflettersi, quindi non nascono forze interne. B scorre verso l’esterno di $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. Il lembo inferiore, più freddo, si accorcia, quindi la trave si inarca verso l’alto con curvatura $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m: le estremità ruotano di $\kappa L/2 = 0{,}48$ mrad e la mezzeria si alza di $\kappa L^2/8 = 0{,}96$ mm.
 - Con entrambe le estremità bloccate in x: $N = -EA\alpha\Delta T_c = -50\,400$ kN, di compressione. Il valore è così grande per via dell’area fittizia di 1 m²; un IPE 200 con 28,48 cm² porterebbe 143,5 kN.
 - Con entrambe le estremità incastrate: un momento costante $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm lungo tutta la trave.
+::
+
+## Vibrazioni {#vibration}
+
+Gli ultimi tre esempi si aprono nell’[analisi modale](/it/essentials/modal-analysis): al posto dei carichi portano masse, e la barra dei modi sotto il disegno dà per ogni modo la frequenza $f$, il periodo $T$ e la pulsazione $\omega$. Le soluzioni sono frequenze, quindi verificale nella barra dei modi o nella scheda *Risultati*.
+
+### Massa su una mensola {#exercise-mass-on-a-cantilever}
+
+Una mensola di 3 m, incastrata in A, con una massa di 500 kg all’estremità libera B. La trave stessa non ha massa.
+
+::model-figure{caption="Incastro in A, 500 kg in B: il primo modo"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Determinare la rigidezza dell’estremità, cioè la forza che la abbassa di 1 m, poi $\omega$, $f$ e $T$ della massa che oscilla in su e in giù. Confrontarli con il modo 1.
+2. Raddoppiare la massa a 1000 kg. Di quanto cambia la frequenza?
+3. Tornati a 500 kg, allungare la mensola a 6 m: trascinare B, oppure cambiarne la x nella scheda *Nodi*.
+
+**Osserva** il modo 2, a una frequenza molto più alta: che cosa fa lì la massa, e quale rigidezza la trattiene?
+
+::callout{type="details" title="Soluzioni"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, quindi $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz e $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: con il doppio della massa si ottiene $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: con il doppio della lunghezza si ottiene $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- Il modo 2 sposta la massa lungo la trave, e a questo resiste solo la rigidezza assiale $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, molto al di sopra del modo flessionale.
+::
+
+### Telaio a due piani {#exercise-two-storey-shear-frame}
+
+Due piani, ciascuno alto 3 m e largo 5 m, su pilastri incastrati in A e B. I solai sono cento volte più rigidi a flessione dei pilastri, e ciascuno porta 4 t, 2000 kg a ogni estremità.
+
+::model-figure{caption="Solai da 4 t su pilastri flessibili: il primo modo, con i due piani che oscillano nello stesso verso"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Considerare i solai rigidi: ogni piano è allora una molla di rigidezza $k = 2 \cdot 12EI/h^3$, con i suoi due pilastri incastrati a entrambe le estremità, e ogni solaio una massa $m$. Scrivere le due equazioni del moto e determinare $f_1$ e $f_2$.
+2. Determinare le forme modali: di quanto si sposta il solaio superiore per ogni metro di spostamento del primo solaio, in ciascun modo? Confrontarle con i modi 1 e 2.
+3. Rendere i solai flessibili quanto i pilastri: nella scheda *Sezioni*, assegnare alla sezione 2 lo stesso $I_y$ della sezione 1.
+
+**Osserva** i due modi: nel primo entrambi i solai oscillano nello stesso verso, nel secondo in verso opposto. I sei modi superiori, a centinaia di hertz, allungano e accorciano pilastri e solai lungo il loro asse.
+
+::callout{type="details" title="Soluzioni"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m e $m = 4000$ kg. Le equazioni $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ e $m\ddot{x}_2 - kx_1 + kx_2 = 0$ danno $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, quindi $f_1 = 6{,}142$ Hz e $f_2 = 16{,}08$ Hz. L’app dà 6,087 e 16,03 Hz, un po’ meno, perché i solai sono rigidi ma non infinitamente rigidi.
+- Il solaio superiore si sposta $x_2/x_1 = 1{,}618$ volte quanto il primo solaio nel modo 1 (l’app 1,630) e $-0{,}618$ volte nel modo 2 (l’app $-0{,}613$).
+- Con i solai flessibili le sommità dei pilastri ruotano, e i piani sono molto più deformabili: 3,922 Hz e 13,66 Hz. Il modello a telaio shear-type non vale più.
+::
+
+### Trave con massa propria {#exercise-beam-with-its-own-mass}
+
+Una trave semplicemente appoggiata di 6 m la cui massa è la sua massa propria, 50 kg/m, distribuita su tre elementi di 2 m.
+
+::model-figure{caption="Semplicemente appoggiata, 50 kg/m: il primo modo, una semionda sinusoidale"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Determinare a mano le prime tre frequenze proprie, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Confrontarle con i modi da 1 a 3. Quale modo descrive bene il modello, e quale no?
+3. Dividere ogni elemento in due: fare clic sull’elemento → **Dividi a metà**. Entrambe le metà conservano i 50 kg/m. Confrontare di nuovo.
+
+**Osserva** le forme modali: una, due e tre semionde sinusoidali, quelle superiori disegnate con sempre meno elementi per onda.
+
+::callout{type="details" title="Soluzioni"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, quindi $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz e $f_3 = 9f_1 = 232{,}6$ Hz.
+- Tre elementi: 25,87 Hz, 104,6 Hz e 258,2 Hz. Il primo modo è entro lo 0,1 %, il secondo è più alto dell’1 %, il terzo dell’11 %: con tre elementi per tre semionde, una forma cubica per elemento non riesce a seguirlo.
+- Sei elementi: 25,85 Hz, 103,5 Hz e 233,6 Hz, con il terzo ora entro lo 0,4 %. Una massa lungo un elemento non è esatta, a differenza di tutto ciò che c’è nell’analisi statica, quindi dividere le aste conviene; vedi [Dividere le aste per i modi superiori](/it/essentials/modal-analysis#divide-members).
 ::
 
 ## Tutorial svolti {#worked-tutorials}

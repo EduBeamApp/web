@@ -77,6 +77,6 @@ Každé zdvojnásobenie modelu predĺži výpočet šesťkrát až deväťkrát.
 
 Každý príklad, rám aj priehradovú konštrukciu z kurzu stavebnej mechaniky riešič zvládne ľahko. Na modely s tisíckami prvkov však určený nie je.
 
-## Žiadne ďalšie výpočty {#no-other-analyses}
+## Ďalšie výpočty {#other-analyses}
 
-Táto verzia rieši len lineárnu statiku. V zdrojovom kóde je aj riešič vlastných čísel pre vlastné frekvencie, ale do publikovaného balíka nepatrí: `EigenValueDynamicSolver` z `@edubeam/fem` importovať nemožno.
+Okrem lineárnej statiky nájde verzia 0.4.0 vlastné frekvencie a vlastné tvary pomocou `ModalSolver`: pozrite [Vlastné kmitanie](/sk/solver/vibration). Vzper, výpočet II. rádu ani výpočet časového priebehu k dispozícii nie sú. Nikdy neexportovaný `EigenValueDynamicSolver` z predchádzajúcich zdrojových kódov zmizol spolu s tým, čo po ňom zostalo v `LoadCase`, `Node` a `Beam2D`.

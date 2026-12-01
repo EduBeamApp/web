@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Modulus elastisitas (Young) $E$ | Pa | selalu |
 | `g` | Modulus geser $G$ | Pa | selalu, kecuali `k` sangat besar (tanpa deformasi geser) |
 | `alpha` | Koefisien muai termal $\alpha$ | 1/K | beban suhu |
-| `d` | Massa jenis $\rho$ | kg/m³ | tidak dipakai dalam analisis statis |
+| `d` | Massa jenis $\rho$ | kg/m³ | tidak dipakai: bahkan [`ModalSolver`](/id/solver/vibration#masses) tidak membacanya |
 
 Parameter yang tidak Anda isi bernilai **1**, bukan nilai yang lazim, dan tidak ada peringatan apa pun. Jika `g` terlupa pada balok dari Memulai, lendutannya menjadi 22 700 km.
 

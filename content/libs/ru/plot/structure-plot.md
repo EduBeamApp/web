@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | стержни; шарниры — маленькими кружками |
 | `supports` | условное обозначение каждой опоры, у наклонных опор — повёрнутое |
-| `loads` | узловые нагрузки и нагрузки на стержни, температурные воздействия и осадки опор с их значениями |
+| `loads` | узловые нагрузки и нагрузки на стержни, температурные воздействия и осадки опор с их значениями; а также массы: шарик в узле и ряд точек вдоль стержня |
 | `reactions` | реакции — стрелками и дуговыми стрелками со значениями; или, с `reactionLabels: 'names'`, как [неизвестные с обозначениями](#reactions-as-unknowns) в упражнении |
 | `nodes` | каждый узел — маленьким кружком |
 | `nodeLabels` | обозначения узлов |
 | `dimensions` | размерные цепочки, как на листе с условием задачи: все участки между узлами и сосредоточенными силами под конструкцией, все этажи справа от неё и общий размер на второй линии |
 | `N`, `V`, `M` | эпюры продольных сил, поперечных сил и изгибающих моментов |
-| `w` | деформированную схему |
+| `w` | деформированную схему или форму колебаний |
 
 Без `layers` рисунок показывает стержни, опоры, нагрузки и реакции и ещё один результат, выбранный по типу конструкции: `M` для балок и рам, `N` для фермы и `w`, если усилий нет нигде, как в балке, которая может свободно удлиняться при нагреве.
 
@@ -108,6 +108,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 Так нарисована [галерея примеров](/ru/examples/) на этом сайте.
+
+## Форма колебаний {#a-vibration-mode}
+
+`ModalSolver` из @edubeam/fem даёт собственные частоты и формы колебаний. Свойство `solver` рисует его массы, но не форму: прочитайте форму в [модель рисунка](/ru/plot/model#a-vibration-mode) через `modelFromSolver(modal, { mode })` и передайте её как `model`. Величина формы произвольна, поэтому уберите подпись её наибольшего перемещения с помощью `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // низшая форма
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Масса 500 кг на консоли длиной 3 м, первая форма: f = 9,939 Гц"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Частота не входит в рисунок: напишите её в подписи или заголовке. Модальные модели строятся и читаются на странице [Собственные колебания](/ru/solver/vibration).
 
 ## Размер {#size}
 

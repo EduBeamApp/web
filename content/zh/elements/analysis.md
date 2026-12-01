@@ -1,5 +1,5 @@
 ---
-description: "EduBeam 采用的矩阵位移法，以一端固定一端简支梁为例逐步手算：自由度编号、集成、支座条件、支反力和杆件内力。"
+description: "EduBeam 采用的矩阵位移法，以一端固定一端简支梁为例逐步手算：自由度编号、集成、支座条件、支反力和杆件内力，以及求自振频率的模态分析。"
 source: site
 ---
 
@@ -170,6 +170,42 @@ $$
 3. **求解后**，若位移或转角大于 $10^6$ m 或 rad，说明矩阵除舍入误差外实际上是奇异的。EduBeam 会指出发生运动的节点和方向：*结构不稳定：以下自由度几乎没有抵抗即可运动：……。* 材料或截面参数输入为零，或单位用错，也会出现这种情况。
 
 如果某节点处所有杆件都是铰接的，该节点的转角不与任何杆件相连，但这不算机构：求解器令它为零。[疑难解答](/zh/reference/troubleshooting#no-results-are-drawn)解释了每条提示信息及其解决办法。
+
+## 自由振动 {#modal-analysis}
+
+[模态分析](/zh/essentials/modal-analysis)使用同样的编号、同样的单元刚度矩阵，以及同样的未约束与受约束自由度的划分。它集成的不是荷载向量，而是**质量矩阵** $\mathbf{M}$；求解的不是方程组，而是特征值问题。以 $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ 运动的无阻尼自由结构满足 $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$，即
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+每个解是一阶振型：它的圆频率 $\omega$、频率 $f = \omega/2\pi$、周期 $T = 1/f$ 和形状 $\mathbf{x}$。支座使其自由度保持为零，所以只有未约束的分块参与计算；荷载完全不起作用。
+
+**质量矩阵。** 节点质量 $m$ 在节点 $u$ 和 $w$ 的对角线位置上各加 $m$，在 $\varphi$ 上不加：集中质量没有转动惯量。单元质量 $\mu$ [kg/m] 加入单元的**一致**质量矩阵 $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$，它由与挠度相同的形函数 $\mathbf{N}$ 构成，并像刚度矩阵一样转换到整体坐标系。对于细长杆件，其弯曲部分就是经典的
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+对应 $(w_1, \varphi_1, w_2, \varphi_2)$，符号按 EduBeam 的 [z 向下、逆时针为正的坐标轴](/zh/elements/beam#local-stiffness-matrix)；其轴向部分为 $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$，对应 $(u_1, u_2)$。端部铰接的凝聚方式与刚度矩阵相同。与刚度矩阵不同，这个矩阵不是精确的：三次形状能很好地描述杆件的最低阶振型，而对波长比杆件还短的高阶振型，描述得越来越差。正因为如此，与静力分析不同，模态分析在杆件[划分为多个单元](/zh/essentials/modal-analysis#divide-members)后会更精确。
+
+**无质量自由度。** 没有质量的自由度，例如集中质量下方的转角，没有惯性：每一时刻它都处于其刚度所决定的位置。把未约束自由度分为有质量的 $m$ 和无质量的 $s$，无质量自由度对应的行给出 $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$。它们像端部铰接一样被凝聚掉：
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+所以振型的阶数等于有质量的自由度数。对于[悬臂梁上的质量](/zh/essentials/modal-analysis#check-by-hand)，从梁的端部分块中凝聚掉端部转角后，端部挠度对应的刚度为 $3EI/L^3$，唯一的弯曲振型为 $\omega^2 = 3EI/(mL^3)$。
+
+**求解。** $\mathbf{M}_{mm}$ 对称正定，因此用它的 Cholesky 因子 $\mathbf{L}$ 可以把问题化为普通的对称特征值问题 $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$，其中 $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$，再用 Householder 约化和 QL 迭代一次求出全部特征值。振型按从低到高排序，每个振型都归一化为 $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$；除此之外，它的大小没有任何意义。带有质量的机构给出 $\omega = 0$，即 0 Hz 的振型。不带质量的机构使 $\mathbf{K}_{ss}$ 奇异，作为错误报告。
 
 ## 自己运行求解器 {#library}
 

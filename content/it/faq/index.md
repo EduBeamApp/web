@@ -11,7 +11,7 @@ Risposte brevi, ciascuna con il link alla pagina che tratta l’argomento per es
 
 ### Che cos’è EduBeam? {#what-is-edubeam}
 
-Un’app gratuita e open source per l’analisi statica lineare di travi, telai e travature reticolari 2D, pensata per studenti, docenti e ingegneri che vogliono un riscontro immediato. Funziona nel browser. L’[Introduzione](/it/guide/introduction) elenca che cosa fa e che cosa non fa.
+Un’app gratuita e open source per l’analisi statica lineare di travi, telai e travature reticolari 2D, e per le loro frequenze proprie e forme modali, pensata per studenti, docenti e ingegneri che vogliono un riscontro immediato. Funziona nel browser. L’[Introduzione](/it/guide/introduction) elenca che cosa fa e che cosa non fa.
 
 ### È davvero gratuito? Serve un account? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Per un vincolo, aggiungi un nodo sulla trave con il mouse (il pulsante **Aggiung
 
 ### Posso applicare il peso proprio? {#can-i-apply-self-weight}
 
-Non automaticamente: l’analisi statica non usa la densità del materiale. Aggiungilo come carico uniforme $f_z = \rho g A$, ad esempio $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, cioè 0,22 kN/m, per una IPE 200.
+Non automaticamente: l’analisi statica non usa la densità del materiale. Aggiungilo come carico uniforme $f_z = \rho g A$, ad esempio $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, cioè 0,22 kN/m, per una IPE 200. Per l’[analisi modale](/it/essentials/modal-analysis#what-a-mass-means) aggiungi allo stesso modo la massa propria dell’asta, come massa dell’elemento $\rho A = 22{,}4$ kg/m.
 
 ### Posso modellare vincoli inclinati? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam usa elementi trave di Timoshenko, quindi la freccia include la deformazi
 
 ### Quanto sono accurati i risultati? Servono più elementi? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-Nell’analisi statica lineare l’elemento trave è esatto per tutti i tipi di carico di EduBeam, quindi basta un elemento per asta e non c’è una mesh da infittire. Aggiungi nodi solo dove ti servono un vincolo, una cerniera, un cambio di sezione, un carico nodale o uno spostamento da leggere. Vedi [Precisione e accuratezza](/it/essentials/results#precision-and-accuracy).
+Nell’analisi statica lineare l’elemento trave è esatto per tutti i tipi di carico di EduBeam, quindi basta un elemento per asta e non c’è una mesh da infittire. Aggiungi nodi solo dove ti servono un vincolo, una cerniera, un cambio di sezione, un carico nodale o uno spostamento da leggere. Vedi [Precisione e accuratezza](/it/essentials/results#precision-and-accuracy). L’[analisi modale](/it/essentials/modal-analysis#divide-members) è l’eccezione: per una massa distribuita lungo un’asta, più elementi descrivono meglio i modi superiori.
 
 ### Come calcola EduBeam i risultati? {#how-does-edubeam-compute-the-results}
 

@@ -39,13 +39,13 @@ show: [nodeLabels, dimensions]
 | --- | --- |
 | `members` | 부재. 힌지는 작은 원으로 표시 |
 | `supports` | 지점마다 기호 하나. 경사 지점은 기호를 돌려서 표시 |
-| `loads` | 절점하중과 부재하중, 온도하중, 지점 침하와 그 값 |
+| `loads` | 절점하중과 부재하중, 온도하중, 지점 침하와 그 값. 그리고 질량: 절점에는 원, 부재를 따라서는 한 줄의 점 |
 | `reactions` | 반력. 화살표와 곡선 화살표에 값을 붙여 표시. `reactionLabels: 'names'`이면 연습 문제의 [미지수 이름](#reactions-as-unknowns)으로 표시 |
 | `nodes` | 모든 절점을 작은 원으로 표시 |
 | `nodeLabels` | 절점 이름 |
 | `dimensions` | 연습 문제지처럼 넣는 연속 치수. 절점과 집중하중 사이의 구간은 구조물 아래에, 층 높이는 오른쪽에, 전체 치수는 그 바깥 줄에 |
 | `N`, `V`, `M` | 축력도, 전단력도, 휨모멘트도 |
-| `w` | 변형 형상 |
+| `w` | 변형 형상, 또는 진동 모드의 형상 |
 
 `layers`를 생략하면 부재, 지점, 하중, 반력에 더해, 구조물에 맞게 고른 결과 하나를 그립니다. 보와 라멘이면 `M`, 트러스면 `N`이고, 온도하중을 받아 자유롭게 늘어나는 보처럼 아무 부재도 힘을 받지 않으면 `w`입니다.
 
@@ -108,6 +108,47 @@ const all = [...new Set(stages.flat())]
 ```
 
 이 사이트의 [예제 갤러리](/ko/examples/)가 이렇게 그려져 있습니다.
+
+## 진동 모드 {#a-vibration-mode}
+
+@edubeam/fem의 `ModalSolver`는 고유진동수와 모드 형상을 구합니다. `solver` 프롭은 질량을 그리지만 모드는 그리지 않습니다. `modelFromSolver(modal, { mode })`로 모드를 [그림 모델](/ko/plot/model#a-vibration-mode)로 읽어 `model`로 넘기세요. 모드의 크기는 임의이므로 `:displacement-values="false"`로 최대 변위 값을 생략합니다.
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // 최저차 모드
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="길이 3 m 캔틸레버 위의 500 kg 질량, 1차 모드: f = 9.939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+진동수는 그림에 포함되지 않습니다. 캡션이나 제목에 쓰세요. 고유치 해석 모델을 만들고 읽는 방법은 [고유진동](/ko/solver/vibration)에 있습니다.
 
 ## 크기 {#size}
 

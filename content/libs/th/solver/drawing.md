@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 หน้าที่แสดงรูปจึงไม่ต้องคำนวณอะไร งานคำนวณทำเพียงครั้งเดียวตอน build หน้า [การฝังในหน้าเว็บ](/th/plot/embedding#ship-the-drawing-not-the-solver) แสดงฝั่งคอมโพเนนต์ และหน้า [โมเดลสำหรับวาดภาพ](/th/plot/model) อธิบายรูปแบบข้อมูล
 
+รูปร่างโหมดของ `ModalSolver` วาดจาก `modelFromSolver(modal, { mode: 0 })` พร้อมมวล: ดู [โหมดการสั่น](/th/plot/structure-plot#a-vibration-mode)
+
 ส่วนอื่นทั้งหมด ตั้งแต่สี ค่าที่แสดงเมื่อชี้เมาส์ ไปจนถึงแรงกระทำที่ลากได้ อยู่ใน [เอกสารของ @edubeam/plot](/th/plot/getting-started)

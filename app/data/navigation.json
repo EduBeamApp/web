@@ -223,6 +223,10 @@
             "link": "/de/essentials/results"
           },
           {
+            "text": "Modalanalyse",
+            "link": "/de/essentials/modal-analysis"
+          },
+          {
             "text": "Ergebnisse von Hand prüfen",
             "link": "/de/guide/verification"
           }
@@ -384,6 +388,10 @@
           {
             "text": "Resultados y diagramas",
             "link": "/es/essentials/results"
+          },
+          {
+            "text": "Análisis modal",
+            "link": "/es/essentials/modal-analysis"
           },
           {
             "text": "Comprobar resultados a mano",
@@ -549,6 +557,10 @@
             "link": "/pt/essentials/results"
           },
           {
+            "text": "Análise modal",
+            "link": "/pt/essentials/modal-analysis"
+          },
+          {
             "text": "Conferir resultados à mão",
             "link": "/pt/guide/verification"
           }
@@ -710,6 +722,10 @@
           {
             "text": "Résultats et diagrammes",
             "link": "/fr/essentials/results"
+          },
+          {
+            "text": "Analyse modale",
+            "link": "/fr/essentials/modal-analysis"
           },
           {
             "text": "Vérifier les résultats à la main",
@@ -1042,6 +1058,10 @@
             "link": "/sk/essentials/results"
           },
           {
+            "text": "Modálna analýza",
+            "link": "/sk/essentials/modal-analysis"
+          },
+          {
             "text": "Ručné overenie výsledkov",
             "link": "/sk/guide/verification"
           }
@@ -1203,6 +1223,10 @@
           {
             "text": "结果与内力图",
             "link": "/zh/essentials/results"
+          },
+          {
+            "text": "模态分析",
+            "link": "/zh/essentials/modal-analysis"
           },
           {
             "text": "手算校核结果",
@@ -1368,6 +1392,10 @@
             "link": "/hi/essentials/results"
           },
           {
+            "text": "मोडल विश्लेषण",
+            "link": "/hi/essentials/modal-analysis"
+          },
+          {
             "text": "परिणामों की हाथ से जाँच",
             "link": "/hi/guide/verification"
           }
@@ -1529,6 +1557,10 @@
           {
             "text": "Wyniki i wykresy",
             "link": "/pl/essentials/results"
+          },
+          {
+            "text": "Analiza modalna",
+            "link": "/pl/essentials/modal-analysis"
           },
           {
             "text": "Sprawdzanie wyników ręcznie",
@@ -1694,6 +1726,10 @@
             "link": "/hu/essentials/results"
           },
           {
+            "text": "Modális analízis",
+            "link": "/hu/essentials/modal-analysis"
+          },
+          {
             "text": "Eredmények ellenőrzése kézi számítással",
             "link": "/hu/guide/verification"
           }
@@ -1855,6 +1891,10 @@
           {
             "text": "Rezultate și diagrame de eforturi",
             "link": "/ro/essentials/results"
+          },
+          {
+            "text": "Analiză modală",
+            "link": "/ro/essentials/modal-analysis"
           },
           {
             "text": "Verificarea rezultatelor prin calcul manual",
@@ -2020,6 +2060,10 @@
             "link": "/el/essentials/results"
           },
           {
+            "text": "Ιδιομορφική ανάλυση",
+            "link": "/el/essentials/modal-analysis"
+          },
+          {
             "text": "Έλεγχος αποτελεσμάτων με το χέρι",
             "link": "/el/guide/verification"
           }
@@ -2181,6 +2225,10 @@
           {
             "text": "Результати та епюри",
             "link": "/uk/essentials/results"
+          },
+          {
+            "text": "Модальний розрахунок",
+            "link": "/uk/essentials/modal-analysis"
           },
           {
             "text": "Перевірка результатів вручну",
@@ -2346,6 +2394,10 @@
             "link": "/ru/essentials/results"
           },
           {
+            "text": "Модальный анализ",
+            "link": "/ru/essentials/modal-analysis"
+          },
+          {
             "text": "Проверка результатов вручную",
             "link": "/ru/guide/verification"
           }
@@ -2507,6 +2559,10 @@
           {
             "text": "ผลลัพธ์และแผนภาพ",
             "link": "/th/essentials/results"
+          },
+          {
+            "text": "การวิเคราะห์โหมด",
+            "link": "/th/essentials/modal-analysis"
           },
           {
             "text": "ตรวจสอบผลลัพธ์ด้วยการคำนวณมือ",
@@ -2672,6 +2728,10 @@
             "link": "/tr/essentials/results"
           },
           {
+            "text": "Modal analiz",
+            "link": "/tr/essentials/modal-analysis"
+          },
+          {
             "text": "Sonuçların elle kontrolü",
             "link": "/tr/guide/verification"
           }
@@ -2833,6 +2893,10 @@
           {
             "text": "Kết quả và biểu đồ",
             "link": "/vi/essentials/results"
+          },
+          {
+            "text": "Phân tích dao động riêng",
+            "link": "/vi/essentials/modal-analysis"
           },
           {
             "text": "Kiểm tra kết quả bằng tính tay",
@@ -2998,6 +3062,10 @@
             "link": "/it/essentials/results"
           },
           {
+            "text": "Analisi modale",
+            "link": "/it/essentials/modal-analysis"
+          },
+          {
             "text": "Verificare i risultati a mano",
             "link": "/it/guide/verification"
           }
@@ -3159,6 +3227,10 @@
           {
             "text": "Hasil & diagram",
             "link": "/id/essentials/results"
+          },
+          {
+            "text": "Analisis modal",
+            "link": "/id/essentials/modal-analysis"
           },
           {
             "text": "Memeriksa hasil secara manual",
@@ -3324,6 +3396,10 @@
             "link": "/ja/essentials/results"
           },
           {
+            "text": "固有値解析",
+            "link": "/ja/essentials/modal-analysis"
+          },
+          {
             "text": "手計算による結果の確認",
             "link": "/ja/guide/verification"
           }
@@ -3485,6 +3561,10 @@
           {
             "text": "결과 및 다이어그램",
             "link": "/ko/essentials/results"
+          },
+          {
+            "text": "고유치 해석",
+            "link": "/ko/essentials/modal-analysis"
           },
           {
             "text": "손 계산으로 결과 검증",

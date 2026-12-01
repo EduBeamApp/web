@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Variație de temperatură",
         "blurb": "Grindă simplu rezemată de 8 m cu variație de temperatură uniformă și neuniformă."
+      },
+      "massOnCantilever": {
+        "title": "Masă pe o consolă",
+        "blurb": "O masă de 500 kg pe o consolă ușoară de 3 m: un mod transversal de verificat de mână, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Cadru cu două niveluri",
+        "blurb": "Planșee rigide de 4 t pe stâlpi flexibili: în modul 1 nivelurile oscilează împreună, în modul 2 în opoziție."
+      },
+      "beamOwnMass": {
+        "title": "Grindă cu masă proprie",
+        "blurb": "Grindă simplu rezemată de 6 m cu 50 kg/m: modurile ei sunt semiunde sinusoidale, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Unități SI sau americane, axa z în jos sau axa y în sus, ca în manuale."
         }
       }
+    },
+    "modal": {
+      "title": "Frecvențe proprii și forme proprii de vibrație",
+      "lede": "Comută analiza de pe Static liniar pe Modală, iar același model îți dă frecvențele proprii și formele proprii de vibrație. În locul încărcărilor îi dai mase.",
+      "items": {
+        "masses": {
+          "title": "Mase introduse ca încărcările",
+          "body": "O masă nodală în kg într-un nod, o masă pe element în kg/m în lungul unui element, introduse cu instrumentul de încărcare sau din meniul unui nod ori al unui element. Densitatea materialului nu se folosește, așa că tu decizi ce are masă."
+        },
+        "modes": {
+          "title": "Treci prin moduri",
+          "body": "Bara modurilor dă pentru fiecare mod frecvența f, perioada T și pulsația proprie ω. Treci prin moduri, de la cel mai jos, și animă-l pe cel afișat."
+        },
+        "results": {
+          "title": "În tabele și în raport",
+          "body": "Fila Rezultate enumeră toate modurile și forma fiecăruia în noduri. Raportul tipărește modelul cu masele lui și până la șase moduri."
+        }
+      },
+      "link": "Cum funcționează analiza modală",
+      "examplesLink": "Trei exemple de vibrații",
+      "modeOf": "Modul {n} din {count}",
+      "prevMode": "Modul anterior",
+      "nextMode": "Modul următor",
+      "caption": "Cadrul cu două niveluri din aplicație, calculat pe această pagină: planșee de 4 t pe stâlpi flexibili."
     },
     "heritage": {
       "title": "Open source, cu rădăcini în sala de curs",

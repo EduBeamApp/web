@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Rugalmassági modulus, $E$ | Pa | mindig |
 | `g` | Nyírási rugalmassági modulus, $G$ | Pa | mindig, hacsak `k` nem óriási (nyírási alakváltozás nélkül) |
 | `alpha` | Hőtágulási együttható, $\alpha$ | 1/K | hőmérsékleti terhekhez |
-| `d` | Sűrűség, $\rho$ | kg/m³ | statikai számításhoz nem kell |
+| `d` | Sűrűség, $\rho$ | kg/m³ | semmihez: még a [`ModalSolver`](/hu/solver/vibration#masses) sem olvassa |
 
 A kihagyott paraméter értéke **1**, nem valamilyen szokásos érték, és erre semmi sem figyelmeztet. Ha az Első lépések tartójánál elfelejted a `g`-t, a lehajlása 22 700 km lesz.
 

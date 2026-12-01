@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Peint le fond de la couleur `paper` ; `false` le laisse transparent |
 | `title` | aucun | Écrit comme `<title>` du SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | aucun | Couches, styles d’étiquettes et styles d’étiquettes de réaction dont la place est réservée en plus de ceux qui sont dessinés, pour que les fichiers d’une figure progressive se superposent : [Une figure progressive dans Beamer](/fr/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | comme `StructurePlot` | Le même sens que les props du composant |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | comme `StructurePlot` | Le même sens que les props du composant |
 
 `PRINT_COLORS` correspond aux couleurs de l’application EduBeam sur fond blanc : encre `#16182b`, effort normal `#2222ff`, effort tranchant `#00af00`, moment fléchissant `#ff2222`, charges `#ff8700`, réactions `#a020f0`. Chaque étiquette est écrite deux fois, avec un halo de la couleur du fond sous le texte, car tous les programmes SVG ne comprennent pas `paint-order` ; un indice, comme dans les noms de réaction *A<sub>x</sub>*, est un `tspan` aux valeurs numériques simples que Word et Inkscape savent lire. Sans `reserve`, un fichier est ajusté aux couches qu’il dessine.
 
@@ -51,12 +51,12 @@ Pour utiliser le fichier :
 
 La page [Exercices et examens](/fr/plot/exercises#figures-for-latex-and-word) écrit un fichier pour l’énoncé et le corrigé de chaque étudiant.
 
-## À partir d’un solveur {#a-standalone-svg-file}
+## À partir d’un solveur {#from-a-solver}
 
 | Export | Signature | Rôle |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Transforme un solveur en [modèle de dessin](/fr/plot/model) simple ; les résultats seulement pour un cas de charge calculé |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, un indice dans `solver.loadCases` |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }` : un indice dans `solver.loadCases` et, pour un `ModalSolver` calculé, un indice dans `solver.modes`, dont les résultats portent alors la déformée : [Un mode de vibration](/fr/plot/model#a-vibration-mode) |
 
 ## Polynômes par morceaux {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Types : `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSe
 | `formatNumber` | `(value, format?) => string` | Le nombre avec un vrai signe moins, jamais −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"` : une valeur SI dans une unité, avec une espace fine insécable |
 
-Une `Unit` est `{ symbol, scale }`, avec valeur affichée = valeur SI × `scale`. `Units` en contient une pour chaque `UnitKind` : `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` et `temperature`.
+Une `Unit` est `{ symbol, scale }`, avec valeur affichée = valeur SI × `scale`. `Units` en contient une pour chaque `UnitKind` : `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature` et, depuis la 0.4.0, `mass` et `massPerLength`, kg et kg/m dans `KN_UNITS` comme dans `SI_UNITS`. Un objet `Units` que vous écrivez en entier doit aussi contenir les deux unités de masse ; `resolveUnits` les complète.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

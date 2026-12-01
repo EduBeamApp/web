@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Così la pagina che mostra la figura non risolve nulla: il calcolo si fa una volta sola, durante la build. [Integrazione](/it/plot/embedding#ship-the-drawing-not-the-solver) mostra il lato del componente, e [Modello di disegno](/it/plot/model) il formato dei dati.
 
+La forma di un modo di un `ModalSolver` si disegna da `modelFromSolver(modal, { mode: 0 })`, con le masse: vedi [Un modo di vibrare](/it/plot/structure-plot#a-vibration-mode).
+
 Tutto il resto, dai colori ai valori mostrati al passaggio del mouse fino ai carichi trascinabili, è nella [documentazione di @edubeam/plot](/it/plot/getting-started).

@@ -39,13 +39,13 @@ Obrázok sa skladá z vrstiev, ktoré sa kreslia v pevnom poradí bez ohľadu na
 | --- | --- |
 | `members` | prvky, kĺby ako malé krúžky |
 | `supports` | značku každej podpery, pri šikmých pootočenú |
-| `loads` | uzlové a prvkové zaťaženia, zmeny teploty a poklesy podpier, s ich hodnotami |
+| `loads` | uzlové a prvkové zaťaženia, zmeny teploty a poklesy podpier, s ich hodnotami; a hmoty, gulička v uzle a rad bodiek po prvku |
 | `reactions` | reakcie ako šípky a oblúkové šípky s hodnotami; alebo s `reactionLabels: 'names'` ako [pomenované neznáme](#reactions-as-unknowns) v zadaní príkladu |
 | `nodes` | každý uzol ako malý krúžok |
 | `nodeLabels` | popisy uzlov |
 | `dimensions` | reťazové kóty, ako ich uvádza zadanie príkladu: všetky úseky medzi uzlami a osamelými silami pod konštrukciou, všetky podlažia vpravo od nej a celkový rozmer na druhom riadku |
 | `N`, `V`, `M` | priebehy normálovej sily, priečnej sily a ohybového momentu |
-| `w` | deformovaný tvar |
+| `w` | deformovaný tvar alebo vlastný tvar kmitania |
 
 Ak `layers` vynecháte, obrázok nakreslí prvky, podpery, zaťaženie a reakcie a k tomu jeden výsledok zvolený podľa konštrukcie: `M` pre nosníky a rámy, `N` pre priehradovú konštrukciu a `w`, keď žiadny prvok neprenáša silu, ako pri nosníku, ktorý sa pri zmene teploty môže voľne predĺžiť.
 
@@ -108,6 +108,47 @@ Názvy nepotrebujú výsledky, takže ako zadanie môžete nakresliť aj model, 
 ```
 
 Takto je vykreslená [galéria príkladov](/sk/examples/) na tomto webe.
+
+## Vlastný tvar kmitania {#a-vibration-mode}
+
+`ModalSolver` z @edubeam/fem dáva vlastné frekvencie a vlastné tvary. Prop `solver` vykreslí jeho hmoty, ale nie vlastný tvar: ten preveďte na [model na vykreslenie](/sk/plot/model#a-vibration-mode) pomocou `modelFromSolver(modal, { mode })` a odovzdajte ho ako `model`. Veľkosť vlastného tvaru je ľubovoľná, takže jeho najväčšie posunutie vynechajte pomocou `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // najnižší vlastný tvar
+const f = modal.modes[0].frequency // 9,939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="Hmota 500 kg na konzole dĺžky 3 m, jej 1. vlastný tvar: f = 9,939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+Frekvencia nie je súčasťou obrázka: napíšte ju do popisu alebo do nadpisu. Modely na kmitanie zostavuje a odčítava stránka [Vlastné kmitanie](/sk/solver/vibration).
 
 ## Veľkosť {#size}
 

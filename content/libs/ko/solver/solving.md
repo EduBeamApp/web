@@ -77,6 +77,6 @@ Error: Linear system cannot be solved since matrix is singular
 
 구조역학 과목의 연습 문제, 라멘, 트러스는 모두 넉넉히 풀 수 있습니다. 부재가 수천 개인 모델을 위한 솔버는 아닙니다.
 
-## 다른 해석은 지원하지 않음 {#no-other-analyses}
+## 다른 해석 {#other-analyses}
 
-이 버전은 선형 정적 해석만 풉니다. 소스 코드에는 고유진동수를 구하는 고유치 솔버가 있지만, 배포되는 패키지에는 포함되어 있지 않습니다. `EigenValueDynamicSolver`는 `@edubeam/fem`에서 가져올 수 없습니다.
+0.4.0은 선형 정적 해석 외에 `ModalSolver`로 고유진동수와 모드 형상을 구합니다. [고유진동](/ko/solver/vibration)을 참고하세요. 좌굴 해석, 2차 해석, 시간이력 해석은 없습니다. 예전 소스에 있던, 한 번도 내보내지 않은 `EigenValueDynamicSolver`는 `LoadCase`, `Node`, `Beam2D`에 남아 있던 흔적과 함께 삭제되었습니다.

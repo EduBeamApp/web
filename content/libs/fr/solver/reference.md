@@ -1,6 +1,6 @@
 ---
 title: Référence de l’API
-description: "Chaque classe, méthode et argument de @edubeam/fem 0.3, avec les unités, les valeurs par défaut et la forme de ce que chacun renvoie."
+description: "Chaque classe, méthode et argument de @edubeam/fem 0.4, avec les unités, les valeurs par défaut et la forme de ce que chacun renvoie."
 order: 16
 group: Référence
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # Référence de l’API {#api-reference}
 
-Ce qu’exporte `@edubeam/fem` 0.3, regroupé par usage. Les unités sont partout celles du SI : m, N, N·m, N/m, Pa, K et rad. Les étiquettes (`LabelType`) sont de type `string | number` et stockées comme chaînes. Les méthodes absentes de cette page sont internes : elles ne sont publiques en TypeScript que parce que les classes du solveur les appellent entre elles.
+Ce qu’exporte `@edubeam/fem` 0.4, regroupé par usage. Les unités sont partout celles du SI : m, N, N·m, N/m, Pa, K, rad, kg, kg/m et Hz. Les étiquettes (`LabelType`) sont de type `string | number` et stockées comme chaînes. Les méthodes absentes de cette page sont internes : elles ne sont publiques en TypeScript que parce que les classes du solveur les appellent entre elles.
 
 ## Exports {#exports}
 
 | Export | Nature | Section |
 | --- | --- | --- |
-| `LinearStaticSolver` | classe | [Calculs](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | classes | [Calculs](#analyses) |
 | `Solver` | classe abstraite | [Calculs](#analyses) |
 | `Domain` | classe | [Domain](#domain) |
 | `Node` | classe | [Node](#node) |
@@ -22,6 +22,8 @@ Ce qu’exporte `@edubeam/fem` 0.3, regroupé par usage. Les unités sont partou
 | `Material`, `CrossSection` | classes | [Matériaux et sections](#materials-and-sections) |
 | `LoadCase` | classe | [Charges](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | classes | [Charges](#loads) |
+| `NodalMass`, `BeamMass` | classes | [Masses](#masses) |
+| `Mode` | type | [`ModalSolver`](#modalsolver) |
 | `DofID` | enum | [DofID](#dofid) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | types | |
 
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | `Matrix` mathjs | La matrice de rigidité globale assemblée, après un calcul |
 | `getNodeDofIDs(label)` | `number[]` | Les DDL d’un nœud, après un calcul |
 
-`EigenValueDynamicSolver` existe dans le code source, mais n’est pas exporté.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Fréquences propres et déformées modales, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, à partir des masses de `loadCases[0]` : [Vibrations propres](/fr/solver/vibration). Ses `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` et `getNodeDofIDs` sont ceux de `LinearStaticSolver` ; appuis, rotules et renumérotation fonctionnent de la même façon.
+
+| Membre | Type | Description |
+| --- | --- | --- |
+| `solve()` | `void` | Numérote les équations si nécessaire, assemble la rigidité et la masse, condense les DDL sans masse et détermine tous les modes. Lève une `RangeError` pour un mécanisme qui ne porte aucune masse. |
+| `modes` | `Mode[]` | Du plus bas au plus haut, un par DDL libre avec masse ; `[]` sans masses ou avant un calcul |
+
+| `Mode` | Unité | Description |
+| --- | --- | --- |
+| `omega` | rad/s | Pulsation propre $\omega$ ; 0 pour un mécanisme |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$ ; `Infinity` pour un mécanisme |
+| `shape` | `number[]` | Une valeur par numéro d’équation, comme `lc.r`, 0 aux DDL bloqués ; normée pour que $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$, sa plus grande composante positive |
+
+Les vestiges de l’ancien calcul aux valeurs propres, jamais exportés ou jamais fonctionnels, ont été supprimés dans la 0.4.0 : `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` et `eigenVectors`, `Node.getEigenValueUnknowns`, les méthodes `…EigenMode` de `Beam2D` et `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Créer un objet avec une étiquette déjà utilisée remplace l’ancien.
 | `updateLcs({ locx, locy }?)` | `void` | Tourne les axes du nœud : `locx` son axe x en composantes globales, `locy` `[0, 1, 0]`. Sans argument, remet les axes d’origine. |
 | `hasLcs()` | `boolean` | Indique si les axes sont tournés |
 | `getUnknowns(lc, dofs)` | `Matrix`, ou un `number` pour un seul DDL | Déplacements (m) et rotations (rad), dans les axes du nœud |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Les déplacements et rotations d’un [mode](#modalsolver) au nœud, dans ses axes |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Réactions sur les DDL bloqués, dans l’ordre de `bcs` : N, N·m. `values` est une `Matrix` mathjs s’il y en a plusieurs, un tableau à un élément s’il n’y en a qu’une, `[]` pour un nœud libre. Avec `global` à `true` sur un nœud tourné : les trois DDL en axes globaux, `dofs` `[0, 2, 4]`, `values` un tableau avec 0 là où rien n’est bloqué. [Comment les lire](/fr/solver/results#reactions). |
 
 ## Éléments {#elements}
@@ -97,6 +120,8 @@ Une poutre de Timoshenko à deux nœuds dans le plan x–z, avec trois DDL par n
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer` : matrice de rigidité locale 6 × 6, rotules éliminées par condensation |
 | `computeStiffness()` | `Matrix` | Matrice de rigidité globale 6 × 6 |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | La déformée d’un [mode](#modalsolver) en n + 1 points, x et z globaux |
+| `computeMassMatrix(mu)` | `Matrix` | Matrice de masse cohérente 6 × 6 dans les axes globaux pour `mu` kg/m, rotules condensées |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 Au droit d’une charge ponctuelle, les méthodes `…At` renvoient la valeur juste après celle-ci. `Element` est la classe de base abstraite de `Beam2D` ; c’est le type qu’utilisent `domain.elements` et `getElement`.
@@ -108,7 +133,7 @@ Au droit d’une charge ponctuelle, les méthodes `…At` renvoient la valeur ju
 | `e` | Pa | 1 | la rigidité |
 | `g` | Pa | 1 | la rigidité à l’effort tranchant |
 | `alpha` | 1/K | 1 | les charges thermiques |
-| `d` | kg/m³ | 1 | rien en statique |
+| `d` | kg/m³ | 1 | rien, pas même les masses |
 
 | `CrossSectionParameters` | Unité | Par défaut | Sert à |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Pour les charges sur barre, `lcs` à `true` signifie axes locaux (x le long de l
 | `elementLoadList` | `BeamElementLoad[]` | Charges sur barre et charges thermiques |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | `true` après un calcul réussi |
+| `nodalMassList` | `NodalMass[]` | [Masses](#masses) sur les nœuds |
+| `elementMassList` | `BeamMass[]` | [Masses](#masses) le long des barres |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Les charges d’une barre |
 
 Les objets de charge conservent leurs valeurs dans des propriétés publiques, que vous pouvez modifier avant de relancer le calcul : `values` (et `lcs`) pour `NodalLoad`, `BeamElementUniformEdgeLoad`, `BeamConcentratedLoad` et `BeamTemperatureLoad` ; `startValues` et `endValues` pour `BeamElementTrapezoidalEdgeLoad` ; `prescribedValues` pour `PrescribedDisplacement`. Chacun a une propriété `target`, l’étiquette de l’objet sur lequel il agit.
+
+### Masses {#masses}
+
+Seul `ModalSolver` les lit ; `LinearStaticSolver` les ignore.
+
+| Méthode | Renvoie | Valeurs |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, la même selon x et z ; pas d’inertie de rotation |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, sur toute la barre, avec une matrice de masse cohérente |
+
+Les deux conservent `target`, l’étiquette, et `mass`, que vous pouvez modifier avant de relancer le calcul.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ Les résultats se lisent sur un `Beam2D` (efforts internes, flèches, efforts d�
 | Déformée, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Efforts d’extrémité, N et N·m | `beam.computeEndForces(lc)` |
 | Une figure de l’ensemble | `StructurePlot` ou `structureSvg` de [@edubeam/plot](/fr/solver/drawing) |
+| Un mode, après `ModalSolver.solve()` | `modal.modes[i]`, puis `node.getModeDisplacements(mode, dofs)` et `beam.computeGlobalModeShape(mode, n)` |

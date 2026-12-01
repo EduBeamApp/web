@@ -1,5 +1,5 @@
 ---
-description: "Metode kekakuan langsung seperti dijalankan EduBeam, dihitung manual pada balok jepit–rol: penomoran DOF, perakitan, tumpuan, reaksi, dan hasil batang."
+description: "Metode kekakuan langsung seperti dijalankan EduBeam, dihitung manual pada balok jepit–rol: penomoran DOF, perakitan, tumpuan, reaksi, dan hasil batang, serta analisis modal untuk frekuensi alami."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Struktur yang dapat bergerak tanpa berdeformasi memiliki matriks kekakuan singul
 3. **Setelah menghitung**, perpindahan atau rotasi yang lebih besar daripada $10^6$ m atau rad berarti matriksnya singular, hanya tersamarkan oleh galat pembulatan. EduBeam menyebutkan joint dan arah yang bergerak: *Struktur tidak stabil: … bergerak praktis tanpa hambatan.* Material atau penampang yang dimasukkan sebagai nol, atau dalam satuan yang salah, juga berujung pada kasus ini.
 
 Rotasi yang tidak terhubung ke apa pun, di joint tempat semua batang bersendi, bukanlah mekanisme: solver membiarkannya nol. Halaman [Pemecahan masalah](/id/reference/troubleshooting#no-results-are-drawn) menjelaskan setiap pesan dan cara mengatasinya.
+
+## Getaran alami {#modal-analysis}
+
+[Analisis modal](/id/essentials/modal-analysis) memakai penomoran yang sama, matriks kekakuan elemen yang sama, dan pembagian yang sama antara DOF bebas dan DOF yang ditahan. Sebagai pengganti vektor beban, ia merakit **matriks massa** $\mathbf{M}$, dan sebagai pengganti sistem persamaan, ia menyelesaikan masalah nilai eigen. Struktur bebas tanpa redaman yang bergerak sebagai $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ memenuhi $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, yaitu
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Setiap solusi adalah sebuah mode: frekuensi sudutnya $\omega$, frekuensinya $f = \omega/2\pi$, periodenya $T = 1/f$, dan bentuknya $\mathbf{x}$. Tumpuan menahan DOF-nya pada nol, sehingga hanya blok bebas yang ikut serta; beban sama sekali tidak berperan.
+
+**Matriks massa.** Massa nodal $m$ menambahkan $m$ pada diagonal di $u$ dan $w$ joint tersebut, dan tidak menambahkan apa pun di $\varphi$: massa titik tidak memiliki inersia rotasi. Massa elemen $\mu$ [kg/m] menambahkan matriks massa **konsisten** elemen tersebut, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, yang disusun dari fungsi bentuk $\mathbf{N}$ yang sama dengan lendutan dan diubah ke sumbu global seperti kekakuan. Untuk batang langsing, bagian lenturnya adalah bentuk klasik
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+untuk $(w_1, \varphi_1, w_2, \varphi_2)$, dengan tanda sesuai [sumbu z ke bawah dan rotasi berlawanan arah jarum jam](/id/elements/beam#local-stiffness-matrix) EduBeam, dan bagian aksialnya $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ untuk $(u_1, u_2)$. Ujung bersendi dikondensasi seperti pada kekakuan. Berbeda dengan kekakuan, matriks ini tidak eksak: bentuk kubik menggambarkan mode terendah batang dengan baik, tetapi mode yang lebih tinggi, dengan gelombang yang lebih pendek daripada batangnya, makin kurang baik. Karena itulah analisis modal, berbeda dengan analisis statis, menjadi lebih akurat jika batang [dibagi menjadi beberapa elemen](/id/essentials/modal-analysis#divide-members).
+
+**DOF tanpa massa.** DOF yang tidak bermassa, misalnya rotasi di bawah massa titik, tidak memiliki inersia: setiap saat ia menempati posisi yang diberikan oleh kekakuannya. Jika DOF bebas dibagi menjadi DOF bermassa, $m$, dan DOF tanpa massa, $s$, baris-baris DOF tanpa massa menyatakan $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. DOF itu dikondensasi keluar, seperti sendi ujung:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Jadi, jumlah mode sama dengan jumlah DOF bermassa. Untuk [massa pada kantilever](/id/essentials/modal-analysis#check-by-hand), kondensasi rotasi ujung dari blok ujung balok menyisakan $3EI/L^3$ untuk lendutan ujung, dan satu-satunya mode lentur adalah $\omega^2 = 3EI/(mL^3)$.
+
+**Penyelesaian.** $\mathbf{M}_{mm}$ simetris dan definit positif, sehingga faktor Cholesky-nya $\mathbf{L}$ mengubah persoalan menjadi persoalan simetris biasa, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ dengan $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, yang semua nilai eigennya dicari sekaligus dengan reduksi Householder dan iterasi QL. Mode diurutkan dari yang terendah, dan setiap bentuk diskalakan sehingga $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; besarnya tidak memiliki arti lain. Mekanisme yang memikul massa menghasilkan $\omega = 0$, sebuah mode pada 0 Hz. Mekanisme tanpa massa membuat $\mathbf{K}_{ss}$ singular dan dilaporkan sebagai galat.
 
 ## Jalankan solver sendiri {#library}
 

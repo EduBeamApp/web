@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Mô đun đàn hồi $E$ | Pa | luôn cần |
 | `g` | Mô đun trượt $G$ | Pa | luôn cần, trừ khi `k` rất lớn (không có biến dạng trượt) |
 | `alpha` | Hệ số dãn dài do nhiệt $\alpha$ | 1/K | tải nhiệt độ |
-| `d` | Khối lượng riêng $\rho$ | kg/m³ | không dùng trong phân tích tĩnh |
+| `d` | Khối lượng riêng $\rho$ | kg/m³ | không dùng: kể cả [`ModalSolver`](/vi/solver/vibration#masses) cũng không đọc nó |
 
 Tham số bạn bỏ qua sẽ nhận giá trị **1**, không phải một giá trị điển hình, và không có cảnh báo nào. Nếu quên `g` ở dầm của trang Bắt đầu, độ võng sẽ lên tới 22 700 km.
 

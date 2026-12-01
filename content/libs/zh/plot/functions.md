@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | 用 `paper` 颜色填充背景；`false` 时背景透明 |
 | `title` | none | 写作 SVG 的 `<title>` |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | 除所绘内容外还要预留位置的图层、标注方式和支反力标注方式，使逐步呈现的各个文件彼此对齐：见[在 Beamer 中逐步呈现](/zh/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | 含义与组件的同名属性相同 |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | 含义与组件的同名属性相同 |
 
 `PRINT_COLORS` 是 EduBeam 应用在白底上的配色：墨色 `#16182b`，轴力 `#2222ff`，剪力 `#00af00`，弯矩 `#ff2222`，荷载 `#ff8700`，支反力 `#a020f0`。每个标注都写两遍，文字下面垫一层背景色的衬底，因为并不是所有 SVG 程序都支持 `paint-order`；下标（如支反力名称 *A<sub>x</sub>* 中的下标）是一个只含普通数值的 `tspan`，Word 和 Inkscape 都能读取。不设 `reserve` 时，文件按所画的图层确定大小。
 
@@ -51,12 +51,12 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [习题与测验](/zh/plot/exercises#figures-for-latex-and-word)为每名学生的题目和参考答案各写出一个文件。
 
-## 从求解器读取 {#a-standalone-svg-file}
+## 从求解器读取 {#from-a-solver}
 
 | 导出 | 签名 | 作用 |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | 把求解器读成纯数据的[绘图模型](/zh/plot/model)；只有已求解的荷载工况才包含结果 |
-| `FromSolverOptions` | type | `{ loadCase?: number }`，`solver.loadCases` 中的索引 |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`：`solver.loadCases` 中的索引；对已求解的 `ModalSolver`，还有 `solver.modes` 中的索引，结果中携带的就是该振型：[振型](/zh/plot/model#a-vibration-mode) |
 
 ## 分段多项式 {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `formatNumber` | `(value, format?) => string` | 带真正负号的数字，绝不出现 −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`：把国际单位制数值换算到某一单位，数值与单位之间用窄不换行空格 |
 
-`Unit` 为 `{ symbol, scale }`，显示值 = 国际单位制数值 × `scale`。`Units` 为每种 `UnitKind` 各含一个单位：`force`、`moment`、`distributed`、`length`、`displacement`、`rotation` 和 `temperature`。
+`Unit` 为 `{ symbol, scale }`，显示值 = 国际单位制数值 × `scale`。`Units` 为每种 `UnitKind` 各含一个单位：`force`、`moment`、`distributed`、`length`、`displacement`、`rotation`、`temperature`，以及从 0.4.0 版起的 `mass` 和 `massPerLength`，在 `KN_UNITS` 和 `SI_UNITS` 中都是 kg 和 kg/m。完整手写的 `Units` 对象也需要这两个质量单位；`resolveUnits` 会自动补上。
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

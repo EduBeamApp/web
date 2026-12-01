@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 La page qui affiche la figure ne calcule alors plus rien : le travail est fait une fois pour toutes, au build. La page [Intégration](/fr/plot/embedding#ship-the-drawing-not-the-solver) montre le côté composant, et la page [Modèle de dessin](/fr/plot/model) décrit le format.
 
+La déformée modale d’un `ModalSolver` se dessine à partir de `modelFromSolver(modal, { mode: 0 })`, avec les masses : voir [Un mode de vibration](/fr/plot/structure-plot#a-vibration-mode).
+
 Tout le reste, des couleurs aux valeurs affichées au survol et aux charges déplaçables, se trouve dans la [documentation de @edubeam/plot](/fr/plot/getting-started).

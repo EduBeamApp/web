@@ -1,5 +1,5 @@
 ---
-description: "Șase grinzi, cadre și grinzi cu zăbrele calculate, care se deschid în EduBeam dintr-un clic, fiecare cu exerciții, cu ce trebuie urmărit și cu răspunsuri pentru verificarea calculului manual."
+description: "Nouă grinzi, cadre și grinzi cu zăbrele calculate, șase statice și trei care vibrează, care se deschid în EduBeam dintr-un clic, fiecare cu exerciții, cu ce trebuie urmărit și cu răspunsuri pentru verificarea calculului manual."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Fiecare card de mai jos este un model calculat live. Dă clic pe unul ca să-l d
 
 Aceleași modele se găsesc în aplicație la **☰ → Exemple**, iar linkul [run.edubeam.app/?panel=examples&lang=ro](https://run.edubeam.app/?panel=examples&lang=ro){target="_blank"} deschide direct această galerie.
 
-::callout{type="info" title="Aceeași bară în toate cele șase exemple"}
-Toate exemplele folosesc aceeași bară de oțel: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (deci $EI = 17\,548$ kNm²), o arie de $1\ \text{m}^2$ și o rigiditate la forfecare atât de mare încât deformațiile axiale și cele din forfecare sunt neglijabile. De aceea, formulele din manual pentru grinzi zvelte coincid cu aplicația la fiecare cifră afișată. Înălțimea secțiunii este de $1$ m, ceea ce contează doar pentru variația de temperatură.
+::callout{type="info" title="Aceeași bară în toate exemplele"}
+Toate exemplele folosesc aceeași bară de oțel: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (deci $EI = 17\,548$ kNm²), o arie de $1\ \text{m}^2$ și o rigiditate la forfecare atât de mare încât deformațiile axiale și cele din forfecare sunt neglijabile. De aceea, formulele din manual pentru grinzi zvelte coincid cu aplicația la fiecare cifră afișată. Înălțimea secțiunii este de $1$ m, ceea ce contează doar pentru variația de temperatură. Doar planșeele cadrului cu două niveluri sunt de o sută de ori mai rigide la încovoiere, iar exemplele de vibrații își primesc masa numai din masele puse pe ele: densitatea materialului nu se folosește.
 ::
 
 ## Exerciții propuse {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - O grindă static determinată se poate dilata și curba liber, deci nu apar eforturi. B alunecă spre exterior cu $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. Fața de jos, mai rece, se scurtează, deci grinda se curbează în sus cu curbura $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1{,}2 \cdot 10^{-4}$ 1/m: capetele se rotesc cu $\kappa L/2 = 0{,}48$ mrad, iar mijlocul deschiderii se ridică cu $\kappa L^2/8 = 0{,}96$ mm.
 - Cu deplasarea pe x blocată la ambele capete: $N = -EA\alpha\Delta T_c = -50\,400$ kN, compresiune. Valoarea mare provine din aria convențională de 1 m²; un IPE 200 cu 28,48 cm² ar prelua 143,5 kN.
 - Cu ambele capete încastrate: un moment constant $EI\alpha(\Delta T_b - \Delta T_t)/h = 2{,}11$ kNm pe toată grinda.
+::
+
+## Vibrații {#vibration}
+
+Ultimele trei exemple se deschid în [analiza modală](/ro/essentials/modal-analysis): în loc de încărcări au mase, iar bara modurilor de sub desen dă pentru fiecare mod frecvența $f$, perioada $T$ și pulsația proprie $\omega$. Răspunsurile lor sunt frecvențe, așa că le verifici în bara modurilor sau în fila *Rezultate*.
+
+### Masă pe o consolă {#exercise-mass-on-a-cantilever}
+
+O consolă de 3 m, încastrată în A, cu o masă de 500 kg la capătul liber B. Grinda însăși nu are masă.
+
+::model-figure{caption="Încastrată în A, 500 kg în B: primul mod"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Află rigiditatea capătului, forța care îl deplasează cu 1 m, apoi $\omega$, $f$ și $T$ ale masei care oscilează în sus și în jos. Compară-le cu modul 1.
+2. Dublează masa la 1000 kg. Cu cât se schimbă frecvența?
+3. Revino la 500 kg și fă consola lungă de 6 m: trage nodul B sau schimbă-i coordonata x în fila *Noduri*.
+
+**Urmărește** modul 2, la o frecvență mult mai mare: ce face masa acolo și ce rigiditate o ține?
+
+::callout{type="details" title="Răspunsuri"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, deci $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz și $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: o masă dublă dă $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: o lungime dublă dă $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- Modul 2 deplasează masa în lungul grinzii, unde i se opune doar rigiditatea axială $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, mult peste modul de încovoiere.
+::
+
+### Cadru cu două niveluri {#exercise-two-storey-shear-frame}
+
+Două niveluri, fiecare înalt de 3 m și lat de 5 m, pe stâlpi încastrați în A și B. Planșeele sunt de o sută de ori mai rigide la încovoiere decât stâlpii și fiecare poartă 4 t, câte 2000 kg la fiecare capăt.
+
+::model-figure{caption="Planșee de 4 t pe stâlpi flexibili: primul mod, ambele niveluri se deplasează în același sens"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Consideră planșeele rigide: fiecare nivel este atunci un resort de rigiditate $k = 2 \cdot 12EI/h^3$, cu cei doi stâlpi încastrați la ambele capete, iar fiecare planșeu o masă $m$. Scrie cele două ecuații de mișcare și află $f_1$ și $f_2$.
+2. Află formele proprii: cât se deplasează planșeul de sus pentru fiecare metru cu care se deplasează primul planșeu, în fiecare mod? Compară-le cu modurile 1 și 2.
+3. Fă planșeele la fel de flexibile ca stâlpii: în fila *Secțiuni*, dă secțiunii 2 același $I_y$ ca secțiunii 1.
+
+**Urmărește** cele două moduri: în primul ambele planșee se deplasează în același sens, în al doilea în sensuri opuse. Cele șase moduri de deasupra lor, de sute de herți, întind și comprimă stâlpii și planșeele în lungul axelor lor.
+
+::callout{type="details" title="Răspunsuri"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m și $m = 4000$ kg. Ecuațiile $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ și $m\ddot{x}_2 - kx_1 + kx_2 = 0$ dau $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, deci $f_1 = 6{,}142$ Hz și $f_2 = 16{,}08$ Hz. Aplicația dă 6,087 și 16,03 Hz, puțin mai puțin, pentru că planșeele sunt rigide, dar nu perfect rigide.
+- Planșeul de sus se deplasează de $x_2/x_1 = 1{,}618$ ori mai mult decât primul planșeu în modul 1 (aplicația 1,630) și de $-0{,}618$ ori în modul 2 (aplicația $-0{,}613$).
+- Cu planșee flexibile, capetele de sus ale stâlpilor se rotesc, iar nivelurile sunt mult mai flexibile: 3,922 Hz și 13,66 Hz. Modelul cadrului cu planșee rigide nu mai este valabil.
+::
+
+### Grindă cu masă proprie {#exercise-beam-with-its-own-mass}
+
+O grindă simplu rezemată de 6 m a cărei masă este doar masa ei proprie, 50 kg/m, distribuită pe trei elemente de 2 m.
+
+::model-figure{caption="Simplu rezemată, 50 kg/m: primul mod, o semiundă sinusoidală"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Află de mână primele trei frecvențe proprii, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Compară-le cu modurile 1–3. Ce mod descrie bine modelul și ce mod nu?
+3. Împarte fiecare element în două: clic pe el → **Împarte în două**. Ambele jumătăți își păstrează cei 50 kg/m. Compară din nou.
+
+**Urmărește** formele proprii: una, două și trei semiunde sinusoidale, cele superioare desenate cu tot mai puține elemente pe undă.
+
+::callout{type="details" title="Răspunsuri"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, deci $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz și $f_3 = 9f_1 = 232{,}6$ Hz.
+- Trei elemente: 25,87 Hz, 104,6 Hz și 258,2 Hz. Primul mod este exact în limita a 0,1 %, al doilea cu 1 % prea mare, al treilea cu 11 %: cu trei elemente pentru trei semiunde, o formă cubică pe element nu-l poate urmări.
+- Șase elemente: 25,85 Hz, 103,5 Hz și 233,6 Hz, al treilea acum în limita a 0,4 %. O masă în lungul unui element nu este exactă, spre deosebire de tot ce ține de analiza statică, așa că împărțirea barelor merită; vezi [Împarte barele pentru modurile superioare](/ro/essentials/modal-analysis#divide-members).
 ::
 
 ## Tutoriale rezolvate {#worked-tutorials}

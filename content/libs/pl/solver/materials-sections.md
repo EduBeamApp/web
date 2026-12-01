@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Moduł Younga $E$ | Pa | zawsze |
 | `g` | Moduł Kirchhoffa $G$ | Pa | zawsze, chyba że `k` jest ogromne (bez odkształcenia postaciowego) |
 | `alpha` | Współczynnik rozszerzalności termicznej $\alpha$ | 1/K | przy obciążeniu termicznym |
-| `d` | Gęstość $\rho$ | kg/m³ | nigdy w analizie statycznej |
+| `d` | Gęstość $\rho$ | kg/m³ | nigdy: nie odczytuje jej nawet [`ModalSolver`](/pl/solver/vibration#masses) |
 
 Pominięty parametr ma wartość **1**, a nie jakąś typową wartość, i nic o tym nie ostrzega. Zapomnij o `g` w belce ze strony Pierwsze kroki, a jej ugięcie wyniesie 22 700 km.
 

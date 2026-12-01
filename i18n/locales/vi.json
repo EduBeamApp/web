@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Tải nhiệt độ",
         "blurb": "Dầm đơn giản 8 m chịu tải nhiệt độ đều và không đều."
+      },
+      "massOnCantilever": {
+        "title": "Khối lượng trên dầm công xôn",
+        "blurb": "Khối lượng 500 kg trên dầm công xôn nhẹ dài 3 m: một dạng dao động ngang kiểm tra được bằng tay, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Khung hai tầng",
+        "blurb": "Sàn cứng 4 t trên cột mềm: ở dạng 1 các tầng dao động cùng chiều, ở dạng 2 ngược chiều."
+      },
+      "beamOwnMass": {
+        "title": "Dầm có khối lượng bản thân",
+        "blurb": "Dầm đơn giản 6 m có 50 kg/m: các dạng dao động là nửa sóng hình sin, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Đơn vị SI hoặc đơn vị Mỹ, trục z hướng xuống hoặc trục y hướng lên như trong giáo trình."
         }
       }
+    },
+    "modal": {
+      "title": "Tần số dao động riêng và dạng dao động",
+      "lede": "Chuyển phân tích từ Tĩnh tuyến tính sang Dao động riêng, và cùng một mô hình sẽ cho tần số dao động riêng và dạng dao động của nó. Thay cho tải trọng, bạn gán khối lượng.",
+      "items": {
+        "masses": {
+          "title": "Khối lượng đặt như tải trọng",
+          "body": "Khối lượng nút tính bằng kg đặt tại nút, khối lượng phần tử tính bằng kg/m đặt dọc theo phần tử, bằng công cụ tải trọng hoặc từ menu của nút hay phần tử. Khối lượng riêng của vật liệu không được dùng, nên bạn quyết định chỗ nào có khối lượng."
+        },
+        "modes": {
+          "title": "Xem lần lượt từng dạng",
+          "body": "Thanh dạng dao động cho tần số f, chu kỳ T và tần số vòng ω của từng dạng. Chuyển qua lại giữa các dạng, từ thấp nhất, và cho dạng đang hiển thị chuyển động."
+        },
+        "results": {
+          "title": "Trong bảng và trong báo cáo",
+          "body": "Thẻ Kết quả liệt kê mọi dạng dao động và hình dạng của chúng tại các nút. Báo cáo in mô hình cùng các khối lượng và tối đa sáu dạng dao động."
+        }
+      },
+      "link": "Phân tích dao động riêng hoạt động thế nào",
+      "examplesLink": "Ba ví dụ về dao động",
+      "modeOf": "Dạng {n} / {count}",
+      "prevMode": "Dạng trước",
+      "nextMode": "Dạng tiếp theo",
+      "caption": "Khung chịu cắt hai tầng trong ví dụ của ứng dụng, được giải ngay trên trang này: sàn 4 t trên cột mềm."
     },
     "heritage": {
       "title": "Mã nguồn mở, bắt nguồn từ giảng đường",

@@ -1,6 +1,6 @@
 ---
 title: API-referencia
-description: "Az @edubeam/fem 0.3 minden osztálya, metódusa és argumentuma, mértékegységekkel, alapértékekkel és a visszatérési értékek felépítésével."
+description: "Az @edubeam/fem 0.4 minden osztálya, metódusa és argumentuma, mértékegységekkel, alapértékekkel és a visszatérési értékek felépítésével."
 order: 16
 group: Referencia
 source: site
@@ -8,13 +8,13 @@ source: site
 
 # API-referencia {#api-reference}
 
-Amit az `@edubeam/fem` 0.3 exportál, felhasználás szerint csoportosítva. A mértékegységek mindenhol SI-egységek: m, N, N·m, N/m, Pa, K és rad. A jelölések (`LabelType`) típusa `string | number`, és szövegként tárolódnak. Az itt fel nem sorolt metódusok belsők: TypeScriptben csak azért nyilvánosak, mert a számítómag saját osztályai hívják őket.
+Amit az `@edubeam/fem` 0.4 exportál, felhasználás szerint csoportosítva. A mértékegységek mindenhol SI-egységek: m, N, N·m, N/m, Pa, K, rad, kg, kg/m és Hz. A jelölések (`LabelType`) típusa `string | number`, és szövegként tárolódnak. Az itt fel nem sorolt metódusok belsők: TypeScriptben csak azért nyilvánosak, mert a számítómag saját osztályai hívják őket.
 
 ## Exportok {#exports}
 
 | Export | Fajta | Szakasz |
 | --- | --- | --- |
-| `LinearStaticSolver` | osztály | [Számítások](#analyses) |
+| `LinearStaticSolver`, `ModalSolver` | osztályok | [Számítások](#analyses) |
 | `Solver` | absztrakt osztály | [Számítások](#analyses) |
 | `Domain` | osztály | [Domain](#domain) |
 | `Node` | osztály | [Node](#node) |
@@ -22,7 +22,9 @@ Amit az `@edubeam/fem` 0.3 exportál, felhasználás szerint csoportosítva. A m
 | `Material`, `CrossSection` | osztályok | [Anyagok és keresztmetszetek](#materials-and-sections) |
 | `LoadCase` | osztály | [Terhek](#loads) |
 | `NodalLoad`, `BeamConcentratedLoad`, `BeamElementUniformEdgeLoad`, `BeamElementTrapezoidalEdgeLoad`, `BeamTemperatureLoad`, `PrescribedDisplacement`, `Load`, `BeamElementLoad` | osztályok | [Terhek](#loads) |
+| `NodalMass`, `BeamMass` | osztályok | [Tömegek](#masses) |
 | `DofID` | felsorolás (enum) | [DofID](#dofid) |
+| `Mode` | típus | [`ModalSolver`](#modalsolver) |
 | `LabelType`, `EnumDictionary`, `MaterialParameters`, `CrossSectionParameters` | típusok | |
 
 ## Számítások {#analyses}
@@ -43,7 +45,27 @@ const solver = new LinearStaticSolver()
 | `k` | mathjs `Matrix` | Az összeállított globális merevségi mátrix, megoldás után |
 | `getNodeDofIDs(label)` | `number[]` | Egy csomópont szabadságfokai, megoldás után |
 
-Az `EigenValueDynamicSolver` létezik a forráskódban, de nincs exportálva.
+### `ModalSolver` {#modalsolver}
+
+```ts
+const modal = new ModalSolver()
+```
+
+Sajátfrekvenciák és rezgésalakok, $\mathbf{K}\mathbf{x} = \omega^2\mathbf{M}\mathbf{x}$, a `loadCases[0]` tömegeiből: [Sajátrezgés](/hu/solver/vibration). A `domain`, `loadCases`, `codeNumberGenerated`, `neq`, `pneq` és `getNodeDofIDs` ugyanaz, mint a `LinearStaticSolver` esetében; a támaszok, a csuklók és az újraszámozás ugyanúgy működnek.
+
+| Tag | Típus | Leírás |
+| --- | --- | --- |
+| `solve()` | `void` | Szükség esetén megszámozza az egyenleteket, összeállítja a merevségi és a tömegmátrixot, kondenzálja a tömeg nélküli szabadságfokokat, és meghatározza az összes rezgésalakot. Tömeget nem hordozó mechanizmusnál `RangeError` kivételt dob. |
+| `modes` | `Mode[]` | A legalacsonyabbal kezdve, tömeggel bíró szabad szabadságfokonként egy; tömegek nélkül vagy megoldás előtt `[]` |
+
+| `Mode` | Mértékegység | Leírás |
+| --- | --- | --- |
+| `omega` | rad/s | $\omega$ körfrekvencia; mechanizmusnál 0 |
+| `frequency` | Hz | $f = \omega/2\pi$ |
+| `period` | s | $T = 1/f$; mechanizmusnál `Infinity` |
+| `shape` | `number[]` | Egyenletszámonként egy érték, mint az `lc.r`, a gátolt szabadságfokokon 0; $\mathbf{x}^\mathsf{T}\mathbf{M}\mathbf{x} = 1$-re skálázva, a legnagyobb komponense pozitív |
+
+A korábbi verziók sosem exportált vagy sosem működő sajátérték-maradványai a 0.4.0-ban megszűntek: `EigenValueDynamicSolver`, `LoadCase.eigenNumbers` és `eigenVectors`, `Node.getEigenValueUnknowns`, a `Beam2D` `…EigenMode` metódusai és a `Beam2D.diagonalMassMatrix`.
 
 ## Domain {#domain}
 
@@ -70,6 +92,7 @@ Ha egy objektumot már foglalt jelöléssel hozol létre, az lecseréli a régit
 | `updateLcs({ locx, locy }?)` | `void` | Elforgatja a csomópont tengelyeit: `locx` az x tengelye globális komponensekben, `locy` `[0, 1, 0]`. Argumentum nélkül visszaállítja őket. |
 | `hasLcs()` | `boolean` | El vannak-e forgatva a tengelyek |
 | `getUnknowns(lc, dofs)` | `Matrix`, egy szabadságfoknál `number` | Elmozdulások (m) és elfordulások (rad), a csomópont tengelyeiben |
+| `getModeDisplacements(mode, dofs)` | `number[]` | Egy [rezgésalak](#modalsolver) elmozdulásai és elfordulásai a csomópontban, a csomópont tengelyeiben |
 | `getReactions(lc, global?)` | `{ dofs, values }` | Támaszerők a gátolt szabadságfokokban, a `bcs` sorrendjében: N, N·m. A `values` több támaszerőnél mathjs `Matrix`, egynél egyelemű tömb, szabad csomópontnál `[]`. Elforgatott csomópontnál `true` értékű `global` esetén: mindhárom szabadságfok globális tengelyekben, `dofs` `[0, 2, 4]`, a `values` pedig tömb, amelyben 0 áll ott, ahol nincs gátlás. [Kiolvasásuk](/hu/solver/results#reactions). |
 
 ## Elemek {#elements}
@@ -97,6 +120,8 @@ Kétcsomópontos Timoshenko-gerenda az x–z síkban, csomópontonként három s
 | `computeLocalStiffnessMtrx()` | `{ answer }` | `answer`: 6 × 6-os lokális merevségi mátrix, a csuklók kikondenzálva |
 | `computeStiffness()` | `Matrix` | 6 × 6-os globális merevségi mátrix |
 | `computeShearFactor()` | `number` | $\Phi = 12EI_y/kGAL^2$ |
+| `computeGlobalModeShape(mode, n)` | `{ u, w }` | Egy [rezgésalak](#modalsolver) alakja n + 1 pontban, globális x és z irányban |
+| `computeMassMatrix(mu)` | `Matrix` | 6 × 6-os konzisztens tömegmátrix globális tengelyekben `mu` kg/m-re, a csuklók kondenzálva |
 | `getMaterial()`, `getCS()` | `Material`, `CrossSection` | |
 
 Koncentrált erő helyén a `…At` metódusok a közvetlenül utána következő értéket adják vissza. Az `Element` a `Beam2D` absztrakt ősosztálya; a `domain.elements` és a `getElement` ezt a típust használja.
@@ -108,7 +133,7 @@ Koncentrált erő helyén a `…At` metódusok a közvetlenül utána következ�
 | `e` | Pa | 1 | merevség |
 | `g` | Pa | 1 | nyírási merevség |
 | `alpha` | 1/K | 1 | hőmérsékleti terhek |
-| `d` | kg/m³ | 1 | statikában nincs szerepe |
+| `d` | kg/m³ | 1 | semmire, a tömegekhez sem |
 
 | `CrossSectionParameters` | Mértékegység | Alapérték | Felhasználás |
 | --- | --- | --- | --- |
@@ -142,9 +167,22 @@ Rúdterheknél az `lcs` `true` értéke lokális tengelyeket jelent (x a rúd me
 | `elementLoadList` | `BeamElementLoad[]` | Rúdterhek és hőmérsékleti terhek |
 | `prescribedBC` | `PrescribedDisplacement[]` | |
 | `solved` | `boolean` | Sikeres megoldás után `true` |
+| `nodalMassList` | `NodalMass[]` | [Tömegek](#masses) a csomópontokon |
+| `elementMassList` | `BeamMass[]` | [Tömegek](#masses) a rudak mentén |
 | `getElementLoadsOnElement(el)` | `BeamElementLoad[]` | Egy rúd terhei |
 
 A teherobjektumok nyilvános tulajdonságokban tárolják az értékeiket, amelyeket újbóli megoldás előtt módosíthatsz: `values` (és `lcs`) a `NodalLoad`, a `BeamElementUniformEdgeLoad`, a `BeamConcentratedLoad` és a `BeamTemperatureLoad` esetében; `startValues` és `endValues` a `BeamElementTrapezoidalEdgeLoad` esetében; `prescribedValues` a `PrescribedDisplacement` esetében. Mindegyiknek van `target` tulajdonsága is: annak a jelölése, amire hat.
+
+### Tömegek {#masses}
+
+Csak a `ModalSolver` olvassa őket; a `LinearStaticSolver` figyelmen kívül hagyja.
+
+| Metódus | Visszatérési érték | Értékek |
+| --- | --- | --- |
+| `createNodalMass(node, mass)` | `NodalMass` | kg, x és z irányban ugyanannyi; forgási tehetetlenség nélkül |
+| `createBeamMass(el, mass)` | `BeamMass` | kg/m, a teljes rúd mentén, konzisztens tömegmátrixszal |
+
+Mindkettő tárolja a `target` jelölést és a `mass` értéket, amelyet újbóli megoldás előtt módosíthatsz.
 
 ## DofID {#dofid}
 
@@ -170,3 +208,4 @@ Az eredményeket egy `Beam2D`-ből (igénybevételek, lehajlások, rúdvégi er�
 | Deformált alak, m | `beam.computeLocalDefl(lc, n)`, `computeGlobalDefl` |
 | Rúdvégi erők, N és N·m | `beam.computeEndForces(lc)` |
 | Ábra az egészről | `StructurePlot` vagy `structureSvg` az [@edubeam/plot](/hu/solver/drawing) csomagból |
+| Rezgésalak, a `ModalSolver.solve()` után | `modal.modes[i]`, majd `node.getModeDisplacements(mode, dofs)` és `beam.computeGlobalModeShape(mode, n)` |

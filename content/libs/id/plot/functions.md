@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Mewarnai latar belakang dengan `paper`; `false` membiarkannya transparan |
 | `title` | none | Ditulis sebagai `<title>` SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | Lapisan, gaya label dan gaya label reaksi yang tempatnya disiapkan selain yang digambar, agar file-file gambar bertahap saling berimpit: [Gambar bertahap di Beamer](/id/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | Artinya sama dengan prop komponen |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | Artinya sama dengan prop komponen |
 
 `PRINT_COLORS` adalah warna aplikasi EduBeam di atas putih: tinta `#16182b`, gaya normal `#2222ff`, gaya geser `#00af00`, momen lentur `#ff2222`, beban `#ff8700`, reaksi `#a020f0`. Setiap label ditulis dua kali, dengan halo berwarna latar di bawah teksnya, karena tidak semua program SVG memahami `paint-order`; subskrip, seperti pada nama reaksi *A<sub>x</sub>*, ditulis sebagai `tspan` dengan angka biasa yang dapat dibaca Word dan Inkscape. Tanpa `reserve`, file disesuaikan dengan lapisan yang digambarnya.
 
@@ -51,12 +51,12 @@ Cara memakai file ini:
 
 [Soal latihan dan ujian](/id/plot/exercises#figures-for-latex-and-word) menulis file untuk soal dan kunci jawaban setiap mahasiswa.
 
-## Dari solver {#a-standalone-svg-file}
+## Dari solver {#from-a-solver}
 
 | Ekspor | Signature | Fungsinya |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Membaca solver menjadi [model gambar](/id/plot/model) biasa; hasil hanya untuk kasus beban yang sudah dihitung |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, indeks dalam `solver.loadCases` |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: indeks dalam `solver.loadCases`, dan untuk `ModalSolver` yang sudah dihitung, indeks dalam `solver.modes`, yang bentuknya kemudian dibawa oleh hasilnya: [Sebuah mode getaran](/id/plot/model#a-vibration-mode) |
 
 ## Polinomial per bagian {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Tipe: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSegme
 | `formatNumber` | `(value, format?) => string` | Angka dengan tanda minus sungguhan, tidak pernah −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: nilai SI dalam suatu satuan, dengan spasi sempit tak terputus |
 
-`Unit` berbentuk `{ symbol, scale }`, nilai tampilan = nilai SI × `scale`. `Units` berisi satu `Unit` untuk setiap `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` dan `temperature`.
+`Unit` berbentuk `{ symbol, scale }`, nilai tampilan = nilai SI × `scale`. `Units` berisi satu `Unit` untuk setiap `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, dan sejak 0.4.0 `mass` dan `massPerLength`, kg dan kg/m baik di `KN_UNITS` maupun `SI_UNITS`. Objek `Units` yang Anda tulis lengkap juga memerlukan kedua satuan massa itu; `resolveUnits` melengkapinya.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Tô nền bằng màu `paper`; `false` để nền trong suốt |
 | `title` | none | Ghi thành `<title>` của SVG |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | Các lớp, cách ghi nhãn và kiểu nhãn phản lực cần dành chỗ ngoài những gì đang vẽ, để các tệp của hình hiện dần khớp nhau: [Hình hiện dần trong Beamer](/vi/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | Cùng ý nghĩa như prop của component |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | Cùng ý nghĩa như prop của component |
 
 `PRINT_COLORS` là màu của ứng dụng EduBeam trên nền trắng: nét vẽ `#16182b`, lực dọc `#2222ff`, lực cắt `#00af00`, mô men uốn `#ff2222`, tải trọng `#ff8700`, phản lực `#a020f0`. Mỗi nhãn được ghi hai lần: bên dưới là một lớp viền màu nền, bên trên là chữ, vì không phải chương trình SVG nào cũng hiểu `paint-order`; còn chỉ số dưới, như trong tên phản lực *A<sub>x</sub>*, là một `tspan` với các con số thuần mà Word và Inkscape đọc được. Không có `reserve`, mỗi tệp được cắt vừa với các lớp mà nó vẽ.
 
@@ -51,12 +51,12 @@ Cách dùng tệp:
 
 Trang [Bài tập và đề thi](/vi/plot/exercises#figures-for-latex-and-word) ghi một tệp cho đề bài và đáp án của từng sinh viên.
 
-## Từ bộ giải {#a-standalone-svg-file}
+## Từ bộ giải {#from-a-solver}
 
 | Export | Chữ ký | Tác dụng |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Đọc bộ giải thành [mô hình vẽ](/vi/plot/model) dạng dữ liệu thuần; chỉ có kết quả khi trường hợp tải đã giải |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, chỉ số trong `solver.loadCases` |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: chỉ số trong `solver.loadCases`, và với `ModalSolver` đã giải, chỉ số trong `solver.modes`, khi đó kết quả mang hình dạng của dạng dao động đó: [Một dạng dao động](/vi/plot/model#a-vibration-mode) |
 
 ## Đa thức từng đoạn {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Kiểu: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSeg
 | `formatNumber` | `(value, format?) => string` | Con số với dấu trừ thật, không bao giờ ra −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: giá trị SI đổi sang một đơn vị, cách đơn vị bằng một khoảng trắng hẹp không ngắt dòng |
 
-Một `Unit` có dạng `{ symbol, scale }`, giá trị hiển thị = giá trị SI × `scale`. `Units` có một đơn vị cho mỗi `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` và `temperature`.
+Một `Unit` có dạng `{ symbol, scale }`, giá trị hiển thị = giá trị SI × `scale`. `Units` có một đơn vị cho mỗi `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, và từ bản 0.4.0 thêm `mass` và `massPerLength`, kg và kg/m trong cả `KN_UNITS` lẫn `SI_UNITS`. Một đối tượng `Units` mà bạn tự viết đầy đủ cũng cần hai đơn vị khối lượng này; `resolveUnits` tự điền chúng vào.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'

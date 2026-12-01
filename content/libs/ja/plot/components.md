@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | 文字サイズ |
 | `diagramSize` | `number` | `48`, compact `26` | 断面力図の最大の縦距の長さ |
 | `deformedSize` | `number` | `30`, compact `18` | 変位図の最大変位 |
+| `displacementValues` | `boolean` | `true` | 変位図の最大変位の値を書く。大きさに意味のない[振動モード](/ja/plot/structure-plot#a-vibration-mode)では `false` |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | 結果ごとに SI 単位あたりの px を固定。`diagramSize` や `deformedSize` より優先 |
 | `momentOnTensionSide` | `boolean` | `true` | M を引張側に描く。`false` で圧縮側 |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | 値を正立させて書くか、縦距に沿って回転させるか |

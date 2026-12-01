@@ -34,7 +34,7 @@ Biblioteci europene și americane sau orice poligon pe care îl desenezi. Aplica
 Diagramele **N**, **V** și **M**, deformata, reacțiunile, deplasările nodurilor, forțele la capete și matricele de rigiditate ale elementelor.
 :::
 :::card{title="Calcul" icon="lucide:calculator" to="/ro/elements/analysis"}
-Calcul static liniar, exact pentru modelul liniar: nu există o rețea de discretizare de îndesit. Când structura nu poate sta în echilibru, EduBeam explică de ce și îi animă mișcarea.
+Calcul static liniar, exact pentru modelul liniar: nu există o rețea de discretizare de îndesit. Când structura nu poate sta în echilibru, EduBeam explică de ce și îi animă mișcarea. O [analiză modală](/ro/essentials/modal-analysis) găsește frecvențele proprii și formele proprii de vibrație.
 :::
 :::card{title="Fișiere" icon="lucide:folder-open" to="/ro/essentials/import-export"}
 Proiecte ca JSON, modele întregi ca linkuri, desene ca PNG sau SVG, rezultate ca CSV. Modelele înlocuite se păstrează și nimic nu părăsește dispozitivul tău.
@@ -50,7 +50,7 @@ Dacă știi limitele de la început, economisești timp:
 
 ::div{.limits}
 - **Doar 2D.** Nimic în afara planului structurii; nu poți modela cadre spațiale.
-- **Doar calcul static liniar.** Fără efecte de ordinul II (P–Δ), flambaj, dinamică sau plasticitate.
+- **Doar calcul static liniar și vibrații libere.** Fără efecte de ordinul II (P–Δ), flambaj, răspuns la încărcări variabile în timp sau plasticitate.
 - **Un singur caz de încărcare.** Fără combinații sau înfășurători: salvează fiecare caz ca fișier sau link separat.
 - **Fără greutate proprie.** Aplic-o ca încărcare distribuită.
 - **Fără verificări de dimensionare.** EduBeam dă eforturile și deplasările; verificările după normă rămân în sarcina ta.

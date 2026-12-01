@@ -11,7 +11,7 @@ Respuestas breves, cada una con un enlace a la página que trata el tema a fondo
 
 ### ¿Qué es EduBeam? {#what-is-edubeam}
 
-Una aplicación gratuita y de código abierto para el análisis estático lineal de vigas, pórticos y celosías 2D, pensada para estudiantes, docentes e ingenieros que quieren una respuesta inmediata. Funciona en el navegador. La [Introducción](/es/guide/introduction) explica qué hace y qué no.
+Una aplicación gratuita y de código abierto para el análisis estático lineal de vigas, pórticos y celosías 2D, y para sus frecuencias naturales y formas modales, pensada para estudiantes, docentes e ingenieros que quieren una respuesta inmediata. Funciona en el navegador. La [Introducción](/es/guide/introduction) explica qué hace y qué no.
 
 ### ¿De verdad es gratis? ¿Necesito una cuenta? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Para un apoyo, añade un nodo sobre la viga con el ratón (el botón **Añadir n
 
 ### ¿Puedo aplicar el peso propio? {#can-i-apply-self-weight}
 
-No automáticamente: la densidad del material no se usa en un análisis estático. Introdúcelo como carga uniformemente distribuida $f_z = \rho g A$; para un IPE 200, por ejemplo, $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, es decir, 0,22 kN/m.
+No automáticamente: la densidad del material no se usa en un análisis estático. Introdúcelo como carga uniformemente distribuida $f_z = \rho g A$; para un IPE 200, por ejemplo, $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, es decir, 0,22 kN/m. Para el [análisis modal](/es/essentials/modal-analysis#what-a-mass-means), añade la masa propia de la barra del mismo modo, como masa de elemento $\rho A = 22{,}4$ kg/m.
 
 ### ¿Puedo modelar apoyos inclinados? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam usa elementos viga de Timoshenko, así que la flecha incluye la deformac
 
 ### ¿Qué precisión tienen los resultados? ¿Necesito más elementos? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-En estática lineal, el elemento viga es exacto para todos los tipos de carga que ofrece EduBeam, así que basta un elemento por barra y no hay malla que refinar. Añade nodos solo donde necesites un apoyo, una rótula, un cambio de sección, una carga nodal o un desplazamiento que leer. Consulta [Precisión y exactitud](/es/essentials/results#precision-and-accuracy).
+En estática lineal, el elemento viga es exacto para todos los tipos de carga que ofrece EduBeam, así que basta un elemento por barra y no hay malla que refinar. Añade nodos solo donde necesites un apoyo, una rótula, un cambio de sección, una carga nodal o un desplazamiento que leer. Consulta [Precisión y exactitud](/es/essentials/results#precision-and-accuracy). El [análisis modal](/es/essentials/modal-analysis#divide-members) es la excepción: con una masa a lo largo de una barra, más elementos describen mejor los modos altos.
 
 ### ¿Cómo calcula EduBeam los resultados? {#how-does-edubeam-compute-the-results}
 

@@ -34,7 +34,7 @@ Európske a americké knižnice alebo ľubovoľný nakreslený polygón. Apliká
 Priebehy **N**, **V** a **M**, deformovaný tvar, reakcie, posunutia uzlov, koncové sily a matice tuhosti prvkov.
 :::
 :::card{title="Výpočet" icon="lucide:calculator" to="/sk/elements/analysis"}
-Lineárna statika, pre lineárny model presná: nie je tu žiadna sieť, ktorú by bolo treba zjemňovať. Ak je konštrukcia mechanizmom, EduBeam vysvetlí prečo a animáciou ukáže, ako sa môže pohybovať.
+Lineárna statika, pre lineárny model presná: nie je tu žiadna sieť, ktorú by bolo treba zjemňovať. Ak je konštrukcia mechanizmom, EduBeam vysvetlí prečo a animáciou ukáže, ako sa môže pohybovať. [Modálna analýza](/sk/essentials/modal-analysis) nájde vlastné frekvencie a vlastné tvary.
 :::
 :::card{title="Súbory" icon="lucide:folder-open" to="/sk/essentials/import-export"}
 Projekty ako JSON, celé modely ako odkazy, výkresy v PNG alebo SVG, výsledky v CSV. Nahradené modely sa uchovávajú a nič neopustí vaše zariadenie.
@@ -50,7 +50,7 @@ Ak obmedzenia poznáte vopred, ušetríte si čas:
 
 ::div{.limits}
 - **Iba 2D.** Žiadne správanie mimo roviny, žiadne priestorové rámy.
-- **Iba lineárna statika.** Žiadne účinky II. rádu (P–Δ), vzper, dynamika ani plasticita.
+- **Iba lineárna statika a voľné kmitanie.** Žiadne účinky II. rádu (P–Δ), vzper, odozva na zaťaženie premenné v čase ani plasticita.
 - **Jeden zaťažovací stav.** Žiadne kombinácie ani obálky: každý zaťažovací stav uložte do samostatného súboru alebo odkazu.
 - **Bez vlastnej tiaže.** Zadajte ju ako spojité zaťaženie.
 - **Bez posúdenia.** EduBeam vypočíta vnútorné sily a posunutia; posúdenie podľa noriem je na vás.

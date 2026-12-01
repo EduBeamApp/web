@@ -13,13 +13,14 @@ source: site
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // หรือ modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // โหมดต่ำสุดของ ModalSolver
 ```
 
-`results` มีอยู่เฉพาะเมื่อกรณีแรงกระทำนั้นคำนวณแล้ว ถ้าไม่มี คอมโพเนนต์จะวาดเฉพาะตัวโมเดล และเมื่อใช้ [`reactionLabels: 'names'`](/th/plot/structure-plot#reactions-as-unknowns) ก็ยังวาดแรงปฏิกิริยาที่ไม่ทราบค่าได้ โมเดลที่ยังไม่ได้คำนวณจึงใช้เป็นโจทย์แบบฝึกหัดได้
+`results` มีอยู่เฉพาะเมื่อกรณีแรงกระทำนั้นคำนวณแล้ว หรือเมื่อใช้ `mode` และตัวคำนวณโหมดมีโหมดนั้น ถ้าไม่มี คอมโพเนนต์จะวาดเฉพาะตัวโมเดล และเมื่อใช้ [`reactionLabels: 'names'`](/th/plot/structure-plot#reactions-as-unknowns) ก็ยังวาดแรงปฏิกิริยาที่ไม่ทราบค่าได้ โมเดลที่ยังไม่ได้คำนวณจึงใช้เป็นโจทย์แบบฝึกหัดได้
 
 ## รูปแบบข้อมูล {#the-format}
 
-ทุกค่าใช้หน่วย SI (m, N, N·m, N/m, K, rad) และแกนของตัวคำนวณ: x ชี้ไปทางขวา z ชี้ลง และการหมุนเป็นบวกในทิศทวนเข็มนาฬิกาบนหน้าจอ
+ทุกค่าใช้หน่วย SI (m, N, N·m, N/m, K, rad, kg, kg/m) และแกนของตัวคำนวณ: x ชี้ไปทางขวา z ชี้ลง และการหมุนเป็นบวกในทิศทวนเข็มนาฬิกาบนหน้าจอ
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-แรงกระทำมีเจ็ดชนิด แยกกันด้วยฟิลด์ `kind`
+แรงกระทำมีเก้าชนิด แยกกันด้วยฟิลด์ `kind`
 
 | `kind` | ฟิลด์ | ความหมาย |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ interface PlotReaction {
 | `'pointMoment'` | `member`, `at`, `my` | โมเมนต์แบบจุดบนชิ้นส่วน |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: การเปลี่ยนแปลงอุณหภูมิที่เซนทรอยด์ และอุณหภูมิด้านล่างลบด้านบน |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | การกระจัดของจุดรองรับตามแกนของโหนด, m และ rad |
+| `'nodalMass'` | `node`, `mass` | มวลเป็นจุดที่โหนด, kg สำหรับปัญหาการสั่น วาดเป็นลูกกลมทึบ |
+| `'memberMass'` | `member`, `mass` | มวลที่กระจายสม่ำเสมอตามชิ้นส่วน, kg/m วาดเป็นแถวของจุด |
 
 `local` เป็น `true` เมื่อองค์ประกอบของแรงอยู่ตามแกน x และ z ท้องถิ่นของชิ้นส่วนแทนแกนรวม
+
+มวลมาจาก `nodalMassList` และ `elementMassList` ของกรณีแรงกระทำใน @edubeam/fem 0.4 ซึ่งมีเพียง `ModalSolver` ที่อ่าน มวลวาดบนเลเยอร์ `loads` และคงหน่วย kg หรือ kg/m ไว้เสมอ แม้ [`units`](/th/plot/functions#units-and-numbers) จะให้แรงกระทำแสดงเป็นตัวเลขเปล่า
+
+### โหมดการสั่น {#a-vibration-mode}
+
+เมื่อใช้ `mode` ซึ่งเป็นดัชนีใน `modes` ของ `ModalSolver` ที่คำนวณแล้ว (เรียงจากต่ำสุด) `results` จะเก็บรูปร่างของโหมดนั้นแทนผลลัพธ์ของกรณีแรงกระทำ: `u` และ `w` คือรูปร่าง `N`, `V` และ `M` เป็นศูนย์ และ `reactions` ว่าง มาตราส่วนของรูปร่างเป็นค่าใดก็ได้ จึงควรวาดด้วยเลเยอร์ `w` และ [`displacementValues: false`](/th/plot/structure-plot#a-vibration-mode) โหมดที่ไม่มีอยู่ หรือตัวคำนวณที่ไม่ใช่ `ModalSolver` จะให้โมเดลที่ไม่มี `results`
 
 ## พหุนามแบบแบ่งช่วง {#piecewise-polynomials}
 

@@ -39,6 +39,7 @@ import { StructurePlot } from '@edubeam/plot'
 | `fontSize` | `number` | `13`, compact `11.5` | पाठ का आकार |
 | `diagramSize` | `number` | `48`, compact `26` | आरेख की सबसे बड़ी कोटि (ordinate) की लंबाई |
 | `deformedSize` | `number` | `30`, compact `18` | विरूपित आकार पर सबसे बड़ा विस्थापन |
+| `displacementValues` | `boolean` | `true` | विरूपित आकार का सबसे बड़ा विस्थापन लिखें; [कंपन के मोड](/hi/plot/structure-plot#a-vibration-mode) के लिए `false`, जिसके परिमाण का कोई अर्थ नहीं |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | किसी परिणाम के लिए तय px प्रति SI इकाई, जो `diagramSize` या `deformedSize` की जगह लेता है |
 | `momentOnTensionSide` | `boolean` | `true` | M तनाव की ओर; संपीड़न की ओर के लिए `false` |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | मान सीधे खड़े, या अपनी कोटि के अनुदिश घुमाए हुए |

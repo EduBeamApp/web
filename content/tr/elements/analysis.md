@@ -1,5 +1,5 @@
 ---
-description: "EduBeam'in kullandığı doğrudan rijitlik yöntemi, elle çözülen ankastre–kayıcı mesnetli kirişte: numaralama, birleştirme, mesnetler, tepkiler, çubuk sonuçları."
+description: "EduBeam'in kullandığı doğrudan rijitlik yöntemi, elle çözülen ankastre–kayıcı mesnetli kirişte: numaralama, birleştirme, mesnetler, tepkiler, çubuk sonuçları; ayrıca doğal frekansların modal analizi."
 source: site
 ---
 
@@ -170,6 +170,42 @@ EduBeam'in sizden hiçbir zaman ağı sıklaştırmanızı istememesinin nedeni 
 3. **Çözümden sonra**, $10^6$ m veya rad'dan büyük bir yer değiştirme ya da dönme, matrisin yuvarlama hatası dışında tekil olduğunu gösterir. EduBeam hareket eden düğümleri ve doğrultuları adlarıyla belirtir: *Yapı kararsız: … pratikte hiçbir dirençle karşılaşmıyor.* Sıfır olarak ya da yanlış birimle girilmiş bir malzeme veya kesit de bu duruma yol açar.
 
 Bütün çubukların mafsallı bağlandığı bir düğümde, hiçbir şeye bağlı olmayan bir dönme mekanizma değildir: çözücü onu sıfır bırakır. Her mesajı ve nasıl giderileceğini [Sorun giderme](/tr/reference/troubleshooting#no-results-are-drawn) sayfası açıklar.
+
+## Serbest titreşim {#modal-analysis}
+
+[Modal analiz](/tr/essentials/modal-analysis) aynı numaralamayı, aynı eleman rijitlik matrislerini ve serbest ile tutulu serbestlik derecelerinin aynı ayrımını kullanır. Yük vektörü yerine bir **kütle matrisi** $\mathbf{M}$ birleştirir, denklem sistemi yerine de bir özdeğer problemi çözer. $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ biçiminde hareket eden serbest, sönümsüz bir yapı $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$ denklemini sağlar, yani
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Her çözüm bir moddur: açısal frekansı $\omega$, frekansı $f = \omega/2\pi$, periyodu $T = 1/f$ ve şekli $\mathbf{x}$. Mesnetler serbestlik derecelerini sıfırda tutar, bu yüzden yalnızca serbest bloklar işe katılır; yüklerin hiçbir rolü yoktur.
+
+**Kütle matrisi.** $m$ düğüm kütlesi, düğümün $u$ ve $w$ serbestlik derecelerinde köşegene $m$ ekler, $\varphi$'de ise hiçbir şey eklemez: tekil kütlenin dönme ataleti yoktur. $\mu$ [kg/m] eleman kütlesi, elemanın **tutarlı** kütle matrisini ekler: $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$. Bu matris sehimdekiyle aynı şekil fonksiyonlarından $\mathbf{N}$ kurulur ve rijitlik gibi global eksenlere döndürülür. Narin bir çubukta eğilme kısmı bilinen
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+matrisidir; $(w_1, \varphi_1, w_2, \varphi_2)$ üzerinde, EduBeam'in [z aşağı, saat yönünün tersine pozitif eksenlerinin](/tr/elements/beam#local-stiffness-matrix) işaretleriyle. Eksenel kısmı ise $(u_1, u_2)$ üzerinde $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$'dir. Mafsallı bir uç, rijitlikte olduğu gibi yoğunlaştırılır. Rijitlikten farklı olarak bu matris kesin değildir: kübik bir şekil çubuğun en düşük modunu iyi tanımlar, dalgaları çubuktan kısa olan yüksek modlarını ise giderek daha az iyi. Modal analizin, statik analizden farklı olarak, bir çubuk [birkaç elemana bölündüğünde](/tr/essentials/modal-analysis#divide-members) iyileşmesinin nedeni budur.
+
+**Kütlesiz serbestlik dereceleri.** Üzerinde kütle olmayan bir serbestlik derecesinin, örneğin tekil bir kütlenin altındaki dönmenin, ataleti yoktur: her an rijitliğinin ona verdiği konumu alır. Serbest serbestlik derecelerini kütleli olanlara, $m$, ve kütlesiz olanlara, $s$, ayırınca kütlesizlerin satırları $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$ der. Bunlar, bir uç mafsalı gibi, statik yoğunlaştırmayla çıkarılır:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Dolayısıyla kütleli serbestlik derecesi sayısı kadar mod vardır. [Konsoldaki kütle](/tr/essentials/modal-analysis#check-by-hand) için uç dönmesini kirişin uç bloğundan yoğunlaştırınca uç sehimi için $3EI/L^3$ kalır ve tek eğilme modu $\omega^2 = 3EI/(mL^3)$ olur.
+
+**Çözüm.** $\mathbf{M}_{mm}$ simetrik ve pozitif tanımlıdır; bu yüzden Cholesky çarpanı $\mathbf{L}$, problemi sıradan bir simetrik probleme dönüştürür: $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$, $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$ ile. Bu problem Householder indirgemesi ve QL iterasyonlarıyla bütün özdeğerleri için tek seferde çözülür. Modlar en düşükten başlayarak sıralanır ve her şekil $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$ olacak şekilde ölçeklenir; büyüklüğünün başka bir anlamı yoktur. Kütle taşıyan bir mekanizma $\omega = 0$, yani 0 Hz'de bir mod verir. Kütlesiz bir mekanizma $\mathbf{K}_{ss}$'yi tekil yapar ve hata olarak bildirilir.
 
 ## Çözücüyü kendiniz çalıştırın {#library}
 
