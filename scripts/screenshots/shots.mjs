@@ -432,6 +432,16 @@ const resultsArea = (width, below) => async (page) => {
   return { x: 0, y, width: Math.max(width, right + 16), height: bottom + below - y };
 };
 
+/**
+ * Opens one of the app's examples from its gallery (`?panel=examples`), by the message key of its
+ * title, written out where it is used so the key is read from the app; a vibration example opens in
+ * the modal analysis at its first mode.
+ */
+const openExample = async (page, titleKey) => {
+  await page.locator(dialog).getByText(t(titleKey), { exact: true }).click();
+  await wait(page, 1200);
+};
+
 export const shots = [
   // ---------------------------------------------------------------- home & introduction
   {
@@ -853,6 +863,41 @@ export const shots = [
       await toolbarButton(page, t('results.element_results'));
     },
     clip: resultsArea(1134, 2),
+    pad: 0,
+  },
+
+  // ---------------------------------------------------------------- modal analysis
+  {
+    // The shear frame in the modal analysis: the picker, the masses, the first mode and the mode bar
+    name: 'modal-frame',
+    url: '?panel=examples',
+    width: 1100,
+    height: 860,
+    viewer: { settingsOpen: false },
+    setup: async (page) => {
+      await openExample(page, 'examples.items.shearFrame.title');
+      await fitLoose(page);
+    },
+    // The drawing area down to the bottom bar, with the mode bar at its foot
+    clip: async (page) => {
+      const area = await viewerArea(page);
+      const bar = await page.locator('#bottomBar').boundingBox();
+      return { ...area, height: bar.y - area.y - 2 };
+    },
+    pad: 0,
+  },
+  {
+    name: 'modal-results',
+    url: '?panel=examples',
+    width: 1200,
+    height: 900,
+    // Tall enough for all eight modes of the shear frame
+    app: { bottomBarHeight: 460 },
+    setup: async (page) => {
+      await openExample(page, 'examples.items.shearFrame.title');
+      await bottomTab(page, t('tabs.results'));
+    },
+    clip: resultsArea(1200, 7),
     pad: 0,
   },
 

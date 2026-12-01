@@ -11,7 +11,7 @@ Short answers, each with a link to the page that covers the topic in full. Can't
 
 ### What is EduBeam?
 
-A free, open-source app for the linear static analysis of 2D beams, frames and trusses, made for students, teachers and engineers who want instant feedback. It runs in the browser. The [Introduction](/guide/introduction) lists what it does and what it does not.
+A free, open-source app for the linear static analysis of 2D beams, frames and trusses, and for their natural frequencies and mode shapes, made for students, teachers and engineers who want instant feedback. It runs in the browser. The [Introduction](/guide/introduction) lists what it does and what it does not.
 
 ### Is it really free? Do I need an account?
 
@@ -67,7 +67,7 @@ For a support, add a node on the beam with the mouse (the **Add node** button wi
 
 ### Can I apply self-weight?
 
-Not automatically: the material's density isn't used in a static analysis. Add it as a uniformly distributed load $f_z = \rho g A$, for example $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m, that is 0.22 kN/m, for an IPE 200.
+Not automatically: the material's density isn't used in a static analysis. Add it as a uniformly distributed load $f_z = \rho g A$, for example $7850 \cdot 9.81 \cdot 28.48 \cdot 10^{-4} = 219$ N/m, that is 0.22 kN/m, for an IPE 200. For the [modal analysis](/essentials/modal-analysis#what-a-mass-means), add the member's own mass the same way, as an element mass $\rho A = 22.4$ kg/m.
 
 ### Can I model inclined supports?
 
@@ -97,7 +97,7 @@ EduBeam uses Timoshenko beam elements, so a deflection includes the shear deform
 
 ### How accurate are the results? Do I need more elements?
 
-For linear statics the beam element is exact for every load type EduBeam offers, so one element per member is enough and there is no mesh to refine. Add nodes only where you need a support, a hinge, a change of section, a nodal load or a displacement to read. See [Precision and accuracy](/essentials/results#precision-and-accuracy).
+For linear statics the beam element is exact for every load type EduBeam offers, so one element per member is enough and there is no mesh to refine. Add nodes only where you need a support, a hinge, a change of section, a nodal load or a displacement to read. See [Precision and accuracy](/essentials/results#precision-and-accuracy). The [modal analysis](/essentials/modal-analysis#divide-members) is the exception: for a mass along a member, more elements describe the higher modes better.
 
 ### How does EduBeam compute the results?
 

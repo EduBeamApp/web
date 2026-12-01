@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { DofID, LinearStaticSolver } from '@edubeam/fem'
-import { StructurePlot, type PlotLayer, type ResultLayer } from '@edubeam/plot'
+import { DofID, LinearStaticSolver, ModalSolver, type Solver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot, type PlotLayer, type PlotModel, type ResultLayer } from '@edubeam/plot'
 import { createExampleLibrary } from '~/lib/examples'
 import { applyNodeLcsAngle, supportTypes, type SupportType } from '~/lib/supports'
 
@@ -12,7 +12,7 @@ import { applyNodeLcsAngle, supportTypes, type SupportType } from '~/lib/support
  * ---
  * nodes: { A: [0, 0], B: [6, 0] }   # [x, z] in m, z down: a column top is at z = -4
  * supports: { A: pin, B: roller }
- * members: [[A, B]]                  # or { nodes: [A, B], hinges: [false, true] }
+ * members: [[A, B]]                  # or { nodes: [A, B], hinges: [false, true], iy: 8.356e-3 }
  * loads:
  *   - { member: 1, qz: 12 }          # kN/m along +z (down); [start, end] for a trapezoid
  *   - { member: 1, pz: 20, at: 2 }   # kN at `at` m from the member's start
@@ -23,6 +23,10 @@ import { applyNodeLcsAngle, supportTypes, type SupportType } from '~/lib/support
  * ---
  * ::
  * ```
+ *
+ * A vibration problem gives masses instead of forces, `{ node: B, mass: 500 }` in kg and
+ * `{ member: 1, mass: 50 }` in kg/m, and `mode: 1` draws its first mode shape (lowest first). Such a
+ * figure is solved by the modal analysis and opens in the app's modal analysis; it has no results switch.
  *
  * Members are labelled 1, 2, … in order. Loads are in global axes unless `local: true`. Without
  * `material`/`section` the app's example steel beam is used, so the numbers match the app's examples.
@@ -37,8 +41,17 @@ const entries = <T,>(keyed: Keyed<T>): [NodeId, T][] =>
   Array.isArray(keyed)
     ? keyed.flatMap((v, i) => (v === null || v === undefined ? [] : [[String(i), v] as [NodeId, T]]))
     : Object.entries(keyed as Record<NodeId, T>)
-type MemberSpec = readonly [NodeId, NodeId] | { readonly nodes: readonly [NodeId, NodeId]; readonly hinges?: readonly [boolean, boolean] }
+type MemberSpec =
+  | readonly [NodeId, NodeId]
+  | {
+      readonly nodes: readonly [NodeId, NodeId]
+      readonly hinges?: readonly [boolean, boolean]
+      /** I_y of this member alone, m⁴, such as a floor far stiffer than its columns; the rest of the section stays */
+      readonly iy?: number
+    }
 type LoadSpec =
+  | { readonly node: NodeId; readonly mass: number }
+  | { readonly member: number; readonly mass: number }
   | { readonly node: NodeId; readonly fx?: number; readonly fz?: number; readonly my?: number }
   | { readonly node: NodeId; readonly settlement: { readonly dx?: number; readonly dz?: number; readonly ry?: number } }
   | { readonly member: number; readonly qx?: number | readonly [number, number]; readonly qz?: number | readonly [number, number]; readonly local?: boolean }
@@ -66,6 +79,8 @@ const props = withDefaults(
     /** SI, as the app stores them: Pa, 1/K, m², m⁴, m; `k` the shear coefficient (the default section is rigid in shear) */
     material?: { e?: number; g?: number; alpha?: number }
     section?: { a?: number; iy?: number; h?: number; k?: number }
+    /** The mode shape to draw, 1 for the lowest; a figure with masses and no mode draws the masses only */
+    mode?: number
   }>(),
   {
     supports: () => ({}),
@@ -79,15 +94,19 @@ const props = withDefaults(
     labels: 'axis',
     material: undefined,
     section: undefined,
+    mode: undefined,
   }
 )
+
+/** A vibration problem: masses, solved for its modes rather than for forces */
+const modal = computed(() => props.mode !== undefined || props.loads.some((load) => 'mass' in load))
 
 const kN = 1000
 const pair = (v: number | readonly [number, number] | undefined): readonly [number, number] =>
   typeof v === 'number' ? [v, v] : (v ?? [0, 0])
 
-const build = () => {
-  const s = new LinearStaticSolver()
+const build = (): Solver => {
+  const s = modal.value ? new ModalSolver() : new LinearStaticSolver()
   createExampleLibrary(s)
   if (props.material) Object.assign(s.domain.getMaterial(1), props.material)
   if (props.section) Object.assign(s.domain.getCS(1), props.section)
@@ -100,12 +119,27 @@ const build = () => {
   for (const [id, degrees] of entries(props.angles)) applyNodeLcsAngle(s.domain.getNode(id), degrees)
   props.members.forEach((member, i) => {
     const spec = Array.isArray(member) ? { nodes: member as readonly [NodeId, NodeId] } : (member as Exclude<MemberSpec, readonly unknown[]>)
-    s.domain.createBeam2D(String(i + 1), spec.nodes.map(String), 1, 1, [...(spec.hinges ?? [false, false])] as [boolean, boolean])
+    // A member of its own I_y gets a section of its own, numbered after the shared one; members of
+    // one I_y share it, as they would in the app
+    let section = 1
+    if (spec.iy !== undefined) {
+      const same = [...s.domain.crossSections.values()].find((cs) => cs.label !== '1' && cs.iy === spec.iy)
+      if (same) section = Number(same.label)
+      else {
+        const { a, iz, dyz, h, k, j } = s.domain.getCS(1)
+        section = s.domain.crossSections.size + 1
+        s.domain.createCrossSection(section, { a, iy: spec.iy, iz, dyz, h, k, j })
+      }
+    }
+    s.domain.createBeam2D(String(i + 1), spec.nodes.map(String), 1, section, [...(spec.hinges ?? [false, false])] as [boolean, boolean])
   })
 
   const lc = s.loadCases[0]
   for (const load of props.loads) {
-    if ('settlement' in load) {
+    if ('mass' in load) {
+      if ('node' in load) lc.createNodalMass(String(load.node), load.mass)
+      else lc.createBeamMass(String(load.member), load.mass)
+    } else if ('settlement' in load) {
       const { dx, dz, ry } = load.settlement
       lc.createPrescribedDisplacement(String(load.node), {
         ...(dx !== undefined && { [DofID.Dx]: dx }),
@@ -136,23 +170,33 @@ const build = () => {
 }
 
 // Solved during setup, so the server renders the figure and the page never jumps when it loads
-const solver = shallowRef<LinearStaticSolver>(build())
+const solver = shallowRef<Solver>(build())
 watch(
-  () => [props.nodes, props.members, props.loads, props.supports, props.angles, props.material, props.section],
+  () => [props.nodes, props.members, props.loads, props.supports, props.angles, props.material, props.section, props.mode],
   () => (solver.value = build()),
   { deep: true }
 )
 
+/** A vibration figure's drawing: the masses, and the mode's shape as the deformed shape */
+const modalModel = computed((): PlotModel | undefined =>
+  modal.value ? modelFromSolver(solver.value, props.mode === undefined ? {} : { mode: props.mode - 1 }) : undefined
+)
+
 const result = ref<ResultLayer | undefined>(props.results[0])
 const base: PlotLayer[] = ['members', 'supports', 'loads']
-const layers = computed<PlotLayer[]>(() => [
+const staticLayers = computed<PlotLayer[]>(() => [
   ...base,
   ...props.show,
   ...(result.value && props.reactions ? (['reactions'] as const) : []),
   ...(result.value ? [result.value] : []),
 ])
+const layers = computed<PlotLayer[]>(() =>
+  modal.value ? [...base, ...props.show, ...(props.mode === undefined ? [] : (['w'] as const))] : staticLayers.value
+)
 // Room for every result the switch offers, so switching never moves the drawing
-const reserve = computed<PlotLayer[]>(() => [...base, ...props.show, ...(props.reactions ? (['reactions'] as const) : []), ...props.results])
+const reserve = computed<PlotLayer[]>(() =>
+  modal.value ? layers.value : [...base, ...props.show, ...(props.reactions ? (['reactions'] as const) : []), ...props.results]
+)
 
 const SWITCH = { N: 'normal', V: 'shear', M: 'moment', w: 'deformed' } as const satisfies Record<ResultLayer, Result>
 const switchValue = computed({
@@ -162,7 +206,11 @@ const switchValue = computed({
 
 const { t } = useI18n()
 const { openUrl, numberFormat, units } = useLiveModel()
-const href = computed(() => openUrl(solver.value, result.value ? showOnly(result.value, props.show.includes('nodeLabels')) : undefined))
+const href = computed(() =>
+  modal.value
+    ? openUrl(solver.value, showMasses(props.show.includes('nodeLabels')), 'modal')
+    : openUrl(solver.value, result.value ? showOnly(result.value, props.show.includes('nodeLabels')) : undefined)
+)
 </script>
 
 <script lang="ts">
@@ -174,7 +222,8 @@ import type { Result } from '../live/ResultSwitch.vue'
     <div class="live-canvas">
       <div class="live-stage px-3 py-2">
         <StructurePlot
-          :solver="solver"
+          :solver="modalModel ? undefined : solver"
+          :model="modalModel"
           :layers="layers"
           :reserve="reserve"
           :height="height"
@@ -183,11 +232,12 @@ import type { Result } from '../live/ResultSwitch.vue'
           :result-label-mode="labels"
           :number-format="numberFormat" :units="units"
           :title="caption"
-          hover
+          :displacement-values="!modal"
+          :hover="!modal"
           class="w-full"
         />
       </div>
-      <div v-if="results.length > 1" class="live-controls">
+      <div v-if="results.length > 1 && !modal" class="live-controls">
         <LiveResultSwitch v-model="switchValue" :options="results.map((r) => SWITCH[r])" />
       </div>
     </div>

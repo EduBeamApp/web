@@ -26,7 +26,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Young's modulus $E$ | Pa | always |
 | `g` | Shear modulus $G$ | Pa | always, unless `k` is huge (no shear deformation) |
 | `alpha` | Thermal expansion coefficient $\alpha$ | 1/K | temperature loads |
-| `d` | Density $\rho$ | kg/m³ | nothing in a static analysis |
+| `d` | Density $\rho$ | kg/m³ | nothing: not even [`ModalSolver`](/solver/vibration#masses) reads it |
 
 A parameter you leave out is **1**, not a typical value, and nothing warns you. Forget `g` on the beam of Getting started and its deflection is 22 700 km.
 

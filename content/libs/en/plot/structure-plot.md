@@ -39,13 +39,13 @@ A plot is made of layers, painted in a fixed order whatever order you list them 
 | --- | --- |
 | `members` | the members, with hinges as small circles |
 | `supports` | a symbol for every support, turned for inclined ones |
-| `loads` | nodal and member loads, temperature and settlements, with their values |
+| `loads` | nodal and member loads, temperature and settlements, with their values; and masses, a ball on a node and a row of dots along a member |
 | `reactions` | the reactions, as arrows and curved arrows with their values; or, with `reactionLabels: 'names'`, as the [named unknowns](#reactions-as-unknowns) of an exercise |
 | `nodes` | every node as a small circle |
 | `nodeLabels` | the node labels |
 | `dimensions` | chain dimensions, as an exercise sheet gives them: every span between nodes and point loads below the structure, every storey to its right, and the overall size on a second line |
 | `N`, `V`, `M` | the normal force, shear force and bending moment diagrams |
-| `w` | the deformed shape |
+| `w` | the deformed shape, or a vibration mode's shape |
 
 Leave `layers` out and the plot draws members, supports, loads and reactions, plus one result chosen for the structure: `M` for beams and frames, `N` for a truss, and `w` when nothing carries a force, as in a beam free to expand under a temperature load.
 
@@ -108,6 +108,47 @@ Names need no results, so a model that has not been solved can be drawn as a she
 ```
 
 The [examples gallery](/examples/) of this site is drawn this way.
+
+## A vibration mode {#a-vibration-mode}
+
+A @edubeam/fem `ModalSolver` gives natural frequencies and mode shapes. The `solver` prop draws its masses, but not a mode: read the mode into a [plot model](/plot/model#a-vibration-mode) with `modelFromSolver(modal, { mode })` and pass that as `model`. A mode's size is arbitrary, so leave out its largest displacement with `:displacement-values="false"`:
+
+```vue
+<script setup lang="ts">
+import { DofID, ModalSolver } from '@edubeam/fem'
+import { modelFromSolver, StructurePlot } from '@edubeam/plot'
+
+const modal = new ModalSolver()
+const { domain } = modal
+domain.createMaterial(1, { e: 210e9, g: 81e9 })
+domain.createCrossSection(1, { a: 53.8e-4, iy: 8356e-8, k: 1e32 })
+domain.createNode('A', [0, 0, 0], [DofID.Dx, DofID.Dz, DofID.Ry])
+domain.createNode('B', [3, 0, 0])
+domain.createBeam2D(1, ['A', 'B'], 1, 1)
+modal.loadCases[0].createNodalMass('B', 500)
+modal.solve()
+
+const first = modelFromSolver(modal, { mode: 0 }) // the lowest mode
+const f = modal.modes[0].frequency // 9.939 Hz
+</script>
+
+<template>
+  <StructurePlot :model="first" :layers="['members', 'supports', 'loads', 'w']" :displacement-values="false" />
+</template>
+```
+
+::model-figure{caption="A 500 kg mass on a 3 m cantilever, its first mode: f = 9.939 Hz"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+---
+::
+
+The frequency is not part of the plot: write it in the caption or the title. [Natural vibration](/solver/vibration) builds and reads modal models.
 
 ## Size
 

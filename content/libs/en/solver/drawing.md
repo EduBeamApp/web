@@ -101,4 +101,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 A page that shows the figure then solves nothing: the work is done once, when you build it. [Embedding](/plot/embedding#ship-the-drawing-not-the-solver) shows the component side, and [Plot model](/plot/model) the format.
 
+A `ModalSolver`'s mode shape is drawn from `modelFromSolver(modal, { mode: 0 })`, with the masses: see [A vibration mode](/plot/structure-plot#a-vibration-mode).
+
 Everything else, from colours to hover readouts and draggable loads, is in the [@edubeam/plot docs](/plot/getting-started).

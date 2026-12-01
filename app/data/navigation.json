@@ -56,6 +56,10 @@
             "link": "/essentials/results"
           },
           {
+            "text": "Modal analysis",
+            "link": "/essentials/modal-analysis"
+          },
+          {
             "text": "Checking results by hand",
             "link": "/guide/verification"
           }

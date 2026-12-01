@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Temperature load",
         "blurb": "Simply supported 8 m beam with uniform and non-uniform temperature load."
+      },
+      "massOnCantilever": {
+        "title": "Mass on a cantilever",
+        "blurb": "A 500 kg mass on a light 3 m cantilever: one mode across it to check by hand, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Two-storey shear frame",
+        "blurb": "Stiff floors of 4 t on flexible columns: each storey sways, the first mode together, the second against each other."
+      },
+      "beamOwnMass": {
+        "title": "Beam with its own mass",
+        "blurb": "Simply supported 6 m beam of 50 kg/m: its modes are the half sine waves of (nπ/L)²√(EI/μ)."
       }
     }
   },

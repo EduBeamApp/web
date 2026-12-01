@@ -13,13 +13,14 @@ Everything @edubeam/plot draws comes from a `PlotModel`: plain data that `modelF
 import { modelFromSolver } from '@edubeam/plot'
 
 const model = modelFromSolver(solver) // or modelFromSolver(solver, { loadCase: 1 })
+const mode = modelFromSolver(modal, { mode: 0 }) // a ModalSolver's lowest mode
 ```
 
-`results` is present only when the load case is solved. Without it, the components draw the model alone, and with [`reactionLabels: 'names'`](/plot/structure-plot#reactions-as-unknowns) they still draw the unknown reactions, so an unsolved model can be an exercise sheet.
+`results` is present only when the load case is solved, or, with `mode`, when the modal solver has that mode. Without it, the components draw the model alone, and with [`reactionLabels: 'names'`](/plot/structure-plot#reactions-as-unknowns) they still draw the unknown reactions, so an unsolved model can be an exercise sheet.
 
 ## The format
 
-Everything is in SI units (m, N, N·m, N/m, K, rad) and in the solver's axes: x to the right, z down, rotations positive counter-clockwise on screen.
+Everything is in SI units (m, N, N·m, N/m, K, rad, kg, kg/m) and in the solver's axes: x to the right, z down, rotations positive counter-clockwise on screen.
 
 ```ts
 interface PlotModel {
@@ -64,7 +65,7 @@ interface PlotReaction {
 }
 ```
 
-A load is one of seven kinds, told apart by `kind`:
+A load is one of nine kinds, told apart by `kind`:
 
 | `kind` | Fields | Is |
 | --- | --- | --- |
@@ -75,8 +76,16 @@ A load is one of seven kinds, told apart by `kind`:
 | `'pointMoment'` | `member`, `at`, `my` | a couple on a member |
 | `'temperature'` | `member`, `uniform`, `gradient` | K: the centroid change, and bottom minus top |
 | `'prescribed'` | `node`, `dx?`, `dz?`, `ry?` | a support displacement in the node's axes, m and rad |
+| `'nodalMass'` | `node`, `mass` | a point mass at a node, kg, for a vibration problem; drawn as a solid ball |
+| `'memberMass'` | `member`, `mass` | a mass spread evenly along a member, kg/m; drawn as a row of dots |
 
 `local` is `true` when the components are along the member's local x and z rather than the global axes.
+
+The masses come from a @edubeam/fem 0.4 load case's `nodalMassList` and `elementMassList`, which only its `ModalSolver` reads; they are drawn on the `loads` layer and keep their unit, kg or kg/m, even where [`units`](/plot/functions#units-and-numbers) leave loads as bare numbers.
+
+### A vibration mode {#a-vibration-mode}
+
+With `mode`, an index into a solved `ModalSolver`'s `modes` (lowest first), `results` carries that mode's shape instead of a load case's results: `u` and `w` are the shape, `N`, `V` and `M` are zero and `reactions` is empty. The shape's scale is arbitrary, so draw it with the `w` layer and [`displacementValues: false`](/plot/structure-plot#a-vibration-mode). A mode that does not exist, or a solver that is not a `ModalSolver`, gives the model without `results`.
 
 ## Piecewise polynomials
 

@@ -8,7 +8,7 @@ import {
   BeamElementTrapezoidalEdgeLoad,
   BeamElementUniformEdgeLoad,
   BeamTemperatureLoad,
-  type LinearStaticSolver,
+  type Solver,
 } from '@edubeam/fem'
 
 /** The layer each `?show=` letter turns on: `show=MRL` is the moments, the reactions and the loads. */
@@ -42,10 +42,14 @@ const toBase64 = (value: unknown): string => {
   return btoa(binary)
 }
 
-/** A model as the app's `?model=` reads it. The site's models have no dimension lines or section shapes. */
-export const serializeModel = (solver: LinearStaticSolver): string => {
+/**
+ * A model as the app's `?model=` reads it, a static or a modal one alike: the masses ride along as the
+ * app writes them. The site's models have no dimension lines or section shapes.
+ */
+export const serializeModel = (solver: Solver): string => {
   const { domain } = solver
   const loads = solver.loadCases[0]
+  if (!loads) throw new Error('The solver has no load case')
   const elementLoads = loads.elementLoadList
 
   const rows = {
@@ -71,11 +75,14 @@ export const serializeModel = (solver: LinearStaticSolver): string => {
     // A third entry only for a load in the node's own axes, as the app writes it
     nl: loads.nodalLoadList.map((load) => (load.lcs ? [load.target, load.values, true] : [load.target, load.values])),
     pd: (loads.prescribedBC ?? []).map((bc) => [bc.target, bc.prescribedValues]),
+    // The modal analysis' masses: [node, kg] and [member, kg/m]
+    nm: loads.nodalMassList.map((mass) => [mass.target, mass.mass]),
+    em: loads.elementMassList.map((mass) => [mass.target, mass.mass]),
   }
 
   // Empty lists are left out and the dimension lines always written, in the app's key order
   const model: Record<string, unknown[]> = {}
-  for (const key of ['n', 'e', 'm', 'cs', 'el', 'ecl', 'etl', 'etr', 'nl', 'pd'] as const) {
+  for (const key of ['n', 'e', 'm', 'cs', 'el', 'ecl', 'etl', 'etr', 'nl', 'pd', 'nm', 'em'] as const) {
     if (rows[key].length > 0) model[key] = rows[key]
   }
   model.d = []

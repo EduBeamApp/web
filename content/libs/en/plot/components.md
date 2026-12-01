@@ -39,6 +39,7 @@ Draws a plane structure and its results. Guide: [StructurePlot](/plot/structure-
 | `fontSize` | `number` | `13`, compact `11.5` | Text size |
 | `diagramSize` | `number` | `48`, compact `26` | Length of the largest diagram ordinate |
 | `deformedSize` | `number` | `30`, compact `18` | Largest displacement on the deformed shape |
+| `displacementValues` | `boolean` | `true` | Write the deformed shape's largest displacement; `false` for a [vibration mode](/plot/structure-plot#a-vibration-mode), whose size means nothing |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Fixed px per SI unit for a result, overriding `diagramSize` or `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M on the tension side; `false` for the compression side |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Values upright, or turned along their ordinate |

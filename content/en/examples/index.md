@@ -1,5 +1,5 @@
 ---
-description: "Six solved beams, frames and trusses that open in EduBeam with one click, each with exercises, what to look for and answers to check your hand calculation."
+description: "Nine solved beams, frames and trusses, six static and three vibrating, that open in EduBeam with one click, each with exercises, what to look for and answers to check your hand calculation."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Each tile below is a live, solved model. Click one to open it in [EduBeam]{.edub
 
 The same models are in the app under **☰ → Examples**, and [run.edubeam.app/?panel=examples](https://run.edubeam.app/?panel=examples){target="_blank"} opens that gallery directly.
 
-::callout{type="info" title="One member type for all six"}
-Every example uses the same steel member: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (so $EI = 17\,548$ kNm²), an area of $1\ \text{m}^2$ and a shear stiffness so large that axial and shear deformation are negligible. The textbook formulas for slender beams therefore match the app to every digit shown. The section height is $1$ m, which matters only for the temperature load.
+::callout{type="info" title="One member type for all of them"}
+Every example uses the same steel member: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (so $EI = 17\,548$ kNm²), an area of $1\ \text{m}^2$ and a shear stiffness so large that axial and shear deformation are negligible. The textbook formulas for slender beams therefore match the app to every digit shown. The section height is $1$ m, which matters only for the temperature load. The shear frame's floors alone are a hundred times stiffer in bending, and the vibration examples get their mass only from the masses placed on them: the material's density is not used.
 ::
 
 ## Suggested exercises
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - A statically determinate beam is free to expand and bend, so there are no internal forces. B slides out by $\alpha \Delta T_c L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1.92$ mm. The cooler bottom shortens, so the beam arches upwards with curvature $\kappa = \alpha (\Delta T_b - \Delta T_t)/h = -1.2 \cdot 10^{-4}$ 1/m: the ends turn by $\kappa L/2 = 0.48$ mrad and mid-span rises by $\kappa L^2/8 = 0.96$ mm.
 - With both ends held in x: $N = -EA\alpha\Delta T_c = -50\,400$ kN, compression. The size comes from the placeholder area of 1 m²; an IPE 200 with 28.48 cm² would take 143.5 kN.
 - With both ends clamped: a constant moment $EI\alpha(\Delta T_b - \Delta T_t)/h = 2.11$ kNm along the whole beam.
+::
+
+## Vibration {#vibration}
+
+The last three examples open in the [modal analysis](/essentials/modal-analysis): instead of loads they carry masses, and the mode bar under the drawing gives each mode's frequency $f$, period $T$ and circular frequency $\omega$. Their answers are frequencies, so check them in the mode bar or in the *Results* tab.
+
+### Mass on a cantilever {#exercise-mass-on-a-cantilever}
+
+A 3 m cantilever, clamped at A, with a 500 kg mass at its free end B. The beam itself has no mass.
+
+::model-figure{caption="Clamped at A, 500 kg at B: the first mode"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Find the stiffness of the tip, the force that deflects it by 1 m, then $\omega$, $f$ and $T$ of the mass swinging up and down. Compare them with mode 1.
+2. Double the mass to 1000 kg. By how much does the frequency change?
+3. Back at 500 kg, make the cantilever 6 m long: drag B, or change its x in the *Nodes* tab.
+
+**Look for** mode 2, at a much higher frequency: what is the mass doing there, and which stiffness holds it?
+
+::callout{type="details" title="Answers"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, so $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62.45$ rad/s, $f = \omega/2\pi = 9.939$ Hz and $T = 1/f = 0.1006$ s.
+- $f \propto 1/\sqrt{m}$: twice the mass gives $9.939/\sqrt{2} = 7.028$ Hz.
+- $f \propto L^{-3/2}$: twice the length gives $9.939/2^{3/2} = 3.514$ Hz.
+- Mode 2 moves the mass along the beam, which only the axial stiffness $EA/L = 7 \cdot 10^7$ kN/m resists: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, far above the bending mode.
+::
+
+### Two-storey shear frame {#exercise-two-storey-shear-frame}
+
+Two storeys, each 3 m high and 5 m wide, on columns clamped at A and B. The floors are a hundred times stiffer in bending than the columns, and each carries 4 t, 2000 kg at either end.
+
+::model-figure{caption="Floors of 4 t on flexible columns: the first mode, both storeys swaying the same way"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Treat the floors as rigid: each storey is then a spring of stiffness $k = 2 \cdot 12EI/h^3$, its two columns clamped at both ends, and each floor a mass $m$. Write the two equations of motion and find $f_1$ and $f_2$.
+2. Find the mode shapes: how far does the top floor move for every metre the first floor moves, in each mode? Compare them with modes 1 and 2.
+3. Make the floors as flexible as the columns: in the *Cross sections* tab, give section 2 the same $I_y$ as section 1.
+
+**Look for** the two modes: in the first both floors sway the same way, in the second against each other. The six modes above them, at hundreds of hertz, stretch the columns and floors along their axes.
+
+::callout{type="details" title="Answers"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m and $m = 4000$ kg. The equations $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ and $m\ddot{x}_2 - kx_1 + kx_2 = 0$ give $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, so $f_1 = 6.142$ Hz and $f_2 = 16.08$ Hz. The app gives 6.087 and 16.03 Hz, a little lower, because the floors are stiff but not rigid.
+- The top floor moves $x_2/x_1 = 1.618$ times as far as the first floor in mode 1 (the app 1.630) and $-0.618$ times in mode 2 (the app $-0.613$).
+- With flexible floors the column tops turn, and the storeys are much softer: 3.922 Hz and 13.66 Hz. The shear-frame model no longer holds.
+::
+
+### Beam with its own mass {#exercise-beam-with-its-own-mass}
+
+A simply supported 6 m beam whose mass is its own, 50 kg/m, spread along three elements of 2 m.
+
+::model-figure{caption="Simply supported, 50 kg/m: the first mode, one half sine wave"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Find the first three natural frequencies by hand, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Compare them with modes 1 to 3. Which mode does the model describe well, and which not?
+3. Divide every element in two: click it → **Split in half**. Both halves keep the 50 kg/m. Compare again.
+
+**Look for** the mode shapes: one, two and three half sine waves, the higher ones drawn with ever fewer elements per wave.
+
+::callout{type="details" title="Answers"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592.4$ m²/s, so $\omega_1 = (\pi/6)^2 \cdot 592.4 = 162.4$ rad/s: $f_1 = 25.85$ Hz, $f_2 = 4f_1 = 103.4$ Hz and $f_3 = 9f_1 = 232.6$ Hz.
+- Three elements: 25.87 Hz, 104.6 Hz and 258.2 Hz. The first mode is within 0.1 %, the second 1 % high, the third 11 %: with three elements for three half waves, a cubic shape per element cannot follow it.
+- Six elements: 25.85 Hz, 103.5 Hz and 233.6 Hz, the third now within 0.4 %. A mass along an element is not exact, unlike everything in the static analysis, so dividing members pays off; see [Divide members for higher modes](/essentials/modal-analysis#divide-members).
 ::
 
 ## Worked tutorials

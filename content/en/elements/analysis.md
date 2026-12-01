@@ -1,5 +1,5 @@
 ---
-description: "The direct stiffness method as EduBeam runs it, worked by hand on a propped cantilever: DOF numbering, assembly, supports, reactions and member results."
+description: "The direct stiffness method as EduBeam runs it, worked by hand on a propped cantilever: DOF numbering, assembly, supports, reactions and member results, and the modal analysis of natural frequencies."
 source: site
 ---
 
@@ -170,6 +170,42 @@ A structure that can move without deforming has a singular stiffness matrix and 
 3. **After solving**, a displacement or rotation larger than $10^6$ m or rad means the matrix was singular in all but round-off. EduBeam names the nodes and directions that move: *Structure is unstable: … moves practically without resistance.* A material or cross section entered as zero, or in the wrong unit, ends up here too.
 
 A rotation that nothing is connected to, at a node where every member is hinged, is not a mechanism: the solver leaves it at zero. [Troubleshooting](/reference/troubleshooting#no-results-are-drawn) explains every message and how to fix it.
+
+## Natural vibration {#modal-analysis}
+
+The [modal analysis](/essentials/modal-analysis) uses the same numbering, the same element stiffness matrices and the same split of free and supported DOFs. Instead of a load vector it assembles a **mass matrix** $\mathbf{M}$, and instead of a system of equations it solves an eigenvalue problem. A free, undamped structure moving as $\mathbf{r}(t) = \mathbf{x}\sin\omega t$ satisfies $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, that is
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Each solution is a mode: its circular frequency $\omega$, its frequency $f = \omega/2\pi$, its period $T = 1/f$ and its shape $\mathbf{x}$. The supports hold their DOFs at zero, so only the free blocks take part; loads play no part at all.
+
+**The mass matrix.** A nodal mass $m$ adds $m$ on the diagonal at the node's $u$ and $w$, and nothing at $\varphi$: a point mass has no rotational inertia. An element mass $\mu$ [kg/m] adds the element's **consistent** mass matrix, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, built from the same shape functions $\mathbf{N}$ as the deflection and turned into global axes as the stiffness is. For a slender member its bending part is the classic
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+over $(w_1, \varphi_1, w_2, \varphi_2)$, with the signs of EduBeam's [z-down, counter-clockwise axes](/elements/beam#local-stiffness-matrix), and its axial part $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ over $(u_1, u_2)$. A hinged end is condensed as in the stiffness. Unlike the stiffness, this matrix is not exact: a cubic shape describes a member's lowest mode well and its higher ones, with waves shorter than the member, less and less. That is why the modal analysis, unlike the static one, gets better when a member is [divided into several elements](/essentials/modal-analysis#divide-members).
+
+**Massless DOFs.** A DOF with no mass on it, such as the rotation under a point mass, has no inertia: at every instant it takes the position its stiffness gives it. Splitting the free DOFs into those with mass, $m$, and those without, $s$, the rows of the massless ones say $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. They are condensed out, as an end hinge is:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+So there are as many modes as DOFs with mass. For the [mass on a cantilever](/essentials/modal-analysis#check-by-hand), condensing the tip rotation out of the beam's end block leaves $3EI/L^3$ for the tip deflection, and the one bending mode is $\omega^2 = 3EI/(mL^3)$.
+
+**Solving.** $\mathbf{M}_{mm}$ is symmetric and positive definite, so its Cholesky factor $\mathbf{L}$ turns the problem into an ordinary symmetric one, $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ with $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, solved for all its eigenvalues at once by Householder reduction and QL iterations. The modes are sorted lowest first, and each shape is scaled so that $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; its size means nothing else. A mechanism that carries mass gives $\omega = 0$, a mode at 0 Hz. A mechanism without mass makes $\mathbf{K}_{ss}$ singular, and is reported as an error.
 
 ## Run the solver yourself {#library}
 

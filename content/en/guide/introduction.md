@@ -34,7 +34,7 @@ European and US libraries, or any polygon you draw, with $A$, $I_y$, $I_z$, $I_{
 **N**, **V** and **M** diagrams, the deformed shape, reactions, nodal displacements, end forces and element stiffness matrices.
 :::
 :::card{title="Analysis" icon="lucide:calculator" to="/elements/analysis"}
-Linear statics, exact for the linear model: there is no mesh to refine. A structure that can't stand is explained, and its motion animated.
+Linear statics, exact for the linear model: there is no mesh to refine. A structure that can't stand is explained, and its motion animated. A [modal analysis](/essentials/modal-analysis) finds natural frequencies and mode shapes.
 :::
 :::card{title="Files" icon="lucide:folder-open" to="/essentials/import-export"}
 Projects as JSON, whole models as links, drawings as PNG or SVG, results as CSV. Replaced models are kept, and nothing leaves your device.
@@ -50,7 +50,7 @@ Knowing the limits up front saves time:
 
 ::div{.limits}
 - **2D only.** No out-of-plane behaviour, no 3D frames.
-- **Linear static only.** No second-order (P–Δ) effects, buckling, dynamics or plasticity.
+- **Linear statics and free vibration only.** No second-order (P–Δ) effects, buckling, response to loads that change in time, or plasticity.
 - **One load case.** No combinations or envelopes: save each case as its own file or link.
 - **No self-weight.** Apply it as a line load.
 - **No design checks.** EduBeam gives internal forces and displacements; code checks are yours.

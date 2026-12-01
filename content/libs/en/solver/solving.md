@@ -77,6 +77,6 @@ Each doubling of the model costs six to nine times as long.
 
 Every exercise, frame and truss of a structural analysis course fits easily. It is not meant for models of thousands of members.
 
-## No other analyses
+## Other analyses
 
-This version solves linear statics only. The source contains an eigenvalue solver for natural frequencies, but it is not part of the published package: `EigenValueDynamicSolver` cannot be imported from `@edubeam/fem`.
+Besides linear statics, 0.4.0 finds natural frequencies and mode shapes with `ModalSolver`: see [Natural vibration](/solver/vibration). There is no buckling, second-order or time-history analysis. The never-exported `EigenValueDynamicSolver` of earlier sources is gone, along with what it left behind on `LoadCase`, `Node` and `Beam2D`.

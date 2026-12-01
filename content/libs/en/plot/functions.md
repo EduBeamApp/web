@@ -39,7 +39,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 | `background` | `true` | Paint the background in `paper`; `false` leaves it transparent |
 | `title` | none | Written as the SVG's `<title>` |
 | `reserve`, `reserveLabelModes`, `reserveReactionLabels` | none | Layers, label styles and reaction label styles to make room for besides those drawn, so the files of a build-up line up: [A build-up in Beamer](/plot/slides#a-build-up-in-beamer) |
-| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | The same meaning as the component's props |
+| `units`, `numberFormat`, `compact`, `diagramSize`, `deformedSize`, `displacementValues`, `momentOnTensionSide`, `resultLabelMode`, `reactionLabels` | as `StructurePlot` | The same meaning as the component's props |
 
 `PRINT_COLORS` are the EduBeam app's colours on white: ink `#16182b`, normal force `#2222ff`, shear force `#00af00`, bending moment `#ff2222`, loads `#ff8700`, reactions `#a020f0`. Every label is written twice, a halo in the background colour under the text, because not every SVG program understands `paint-order`, and a subscript, as in the reaction names *A<sub>x</sub>*, is a `tspan` with plain numbers that Word and Inkscape read. Without `reserve`, a file is fitted to the layers it draws.
 
@@ -56,7 +56,7 @@ To use the file:
 | Export | Signature | Does |
 | --- | --- | --- |
 | `modelFromSolver` | `(solver: Solver, options?: FromSolverOptions) => PlotModel` | Reads a solver into the plain [plot model](/plot/model); results only for a solved load case |
-| `FromSolverOptions` | type | `{ loadCase?: number }`, an index into `solver.loadCases` |
+| `FromSolverOptions` | type | `{ loadCase?: number; mode?: number }`: an index into `solver.loadCases`, and for a solved `ModalSolver` an index into `solver.modes`, whose shape the results then carry: [A vibration mode](/plot/model#a-vibration-mode) |
 
 ## Piecewise polynomials {#piecewise-polynomials}
 
@@ -91,7 +91,7 @@ Types: `Piece`, `Piecewise`, `Side` (`'left' \| 'right'`), `Extreme`, `CubicSegm
 | `formatNumber` | `(value, format?) => string` | The number with a true minus sign, never −0 |
 | `formatQuantity` | `(si, unit, format?) => string` | `"36 kN"`: an SI value in a unit, with a narrow no-break space |
 
-A `Unit` is `{ symbol, scale }`, display value = SI value × `scale`. `Units` has one for each `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation` and `temperature`.
+A `Unit` is `{ symbol, scale }`, display value = SI value × `scale`. `Units` has one for each `UnitKind`: `force`, `moment`, `distributed`, `length`, `displacement`, `rotation`, `temperature`, and from 0.4.0 `mass` and `massPerLength`, kg and kg/m in both `KN_UNITS` and `SI_UNITS`. A `Units` object you write in full needs the two mass units too; `resolveUnits` fills them in.
 
 ```ts
 import { formatQuantity, KN_UNITS } from '@edubeam/plot'
