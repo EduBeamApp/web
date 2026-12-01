@@ -100,4 +100,6 @@ writeFileSync('beam.json', JSON.stringify(modelFromSolver(solver)))
 
 Stránka, která obrázek zobrazuje, pak nic nepočítá: práce proběhne jednou, při buildu. Stranu komponenty ukazuje stránka [Vkládání do stránek](/cs/plot/embedding#ship-the-drawing-not-the-solver) a formát dat stránka [Model pro vykreslení](/cs/plot/model).
 
+Vlastní tvar `ModalSolver` vykreslíte z `modelFromSolver(modal, { mode: 0 })`, i s hmotami: viz [Vlastní tvar kmitání](/cs/plot/structure-plot#a-vibration-mode).
+
 Vše ostatní, od barev přes hodnoty po najetí myší až po zatížení, která lze posouvat myší, najdete v [dokumentaci @edubeam/plot](/cs/plot/getting-started).

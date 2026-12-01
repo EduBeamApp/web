@@ -11,7 +11,7 @@ Stručné odpovědi, každá s odkazem na stránku, která téma probírá podr
 
 ### Co je EduBeam? {#what-is-edubeam}
 
-Bezplatná open-source aplikace pro lineární statický výpočet rovinných nosníků, rámů a příhradových konstrukcí, určená studentům, vyučujícím a inženýrům, kteří chtějí okamžitou zpětnou vazbu. Běží v prohlížeči. Co umí a co ne, najdete v [Úvodu](/cs/guide/introduction).
+Bezplatná open-source aplikace pro lineární statický výpočet rovinných nosníků, rámů a příhradových konstrukcí a pro jejich vlastní frekvence a vlastní tvary, určená studentům, vyučujícím a inženýrům, kteří chtějí okamžitou zpětnou vazbu. Běží v prohlížeči. Co umí a co ne, najdete v [Úvodu](/cs/guide/introduction).
 
 ### Je opravdu zdarma? Potřebuji účet? {#is-it-really-free-do-i-need-an-account}
 
@@ -67,7 +67,7 @@ Pro podporu přidejte na nosník uzel myší (tlačítko **Přidat uzel** s iko
 
 ### Lze zadat vlastní tíhu? {#can-i-apply-self-weight}
 
-Automaticky ne: hustota materiálu se při statickém výpočtu nepoužívá. Zadejte vlastní tíhu jako rovnoměrné spojité zatížení $f_z = \rho g A$, například pro IPE 200 $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, tedy 0,22 kN/m.
+Automaticky ne: hustota materiálu se při statickém výpočtu nepoužívá. Zadejte vlastní tíhu jako rovnoměrné spojité zatížení $f_z = \rho g A$, například pro IPE 200 $7850 \cdot 9{,}81 \cdot 28{,}48 \cdot 10^{-4} = 219$ N/m, tedy 0,22 kN/m. Pro [modální analýzu](/cs/essentials/modal-analysis#what-a-mass-means) zadejte vlastní hmotnost prutu stejným způsobem, jako hmotu na prvku $\rho A = 22{,}4$ kg/m.
 
 ### Lze modelovat šikmé podpory? {#can-i-model-inclined-supports}
 
@@ -97,7 +97,7 @@ EduBeam používá Timošenkovy nosníkové prvky, takže průhyb zahrnuje i sm
 
 ### Jak přesné jsou výsledky? Potřebuji víc prvků? {#how-accurate-are-the-results-do-i-need-more-elements}
 
-Při lineárním statickém výpočtu je nosníkový prvek přesný pro všechny typy zatížení, které EduBeam nabízí, takže na každý prut stačí jeden prvek a žádnou síť není potřeba zjemňovat. Další uzly přidávejte jen tam, kde potřebujete podporu, kloub, změnu průřezu, uzlové zatížení nebo kde chcete odečíst posun. Viz [Přesnost výpočtu](/cs/essentials/results#precision-and-accuracy).
+Při lineárním statickém výpočtu je nosníkový prvek přesný pro všechny typy zatížení, které EduBeam nabízí, takže na každý prut stačí jeden prvek a žádnou síť není potřeba zjemňovat. Další uzly přidávejte jen tam, kde potřebujete podporu, kloub, změnu průřezu, uzlové zatížení nebo kde chcete odečíst posun. Viz [Přesnost výpočtu](/cs/essentials/results#precision-and-accuracy). Výjimkou je [modální analýza](/cs/essentials/modal-analysis#divide-members): u hmoty po délce prutu popíše více prvků vyšší vlastní tvary lépe.
 
 ### Jak EduBeam výsledky počítá? {#how-does-edubeam-compute-the-results}
 

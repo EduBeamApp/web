@@ -51,7 +51,7 @@ Cara memakai file ini:
 
 [Soal latihan dan ujian](/id/plot/exercises#figures-for-latex-and-word) menulis file untuk soal dan kunci jawaban setiap mahasiswa.
 
-## Dari solver {#from-a-solver}
+## Dari solver {#a-standalone-svg-file}
 
 | Ekspor | Signature | Fungsinya |
 | --- | --- | --- |

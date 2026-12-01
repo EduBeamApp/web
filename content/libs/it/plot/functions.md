@@ -51,7 +51,7 @@ Per usare il file:
 
 [Esercizi e compiti](/it/plot/exercises#figures-for-latex-and-word) scrive un file per l’esercizio e la soluzione di ogni studente.
 
-## Da un solutore {#from-a-solver}
+## Da un solutore {#a-standalone-svg-file}
 
 | Export | Firma | Che cosa fa |
 | --- | --- | --- |

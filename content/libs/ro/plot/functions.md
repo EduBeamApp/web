@@ -51,7 +51,7 @@ Cum folosești fișierul:
 
 Scriptul de pe pagina [Exerciții și teste](/ro/plot/exercises#figures-for-latex-and-word) scrie câte un fișier pentru exercițiul și baremul fiecărui student.
 
-## Dintr-un solver {#from-a-solver}
+## Dintr-un solver {#a-standalone-svg-file}
 
 | Export | Semnătură | Ce face |
 | --- | --- | --- |

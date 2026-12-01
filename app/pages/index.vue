@@ -8,7 +8,7 @@ import { SITE_URL } from '~/lib/site-urls'
  * the page's Markdown (`content/<lang>/index.md`) still provides the language's SEO description.
  */
 const route = useRoute()
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
 const localePath = useLocalePath()
 const { appUrl } = useDocsNav()
 const { sitePath } = useSitePages()
@@ -68,6 +68,12 @@ const paths = [
   { id: 'examples', to: '/examples/' },
   { id: 'teaching', to: '/guide/teaching' },
 ] as const
+const modal = ['masses', 'modes', 'results'] as const
+const modalIcons = {
+  masses: 'lucide:weight',
+  modes: 'lucide:audio-waveform',
+  results: 'lucide:table-2',
+} as const
 const teachingIcons = {
   share: 'lucide:link',
   embed: 'lucide:presentation',
@@ -146,6 +152,39 @@ const teachingIcons = {
         <p class="text-pretty leading-relaxed text-muted lg:col-span-5">{{ t('home.model.lede') }}</p>
       </div>
       <HomeWhatYouModel class="mt-10" v-reveal="100" />
+    </section>
+
+    <!-- The modal analysis: natural frequencies and mode shapes, live. Shown in the languages its copy
+         is written in; the others get it once it is translated, rather than a block of English. -->
+    <section v-if="te('home.modal.title', locale)" id="modal-analysis" class="border-t border-rule">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
+        <div v-reveal class="min-w-0 lg:col-span-5">
+          <h2 class="section-title text-balance text-ink">{{ t('home.modal.title') }}</h2>
+          <p class="mt-6 text-pretty leading-relaxed text-muted">{{ t('home.modal.lede') }}</p>
+          <ul class="mt-8 grid gap-y-6">
+            <li v-for="item in modal" :key="item" class="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-4">
+              <Icon :name="modalIcons[item]" class="mt-0.5 size-5 text-brand" />
+              <div>
+                <h3 class="font-medium text-ink">{{ t(`home.modal.items.${item}.title`) }}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">{{ t(`home.modal.items.${item}.body`) }}</p>
+              </div>
+            </li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            <NuxtLink :to="localePath('/essentials/modal-analysis')" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline hover:underline-offset-4">
+              {{ t('home.modal.link') }}
+              <Icon name="lucide:arrow-right" class="size-4" />
+            </NuxtLink>
+            <NuxtLink :to="`${localePath('/examples/')}#vibration`" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline hover:underline-offset-4">
+              {{ t('home.modal.examplesLink') }}
+              <Icon name="lucide:arrow-right" class="size-4" />
+            </NuxtLink>
+          </div>
+        </div>
+        <div class="min-w-0 lg:col-span-7">
+          <HomeModalShapes v-reveal="100" />
+        </div>
+      </div>
     </section>
 
     <!-- The examples, live -->

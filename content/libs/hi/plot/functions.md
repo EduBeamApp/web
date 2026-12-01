@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [अभ्यास और प्रश्नपत्र](/hi/plot/exercises#figures-for-latex-and-word) पृष्ठ हर विद्यार्थी के अभ्यास और उत्तर कुंजी के लिए एक फ़ाइल लिखता है।
 
-## सॉल्वर से {#from-a-solver}
+## सॉल्वर से {#a-standalone-svg-file}
 
 | Export | Signature | क्या करता है |
 | --- | --- | --- |

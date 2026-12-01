@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [연습 문제와 시험](/ko/plot/exercises#figures-for-latex-and-word)에서는 학생별 문제와 정답지를 파일로 씁니다.
 
-## 솔버에서 {#from-a-solver}
+## 솔버에서 {#a-standalone-svg-file}
 
 | 내보내기 | 시그니처 | 하는 일 |
 | --- | --- | --- |

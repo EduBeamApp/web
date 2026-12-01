@@ -29,11 +29,12 @@ const LIBS_PAGES = scanLibs(CONTENT_DIR, CODES)
 /** The practice page, the exam builder and the libraries' landing pages, in the languages `VUE_PAGES` lists */
 const VUE_PAGES = vuePages()
 /**
- * The URLs of the libraries' pages and the Vue pages in the languages they are not translated
- * into yet. Nothing links to them, but each is prerendered as a small page that redirects to the
- * English one (`redirectPage`), so `/cs/solver` or `/cs/exam?e=…` typed or shared is never a 404.
+ * The URLs of every page, guide, library or Vue, in the languages it is not translated into yet.
+ * Nothing links to them, but each is prerendered as a small page that redirects to the English one
+ * (`redirectPage`), so `/cs/solver`, `/de/essentials/modal-analysis` or `/cs/exam?e=…` typed or
+ * shared is never a 404. Such a URL is not in the sitemap and no page names it as a translation.
  */
-const FALLBACK_ROUTES = [...VUE_PAGES, ...LIBS_PAGES].flatMap((page) =>
+const FALLBACK_ROUTES = [...DOCS_PAGES, ...VUE_PAGES, ...LIBS_PAGES].flatMap((page) =>
   CODES.filter((code) => !page.locales.includes(code)).map((code) => localizedPath(code, page.path))
 )
 const FALLBACK = new Set(FALLBACK_ROUTES)
@@ -158,6 +159,7 @@ export default defineNuxtConfig({
         'lucide:arrow-right',
         'lucide:arrow-up',
         'lucide:arrow-up-right',
+        'lucide:audio-waveform',
         'lucide:book-open',
         'lucide:bug',
         'lucide:calculator',
@@ -208,8 +210,10 @@ export default defineNuxtConfig({
         'lucide:share-2',
         'lucide:sigma',
         'lucide:spline',
+        'lucide:table-2',
         'lucide:triangle',
         'lucide:triangle-alert',
+        'lucide:weight',
         'lucide:x',
       ],
     },

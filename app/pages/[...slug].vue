@@ -5,13 +5,19 @@ const { prev, next } = useDocsNav()
 const sidebar = useTemplateRef<HTMLElement>('sidebar')
 useActiveInView(sidebar)
 
+// A page not written in this URL's language (`/de/essentials/modal-analysis` while it is English
+// only) redirects to its English page instead of being a 404
+const redirecting = useEnglishFallback()
+
 /** The page at this path - `/guide/x` or `/cs/guide/x` - as the docs always served it. */
 const path = computed(() => normalizePath(route.path))
-const { data: page } = await useAsyncData(`doc:${path.value}`, () => queryCollection('docs').path(path.value).first(), {
-  watch: [path],
-})
+const { data: page } = await useAsyncData(
+  `doc:${path.value}`,
+  () => (redirecting ? Promise.resolve(null) : queryCollection('docs').path(path.value).first()),
+  { watch: [path] }
+)
 
-if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+if (!redirecting && !page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 
 useSeoMeta({
   title: () => `${page.value?.title} | EduBeam`,

@@ -50,7 +50,7 @@ So verwenden Sie die Datei:
 
 Unter [Übungsaufgaben und Klausuren](/de/plot/exercises#figures-for-latex-and-word) entsteht für die Aufgabe und die Lösung jeder Studentin und jedes Studenten eine Datei.
 
-## Aus einem Solver {#from-a-solver}
+## Aus einem Solver {#a-standalone-svg-file}
 
 | Export | Signatur | Wirkung |
 | --- | --- | --- |

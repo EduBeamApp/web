@@ -51,7 +51,7 @@ A fájl felhasználása:
 
 A [Feladatok és dolgozatok](/hu/plot/exercises#figures-for-latex-and-word) oldal minden hallgató feladatához és megoldókulcsához kiír egy fájlt.
 
-## Számítómagból {#from-a-solver}
+## Számítómagból {#a-standalone-svg-file}
 
 | Export | Szignatúra | Mit csinál |
 | --- | --- | --- |

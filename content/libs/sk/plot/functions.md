@@ -51,7 +51,7 @@ Ako súbor použiť:
 
 Stránka [Príklady a písomky](/sk/plot/exercises#figures-for-latex-and-word) zapíše pre príklad každého študenta súbor so zadaním a súbor s kľúčom riešení.
 
-## Z riešiča {#from-a-solver}
+## Z riešiča {#a-standalone-svg-file}
 
 | Export | Signatúra | Čo robí |
 | --- | --- | --- |

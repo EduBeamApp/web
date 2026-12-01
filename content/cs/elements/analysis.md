@@ -1,5 +1,5 @@
 ---
-description: "Deformační metoda tak, jak ji počítá EduBeam, ručně na jednostranně vetknutém nosníku: kódová čísla, sestavení soustavy, podpory, reakce a výsledky na prvcích."
+description: "Deformační metoda tak, jak ji počítá EduBeam, ručně na jednostranně vetknutém nosníku: kódová čísla, sestavení soustavy, podpory, reakce a výsledky na prvcích a modální analýza vlastních frekvencí."
 source: site
 ---
 
@@ -170,6 +170,42 @@ Konstrukce, která se může pohybovat, aniž by se deformovala, má singulárn�
 3. **Po výpočtu** znamená posun nebo pootočení větší než $10^6$ m nebo rad, že matice byla až na zaokrouhlovací chyby singulární. EduBeam vypíše uzly a směry, ve kterých se konstrukce pohybuje: *Konstrukce je nestabilní – tyto pohyby nemají prakticky žádný odpor: …* Sem se dostanete i tehdy, když zadáte materiál nebo průřez jako nulu nebo ve špatné jednotce.
 
 Pootočení, ke kterému není nic připojeno, protože v uzlu jsou všechny pruty připojené kloubově, mechanismus není: řešič ho ponechá nulové. Všechna hlášení a postup, jak je odstranit, vysvětluje stránka [Řešení potíží](/cs/reference/troubleshooting#no-results-are-drawn).
+
+## Vlastní kmitání {#modal-analysis}
+
+[Modální analýza](/cs/essentials/modal-analysis) používá stejné očíslování, stejné matice tuhosti prvků i stejné rozdělení stupňů volnosti na volné a podepřené. Místo vektoru zatížení ale sestaví **matici hmotnosti** $\mathbf{M}$ a místo soustavy rovnic řeší problém vlastních čísel. Volná netlumená konstrukce, která se pohybuje jako $\mathbf{r}(t) = \mathbf{x}\sin\omega t$, splňuje $\mathbf{M}\ddot{\mathbf{r}} + \mathbf{K}\mathbf{r} = \mathbf{0}$, tedy
+
+$$
+\mathbf{K}_{uu}\,\mathbf{x} = \omega^2\,\mathbf{M}_{uu}\,\mathbf{x}.
+$$
+
+Každé řešení je jeden vlastní tvar: jeho kruhová frekvence $\omega$, frekvence $f = \omega/2\pi$, perioda $T = 1/f$ a tvar $\mathbf{x}$. Podpory drží své stupně volnosti na nule, takže se účastní jen bloky volných stupňů volnosti; zatížení nehraje žádnou roli.
+
+**Matice hmotnosti.** Uzlová hmota $m$ přidá $m$ na diagonálu u posunů $u$ a $w$ uzlu a u $\varphi$ nic: soustředěná hmota nemá rotační setrvačnost. Hmota na prvku $\mu$ [kg/m] přidá **konzistentní** matici hmotnosti prvku, $\int_0^L \mu\,\mathbf{N}^\mathsf{T}\mathbf{N}\,\mathrm{d}x$, sestavenou ze stejných tvarových funkcí $\mathbf{N}$ jako průhyb a transformovanou do globálních os stejně jako tuhost. U štíhlého prutu je její ohybová část klasická
+
+$$
+\frac{\mu L}{420}
+\begin{bmatrix}
+156 & -22L & 54 & 13L \\
+-22L & 4L^2 & -13L & -3L^2 \\
+54 & -13L & 156 & 22L \\
+13L & -3L^2 & 22L & 4L^2
+\end{bmatrix}
+$$
+
+pro $(w_1, \varphi_1, w_2, \varphi_2)$, se znaménky [os EduBeamu, z dolů a pootočení proti směru hodinových ručiček](/cs/elements/beam#local-stiffness-matrix), a její osová část $\frac{\mu L}{6}\left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ pro $(u_1, u_2)$. Kloub na konci prvku se kondenzuje stejně jako v tuhosti. Na rozdíl od tuhosti tato matice přesná není: kubický průběh dobře popíše nejnižší tvar prutu, ale jeho vyšší tvary, s vlnami kratšími než prut, čím dál hůř. Proto se modální analýza, na rozdíl od statického výpočtu, zpřesní, když prut [rozdělíte na více prvků](/cs/essentials/modal-analysis#divide-members).
+
+**Stupně volnosti bez hmoty.** Stupeň volnosti, na kterém není žádná hmota, například pootočení pod uzlovou hmotou, nemá setrvačnost: v každém okamžiku zaujme polohu, kterou mu dá jeho tuhost. Když volné stupně volnosti rozdělíme na ty s hmotou, $m$, a ty bez ní, $s$, řádky stupňů volnosti bez hmoty říkají $\mathbf{K}_{sm}\mathbf{x}_m + \mathbf{K}_{ss}\mathbf{x}_s = \mathbf{0}$. Vyloučí se kondenzací, stejně jako kloub na konci prvku:
+
+$$
+\mathbf{x}_s = -\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\,\mathbf{x}_m,
+\qquad
+\left(\mathbf{K}_{mm} - \mathbf{K}_{ms}\mathbf{K}_{ss}^{-1}\mathbf{K}_{sm}\right)\mathbf{x}_m = \omega^2\,\mathbf{M}_{mm}\,\mathbf{x}_m.
+$$
+
+Vlastních tvarů je tedy tolik, kolik je stupňů volnosti s hmotou. U [hmoty na konzole](/cs/essentials/modal-analysis#check-by-hand) zbude po kondenzaci pootočení konce z koncového bloku nosníku pro průhyb konce tuhost $3EI/L^3$ a jediný ohybový tvar má $\omega^2 = 3EI/(mL^3)$.
+
+**Řešení.** Matice $\mathbf{M}_{mm}$ je symetrická a pozitivně definitní, takže její Choleského rozklad $\mathbf{L}$ převede úlohu na obyčejný symetrický problém $\mathbf{L}^{-1}\mathbf{K}\,\mathbf{L}^{-\mathsf{T}}\,\mathbf{y} = \omega^2\mathbf{y}$ s $\mathbf{x} = \mathbf{L}^{-\mathsf{T}}\mathbf{y}$, který se řeší pro všechna vlastní čísla najednou Householderovou redukcí a iteracemi QL. Vlastní tvary se seřadí od nejnižšího a každý se normuje tak, aby $\mathbf{x}^\mathsf{T}\mathbf{M}\,\mathbf{x} = 1$; jiný význam jeho velikost nemá. Mechanismus, který nese hmotu, dá $\omega = 0$, tedy tvar s 0 Hz. Mechanismus bez hmoty udělá z $\mathbf{K}_{ss}$ singulární matici a EduBeam ho ohlásí jako chybu.
 
 ## Spusťte řešič sami {#library}
 

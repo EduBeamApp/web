@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 На странице [Упражнения и контрольные работы](/ru/plot/exercises#figures-for-latex-and-word) такие файлы записываются для упражнения и ответов каждого студента.
 
-## Из решателя {#from-a-solver}
+## Из решателя {#a-standalone-svg-file}
 
 | Экспорт | Сигнатура | Что делает |
 | --- | --- | --- |

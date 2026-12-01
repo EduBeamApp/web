@@ -51,7 +51,7 @@ Para usar o arquivo:
 
 [Exercícios e provas](/pt/plot/exercises#figures-for-latex-and-word) escreve um arquivo para o exercício e o gabarito de cada aluno.
 
-## A partir de um solver {#from-a-solver}
+## A partir de um solver {#a-standalone-svg-file}
 
 | Exportação | Assinatura | O que faz |
 | --- | --- | --- |

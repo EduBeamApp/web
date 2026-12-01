@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 Як записати файл із вправою та відповідями для кожного студента, показано на сторінці [Вправи та контрольні роботи](/uk/plot/exercises#figures-for-latex-and-word).
 
-## З розв’язувача {#from-a-solver}
+## З розв’язувача {#a-standalone-svg-file}
 
 | Експорт | Сигнатура | Що робить |
 | --- | --- | --- |

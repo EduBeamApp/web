@@ -25,7 +25,7 @@ domain.createCrossSection('IPE200', {
 | `e` | Modul pružnosti $E$ | Pa | vždy |
 | `g` | Modul pružnosti ve smyku $G$ | Pa | vždy, pokud `k` není obrovské (bez smykové deformace) |
 | `alpha` | Součinitel teplotní roztažnosti $\alpha$ | 1/K | změna teploty |
-| `d` | Hustota $\rho$ | kg/m³ | ve statickém výpočtu se nepoužívá |
+| `d` | Hustota $\rho$ | kg/m³ | nepoužívá se: nečte ji ani [`ModalSolver`](/cs/solver/vibration#masses) |
 
 Parametr, který vynecháte, má hodnotu **1**, ne nějakou obvyklou hodnotu, a nic vás neupozorní. Když u nosníku ze stránky Začínáme zapomenete `g`, vyjde průhyb 22 700 km.
 

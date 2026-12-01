@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [演習問題と試験](/ja/plot/exercises#figures-for-latex-and-word)では、学生ごとの問題と解答をそれぞれファイルに書き出しています。
 
-## ソルバーから {#from-a-solver}
+## ソルバーから {#a-standalone-svg-file}
 
 | エクスポート | シグネチャ | 機能 |
 | --- | --- | --- |

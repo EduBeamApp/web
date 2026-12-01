@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 หน้า [โจทย์และข้อสอบ](/th/plot/exercises#figures-for-latex-and-word) เขียนไฟล์สำหรับโจทย์และเฉลยของนักศึกษาทุกคน
 
-## จากตัวคำนวณ {#from-a-solver}
+## จากตัวคำนวณ {#a-standalone-svg-file}
 
 | Export | Signature | หน้าที่ |
 | --- | --- | --- |

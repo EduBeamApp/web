@@ -38,6 +38,7 @@ Vykreslí rovinnou konstrukci a její výsledky. Návod: [StructurePlot](/cs/pl
 | `fontSize` | `number` | `13`, compact `11.5` | Velikost textu |
 | `diagramSize` | `number` | `48`, compact `26` | Délka největší pořadnice průběhu |
 | `deformedSize` | `number` | `30`, compact `18` | Největší posunutí na deformovaném tvaru |
+| `displacementValues` | `boolean` | `true` | Vypsat největší posunutí deformovaného tvaru; `false` pro [vlastní tvar kmitání](/cs/plot/structure-plot#a-vibration-mode), jehož velikost nic neznamená |
 | `diagramScale` | `Partial<Record<ResultLayer, number>>` | – | Pevný počet px na jednotku SI pro výsledek; přepíše `diagramSize` nebo `deformedSize` |
 | `momentOnTensionSide` | `boolean` | `true` | M na tažené straně; `false` pro tlačenou stranu |
 | `resultLabelMode` | `'horizontal' \| 'axis'` | `'horizontal'` | Hodnoty psané vodorovně, nebo natočené podél pořadnice |

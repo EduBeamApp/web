@@ -79,7 +79,7 @@ beam.computeGlobalModeShape(first, 3).w
 // [0, 0.006625, 0.02319, 0.04472]: the shape at 4 points along the member, global z
 ```
 
-`getModeDisplacements(mode, dofs)` gives a node's displacements in its own axes, as `getUnknowns` does in statics. `computeGlobalModeShape(mode, n)` gives `{ u, w }` in global x and z at n + 1 points along the member, hinges included. [@edubeam/plot](/plot/functions#modelfromsolver) draws a mode with `modelFromSolver(modal, { mode: 0 })`.
+`getModeDisplacements(mode, dofs)` gives a node's displacements in its own axes, as `getUnknowns` does in statics. `computeGlobalModeShape(mode, n)` gives `{ u, w }` in global x and z at n + 1 points along the member, hinges included. [@edubeam/plot](/plot/functions#a-standalone-svg-file) draws a mode with `modelFromSolver(modal, { mode: 0 })`.
 
 ## How many modes
 

@@ -51,7 +51,7 @@ Pour utiliser le fichier :
 
 La page [Exercices et examens](/fr/plot/exercises#figures-for-latex-and-word) écrit un fichier pour l’énoncé et le corrigé de chaque étudiant.
 
-## À partir d’un solveur {#from-a-solver}
+## À partir d’un solveur {#a-standalone-svg-file}
 
 | Export | Signature | Rôle |
 | --- | --- | --- |

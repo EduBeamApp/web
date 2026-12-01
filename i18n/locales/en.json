@@ -275,6 +275,30 @@
         }
       }
     },
+    "modal": {
+      "title": "Natural frequencies and mode shapes",
+      "lede": "Switch the analysis from Linear static to Modal, and the same model gives its natural frequencies and mode shapes. Instead of loads, you give it masses.",
+      "items": {
+        "masses": {
+          "title": "Masses placed like loads",
+          "body": "A nodal mass in kg on a node, an element mass in kg/m along an element, placed with the load tool or from a node’s or an element’s menu. The material’s density is not used, so you decide what has mass."
+        },
+        "modes": {
+          "title": "Step through the modes",
+          "body": "The mode bar gives each mode’s frequency f, period T and circular frequency ω. Step through the modes, lowest first, and animate the one on show."
+        },
+        "results": {
+          "title": "In the tables and the report",
+          "body": "The Results tab lists every mode and its shape at the nodes. The report prints the model with its masses and up to six modes."
+        }
+      },
+      "link": "How the modal analysis works",
+      "examplesLink": "Three vibration examples",
+      "modeOf": "Mode {n} of {count}",
+      "prevMode": "Previous mode",
+      "nextMode": "Next mode",
+      "caption": "The app’s two-storey shear frame, solved on this page: floors of 4 t on flexible columns."
+    },
     "heritage": {
       "title": "Open source, with roots in the classroom",
       "body": "EduBeam carries on the desktop EduBeam, created at the Department of Mechanics of the Faculty of Civil Engineering, CTU in Prague, and it still opens that program’s session files. The web edition is free and open source, and so is {'@'}edubeam/fem, the solver behind every number on this page.",

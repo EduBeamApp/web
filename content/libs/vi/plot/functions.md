@@ -51,7 +51,7 @@ Cách dùng tệp:
 
 Trang [Bài tập và đề thi](/vi/plot/exercises#figures-for-latex-and-word) ghi một tệp cho đề bài và đáp án của từng sinh viên.
 
-## Từ bộ giải {#from-a-solver}
+## Từ bộ giải {#a-standalone-svg-file}
 
 | Export | Chữ ký | Tác dụng |
 | --- | --- | --- |

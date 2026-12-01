@@ -51,7 +51,7 @@ Dosyayı kullanmak için:
 
 [Alıştırmalar ve sınavlar](/tr/plot/exercises#figures-for-latex-and-word) sayfası her öğrencinin sorusu ve cevap anahtarı için bir dosya yazar.
 
-## Çözücüden {#from-a-solver}
+## Çözücüden {#a-standalone-svg-file}
 
 | Dışa aktarım | İmza | Ne yapar |
 | --- | --- | --- |

@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 Η σελίδα [Ασκήσεις και διαγωνίσματα](/el/plot/exercises#figures-for-latex-and-word) γράφει ένα αρχείο για την άσκηση και τις λύσεις κάθε φοιτητή.
 
-## Από έναν επιλυτή {#from-a-solver}
+## Από έναν επιλυτή {#a-standalone-svg-file}
 
 | Εξαγωγή | Υπογραφή | Τι κάνει |
 | --- | --- | --- |

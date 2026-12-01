@@ -83,6 +83,18 @@
       "temperature": {
         "title": "Teplotní zatížení",
         "blurb": "Prostě uložený nosník délky 8 m s rovnoměrnou a nerovnoměrnou změnou teploty."
+      },
+      "massOnCantilever": {
+        "title": "Hmota na konzole",
+        "blurb": "Hmota 500 kg na lehké konzole délky 3 m: jeden vlastní tvar napříč, ověřitelný ručně, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Dvoupodlažní rám",
+        "blurb": "Tuhé stropy po 4 t na poddajných sloupech: 1. tvar kmitají patra spolu, 2. tvar proti sobě."
+      },
+      "beamOwnMass": {
+        "title": "Nosník s vlastní hmotou",
+        "blurb": "Prostý nosník 6 m s hmotou 50 kg/m: vlastní tvary jsou půlvlny sinusovky, (nπ/L)²√(EI/μ)."
       }
     }
   },
@@ -262,6 +274,30 @@
           "body": "Jednotky SI nebo americké, osa z dolů nebo učebnicová osa y nahoru."
         }
       }
+    },
+    "modal": {
+      "title": "Vlastní frekvence a vlastní tvary",
+      "lede": "Přepněte výpočet z lineární statiky na modální analýzu a tentýž model vám dá vlastní frekvence a vlastní tvary kmitání. Místo zatížení mu zadáte hmoty.",
+      "items": {
+        "masses": {
+          "title": "Hmoty se zadávají jako zatížení",
+          "body": "Uzlová hmota v kg do uzlu, hmota na prvku v kg/m po celé délce prvku, zadaná nástrojem zatížení nebo z nabídky uzlu či prvku. Hustota materiálu se nepoužívá, takže o hmotnosti rozhodujete vy."
+        },
+        "modes": {
+          "title": "Vlastní tvary jeden po druhém",
+          "body": "Lišta pod výkresem uvádí u každého vlastního tvaru frekvenci f, periodu T a kruhovou frekvenci ω. Tvary procházíte od nejnižšího a zobrazený tvar si můžete přehrát jako animaci."
+        },
+        "results": {
+          "title": "V tabulkách i v protokolu",
+          "body": "Záložka Výsledky vypíše všechny vlastní tvary a jejich hodnoty v uzlech. Protokol obsahuje model s hmotami a až šest vlastních tvarů."
+        }
+      },
+      "link": "Jak funguje modální analýza",
+      "examplesLink": "Tři příklady kmitání",
+      "modeOf": "Vlastní tvar {n} z {count}",
+      "prevMode": "Předchozí vlastní tvar",
+      "nextMode": "Další vlastní tvar",
+      "caption": "Dvoupodlažní rám z příkladů v aplikaci, vyřešený přímo na této stránce: stropy po 4 t na poddajných sloupech."
     },
     "heritage": {
       "title": "Open source s kořeny ve výuce",

@@ -51,7 +51,7 @@ writeFileSync('frame.svg', structureSvg(frame, { layers: ['members', 'supports',
 
 [习题与测验](/zh/plot/exercises#figures-for-latex-and-word)为每名学生的题目和参考答案各写出一个文件。
 
-## 从求解器读取 {#from-a-solver}
+## 从求解器读取 {#a-standalone-svg-file}
 
 | 导出 | 签名 | 作用 |
 | --- | --- | --- |

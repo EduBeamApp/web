@@ -1,5 +1,5 @@
 ---
-description: "Šest vyřešených nosníků, rámů a příhradových konstrukcí, které otevřete v EduBeamu jedním kliknutím, s náměty na cvičení a výsledky ke kontrole ručního výpočtu."
+description: "Devět vyřešených nosníků, rámů a příhradových konstrukcí, šest statických a tři kmitající, které otevřete v EduBeamu jedním kliknutím, s náměty na cvičení a výsledky ke kontrole ručního výpočtu."
 source: site
 ---
 
@@ -12,8 +12,8 @@ Každá dlaždice níže je živý, vyřešený model. Po kliknutí se otevře v
 
 Tytéž modely najdete v aplikaci pod **☰ → Příklady** a odkaz [run.edubeam.app/?panel=examples&lang=cs](https://run.edubeam.app/?panel=examples&lang=cs){target="_blank"} otevře galerii přímo.
 
-::callout{type="info" title="Stejné prvky ve všech šesti příkladech"}
-Všechny příklady používají stejné ocelové prvky: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (takže $EI = 17\,548$ kNm²), plochu $1\ \text{m}^2$ a tak velkou smykovou tuhost, že osová i smyková deformace jsou zanedbatelné. Učebnicové vzorce pro štíhlé nosníky se proto s výsledky aplikace shodují ve všech zobrazených číslicích. Výška průřezu je $1$ m, na čemž záleží jen u teplotního zatížení.
+::callout{type="info" title="Stejné prvky ve všech příkladech"}
+Všechny příklady používají stejné ocelové prvky: $E = 210$ GPa, $I_y = 8356\ \text{cm}^4$ (takže $EI = 17\,548$ kNm²), plochu $1\ \text{m}^2$ a tak velkou smykovou tuhost, že osová i smyková deformace jsou zanedbatelné. Učebnicové vzorce pro štíhlé nosníky se proto s výsledky aplikace shodují ve všech zobrazených číslicích. Výška průřezu je $1$ m, na čemž záleží jen u teplotního zatížení. Jen stropy dvoupodlažního rámu jsou v ohybu stokrát tužší a příklady kmitání mají jen ty hmoty, které jsou v nich zadané: hustota materiálu se nepoužívá.
 ::
 
 ## Náměty na cvičení {#suggested-exercises}
@@ -211,6 +211,100 @@ show: [nodeLabels, dimensions]
 - Staticky určitý nosník se může volně prodloužit i prohnout, takže žádné vnitřní síly nevzniknou. Bod B se posune ven o $\alpha \Delta T_s L = 12 \cdot 10^{-6} \cdot 20 \cdot 8 = 1{,}92$ mm. Chladnější dolní vlákna se zkrátí, takže se nosník vyklene nahoru s křivostí $\kappa = \alpha (\Delta T_d - \Delta T_h)/h = -1{,}2 \cdot 10^{-4}$ 1/m: konce se pootočí o $\kappa L/2 = 0{,}48$ mrad a střed rozpětí se zvedne o $\kappa L^2/8 = 0{,}96$ mm.
 - S oběma konci drženými ve směru x: $N = -EA\alpha\Delta T_s = -50\,400$ kN, tlak. Tak velká síla vychází z modelové plochy 1 m²; IPE 200 s plochou 28,48 cm² by přenášel 143,5 kN.
 - S oběma konci vetknutými: konstantní moment $EI\alpha(\Delta T_d - \Delta T_h)/h = 2{,}11$ kNm po celé délce nosníku.
+::
+
+## Kmitání {#vibration}
+
+Poslední tři příklady se otevřou v [modální analýze](/cs/essentials/modal-analysis): místo zatížení nesou hmoty a lišta vlastních tvarů pod výkresem uvádí u každého tvaru frekvenci $f$, periodu $T$ a kruhovou frekvenci $\omega$. Výsledkem jsou frekvence, takže je ověřte v liště nebo na záložce *Výsledky*.
+
+### Hmota na konzole {#exercise-mass-on-a-cantilever}
+
+Konzola délky 3 m, vetknutá v A, s hmotou 500 kg na volném konci B. Nosník sám žádnou hmotnost nemá.
+
+::model-figure{caption="Vetknutí v A, 500 kg v B: 1. vlastní tvar"}
+---
+nodes: { A: [0, 0], B: [3, 0] }
+supports: { A: fixed }
+members: [[A, B]]
+loads:
+  - { node: B, mass: 500 }
+mode: 1
+show: [nodeLabels, dimensions]
+---
+::
+
+1. Určete tuhost konce konzoly, tedy sílu, která ho prohne o 1 m, a z ní $\omega$, $f$ a $T$ hmoty kmitající nahoru a dolů. Porovnejte je s 1. vlastním tvarem.
+2. Zdvojnásobte hmotu na 1000 kg. Jak se změní frekvence?
+3. Vraťte hmotu na 500 kg a prodlužte konzolu na 6 m: přetáhněte uzel B, nebo změňte jeho souřadnici x na záložce *Uzly*.
+
+**Všimněte si** 2. vlastního tvaru s mnohem vyšší frekvencí: co v něm dělá hmota a jaká tuhost ji drží?
+
+::callout{type="details" title="Řešení"}
+- $k = 3EI/L^3 = 3 \cdot 17\,548/3^3 = 1950$ kN/m, takže $\omega = \sqrt{k/m} = \sqrt{1\,949\,800/500} = 62{,}45$ rad/s, $f = \omega/2\pi = 9{,}939$ Hz a $T = 1/f = 0{,}1006$ s.
+- $f \propto 1/\sqrt{m}$: dvojnásobná hmota dá $9{,}939/\sqrt{2} = 7{,}028$ Hz.
+- $f \propto L^{-3/2}$: dvojnásobná délka dá $9{,}939/2^{3/2} = 3{,}514$ Hz.
+- 2. vlastní tvar pohybuje hmotou podél nosníku, kde jí brání jen osová tuhost $EA/L = 7 \cdot 10^7$ kN/m: $f = \sqrt{EA/(mL)}/2\pi = 1883$ Hz, vysoko nad ohybovým tvarem.
+::
+
+### Dvoupodlažní rám {#exercise-two-storey-shear-frame}
+
+Dvě podlaží, každé vysoké 3 m a široké 5 m, na sloupech vetknutých v A a B. Stropy jsou v ohybu stokrát tužší než sloupy a každý nese 4 t, po 2000 kg na každém konci.
+
+::model-figure{caption="Stropy po 4 t na poddajných sloupech: 1. vlastní tvar, obě podlaží se kývají stejným směrem"}
+---
+nodes: { A: [0, 0], B: [5, 0], C: [0, -3], D: [5, -3], E: [0, -6], F: [5, -6] }
+supports: { A: fixed, B: fixed }
+members: [[A, C], [B, D], [C, E], [D, F], { nodes: [C, D], iy: 8.356e-3 }, { nodes: [E, F], iy: 8.356e-3 }]
+loads:
+  - { node: C, mass: 2000 }
+  - { node: D, mass: 2000 }
+  - { node: E, mass: 2000 }
+  - { node: F, mass: 2000 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Považujte stropy za tuhé: každé podlaží je pak pružina o tuhosti $k = 2 \cdot 12EI/h^3$, se dvěma sloupy vetknutými na obou koncích, a každý strop hmota $m$. Sestavte dvě pohybové rovnice a určete $f_1$ a $f_2$.
+2. Určete vlastní tvary: o kolik se v každém tvaru posune horní strop na každý metr posunu prvního stropu? Porovnejte je s 1. a 2. vlastním tvarem.
+3. Udělejte stropy stejně poddajné jako sloupy: na záložce *Průřezy* zadejte průřezu 2 stejné $I_y$, jaké má průřez 1.
+
+**Všimněte si** obou tvarů: v prvním se stropy kývají stejným směrem, ve druhém proti sobě. Šest tvarů nad nimi, se stovkami hertzů, protahuje a stlačuje sloupy a stropy v jejich osách.
+
+::callout{type="details" title="Řešení"}
+- $k = 24 \cdot 17\,548/3^3 = 15\,598$ kN/m a $m = 4000$ kg. Rovnice $m\ddot{x}_1 + 2kx_1 - kx_2 = 0$ a $m\ddot{x}_2 - kx_1 + kx_2 = 0$ dávají $\omega^2 = \frac{k}{m}\cdot\frac{3 \mp \sqrt{5}}{2}$, takže $f_1 = 6{,}142$ Hz a $f_2 = 16{,}08$ Hz. Aplikace dává 6,087 a 16,03 Hz, o něco méně, protože stropy jsou tuhé, ale ne nekonečně.
+- Horní strop se v 1. tvaru posune $x_2/x_1 = 1{,}618$krát víc než první strop (aplikace 1,630) a ve 2. tvaru $-0{,}618$krát (aplikace $-0{,}613$).
+- S poddajnými stropy se hlavy sloupů pootáčejí a podlaží jsou mnohem měkčí: 3,922 Hz a 13,66 Hz. Předpoklad tuhých stropů už neplatí.
+::
+
+### Nosník s vlastní hmotou {#exercise-beam-with-its-own-mass}
+
+Prostý nosník délky 6 m, jehož hmota je jeho vlastní, 50 kg/m, rozložená na tři prvky po 2 m.
+
+::model-figure{caption="Prostý nosník, 50 kg/m: 1. vlastní tvar, jedna půlvlna sinusovky"}
+---
+nodes: { 1: [0, 0], 2: [2, 0], 3: [4, 0], 4: [6, 0] }
+supports: { 1: pin, 4: roller }
+members: [[1, 2], [2, 3], [3, 4]]
+loads:
+  - { member: 1, mass: 50 }
+  - { member: 2, mass: 50 }
+  - { member: 3, mass: 50 }
+mode: 1
+show: [nodeLabels]
+---
+::
+
+1. Určete ručně první tři vlastní frekvence, $\omega_n = \left(\frac{n\pi}{L}\right)^2\sqrt{\frac{EI}{\mu}}$.
+2. Porovnejte je s 1. až 3. vlastním tvarem. Který tvar model popisuje dobře a který ne?
+3. Rozdělte každý prvek na dva: klikněte na něj → **Rozdělit na poloviny**. Obě poloviny si ponechají 50 kg/m. Porovnejte znovu.
+
+**Všimněte si** vlastních tvarů: jedna, dvě a tři půlvlny sinusovky, ty vyšší popsané stále menším počtem prvků na vlnu.
+
+::callout{type="details" title="Řešení"}
+- $\sqrt{EI/\mu} = \sqrt{17\,548\,000/50} = 592{,}4$ m²/s, takže $\omega_1 = (\pi/6)^2 \cdot 592{,}4 = 162{,}4$ rad/s: $f_1 = 25{,}85$ Hz, $f_2 = 4f_1 = 103{,}4$ Hz a $f_3 = 9f_1 = 232{,}6$ Hz.
+- Tři prvky: 25,87 Hz, 104,6 Hz a 258,2 Hz. První tvar se liší o méně než 0,1 %, druhý je o 1 % výš, třetí o 11 %: se třemi prvky na tři půlvlny ho kubický průběh na každém prvku nedokáže sledovat.
+- Šest prvků: 25,85 Hz, 103,5 Hz a 233,6 Hz, třetí tvar už s odchylkou 0,4 %. Hmota na prvku není přesná, na rozdíl od všeho ve statickém výpočtu, takže se dělení prutů vyplatí; viz [Pro vyšší tvary rozdělte pruty](/cs/essentials/modal-analysis#divide-members).
 ::
 
 ## Řešené návody {#worked-tutorials}

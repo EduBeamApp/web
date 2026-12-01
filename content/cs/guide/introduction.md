@@ -34,7 +34,7 @@ Evropské a americké knihovny nebo libovolný nakreslený polygon. Aplikace sp
 Průběhy **N**, **V** a **M**, deformovaný tvar, reakce, posuny uzlů, koncové síly a matice tuhosti prvků.
 :::
 :::card{title="Výpočet" icon="lucide:calculator" to="/cs/elements/analysis"}
-Lineární statika, pro lineární model přesná: síť tu není co zjemňovat. Když je konstrukce mechanismem, EduBeam vysvětlí proč a animací ukáže, jak se může pohybovat.
+Lineární statika, pro lineární model přesná: síť tu není co zjemňovat. Když je konstrukce mechanismem, EduBeam vysvětlí proč a animací ukáže, jak se může pohybovat. [Modální analýza](/cs/essentials/modal-analysis) najde vlastní frekvence a vlastní tvary.
 :::
 :::card{title="Soubory" icon="lucide:folder-open" to="/cs/essentials/import-export"}
 Projekty jako JSON, celé modely jako odkazy, výkresy v PNG nebo SVG, výsledky v CSV. Nahrazené modely aplikace uchovává a nic neopouští vaše zařízení.
@@ -50,7 +50,7 @@ Když omezení znáte předem, ušetříte si čas:
 
 ::div{.limits}
 - **Pouze 2D.** Žádné chování mimo rovinu, žádné prostorové rámy.
-- **Pouze lineární statika.** Žádné účinky II. řádu (P–Δ), vzpěr, dynamika ani plasticita.
+- **Pouze lineární statika a volné kmitání.** Žádné účinky II. řádu (P–Δ), vzpěr, odezva na zatížení proměnné v čase ani plasticita.
 - **Jeden zatěžovací stav.** Žádné kombinace ani obálky: každý zatěžovací stav uložte do samostatného souboru nebo odkazu.
 - **Bez vlastní tíhy.** Zadejte ji jako spojité zatížení.
 - **Bez posudků.** EduBeam spočítá vnitřní síly a posuny; posouzení podle norem je na vás.

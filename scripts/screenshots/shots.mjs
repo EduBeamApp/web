@@ -439,6 +439,9 @@ const resultsArea = (width, below) => async (page) => {
  */
 const openExample = async (page, titleKey) => {
   await page.locator(dialog).getByText(t(titleKey), { exact: true }).click();
+  // The click leaves the pointer where the tile was, which in some languages is over the model,
+  // and its hover tooltip would cover the mode bar
+  await page.mouse.move(5, 5);
   await wait(page, 1200);
 };
 

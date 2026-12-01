@@ -875,6 +875,10 @@
             "link": "/cs/essentials/results"
           },
           {
+            "text": "Modální analýza",
+            "link": "/cs/essentials/modal-analysis"
+          },
+          {
             "text": "Ověření výsledků ručně",
             "link": "/cs/guide/verification"
           }

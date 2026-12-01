@@ -51,7 +51,7 @@ Jak użyć pliku:
 
 Strona [Zadania i kolokwia](/pl/plot/exercises#figures-for-latex-and-word) zapisuje plik z zadaniem i kluczem dla każdego studenta.
 
-## Z solvera {#from-a-solver}
+## Z solvera {#a-standalone-svg-file}
 
 | Eksport | Sygnatura | Działanie |
 | --- | --- | --- |
