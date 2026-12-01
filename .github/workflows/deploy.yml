@@ -34,8 +34,8 @@ jobs:
 
       - run: npm run generate
         env:
-          # The site in 22 languages peaks at about 7.5 GB while prerendering; the runner has 16 GB
-          NODE_OPTIONS: --max-old-space-size=10240
+          # The live heap stays under 2 GB while prerendering; this leaves room to spare
+          NODE_OPTIONS: --max-old-space-size=4096
           # Google Analytics and AdSense on the production site only (nuxt.config.ts), so previews stay out of the statistics
           GOOGLE_TAGS: ${{ github.ref_name == 'main' }}
 
