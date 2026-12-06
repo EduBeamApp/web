@@ -29,8 +29,9 @@ source: site
 - **Partajează modelul** deschide [fereastra de partajare](/ro/essentials/import-export#share-a-link), cu un link care conține tot modelul.
 - **Ce este nou?** afișează notele de versiune. După o actualizare, ele se deschid și singure, o singură dată.
 - **Documentație** deschide acest ghid, iar pictograma GitHub, codul sursă.
+- **Luna** trece la tema întunecată, iar **soarele** înapoi la cea luminoasă. Ca să urmezi în schimb setarea dispozitivului, alege *Sistem* în [setări](/ro/essentials/units-settings#viewer-settings).
 
-Pe telefon încap doar ☰ și **Documentație**; **Golește modelul** și **Partajează modelul** se găsesc în meniu.
+Pe telefon încap doar ☰, **Documentație** și luna sau soarele; **Golește modelul** și **Partajează modelul** se găsesc în meniu.
 
 ### Meniul ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Toate câmpurile numerice, din tabele și din ferestrele de dialog, funcționeaz
 
 ## Filele de deasupra zonei de desen {#tabs-above-the-viewer}
 
-**Vizualizare** afișează desenul. **Setări** afișează în locul lui [setările](/ro/essentials/units-settings) pe tot spațiul, așa că poți schimba culorile sau unitățile și poți reveni ca să vezi efectul. Butonul unităților și *Mai multe setări* deschid aceleași setări ca fereastră de dialog peste model.
+**Vizualizare** afișează desenul. **Raport** așază rezultatele pe pagini de tipărit; vezi [Rezultatele într-un raport](/ro/essentials/results#results-in-a-report). **Setări** afișează în locul lui [setările](/ro/essentials/units-settings) pe tot spațiul, așa că poți schimba culorile sau unitățile și poți reveni ca să vezi efectul. Butonul unităților și *Mai multe setări* deschid aceleași setări ca fereastră de dialog peste model.
 
 ## Ferestre flotante {#floating-windows}
 
-**Matrice de rigiditate** (din panoul unui element sau din tabelul *Elemente*) deschide o fereastră cu matricea de rigiditate 6 × 6 a elementului în axe globale. **Editează** din meniul desenului deschide un tabel cu selecția curentă. Muți o fereastră trăgând de bara ei de titlu și o închizi cu ×.
+**Matrice de rigiditate** (din panoul unui element sau din tabelul *Elemente*) deschide o fereastră cu matricea de rigiditate 6 × 6 a elementului în axe globale. **Editează** din meniul desenului deschide un tabel cu selecția curentă. **Echilibrul nodului** (din meniul unui nod) deschide nodul izolat, cu forțele lui și sumele lor; vezi [Echilibrul nodului](/ro/essentials/results#node-equilibrium). Muți o fereastră trăgând de bara ei de titlu și o închizi cu ×.

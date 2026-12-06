@@ -235,6 +235,7 @@ By hand: the free curvature is $\kappa = \alpha\,\Delta T/h = 12 \times 10^{-6} 
 | --- | --- |
 | Change values quickly | Edit the components (and the LCS box) in place in the *Loads* tab. |
 | Open the edit dialog | Double-click the load in the viewer, or click it → **Edit load**. The loads also appear as chips in the *Nodes* and *Elements* tables; click one to edit it. |
+| Move it | Drag it with the mouse: a nodal load onto another node, an element load onto another element, and a concentrated load also along its own element. A grey copy shows where it will go; drop it there, or press <kbd>Esc</kbd> to leave it where it was. On a touch screen, hold a finger on the load until it lifts, then drag it. |
 | Delete it | Select it and press <kbd>Delete</kbd>, click it → **Delete**, or use the × in the *Loads* tab. |
 
 Loads belong to their node or element: deleting the node or element deletes them, and copying it with its loads selected copies them.

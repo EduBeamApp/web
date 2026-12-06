@@ -1,5 +1,5 @@
 ---
-description: "Az EduBeam eredményeinek leolvasása: N, V és M ábrák, a deformált alak és a támaszerők, előjeleik, a rámutatáskor megjelenő értékek, eredménytáblázatok, CSV-export és a merevségi mátrix."
+description: "Az EduBeam eredményeinek leolvasása: N, V és M ábrák, a deformált alak és a támaszerők, előjeleik, a rámutatáskor megjelenő értékek, eredménytáblázatok, CSV-export, a merevségi mátrix, a csomópont egyensúlya és a nyomtatható jegyzőkönyv."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Alapértelmezés szerint a hajlítónyomaték a **húzott oldalra** rajzolódik,
 Mutass egy objektumra, és leolvashatod az értékeit:
 
 - **Csomópont**: az $u_x$, $u_z$ elmozdulás (az elmozdulás mértékegységében) és a $\varphi_y$ elfordulás (radiánban).
-- **Elem**: a jelölése, a keresztmetszete és az anyaga.
+- **Elem**: a jelölése, a keresztmetszete és az anyaga. Az [új megjelenítővel](/hu/essentials/units-settings#viewer-settings) a rajz az ábrák mellé a mutató helyén érvényes N, V, M értéket és a lehajlást is kiírja.
 - **Teher**: az összetevői.
 
 Érintőképernyőn koppints az objektumra: ugyanezeket a részleteket a panelje mutatja.
 
 ![Rámutatás a Gyors kezdés tartójának 2. csomópontjára](/screenshots/hu/ui-hover.webp){.shot-sm}
+
+## Csomópont egyensúlya {#node-equilibrium}
+
+Kattints egy csomópontra, vagy koppints rá, → **Csomópont egyensúlya**, és a csomópont úgy metsződik ki, mint egy kézi számításban. [Lebegő ablakban](/hu/essentials/user-interface#floating-windows) nyílik meg, és statikai számításban, a modell kiszámítása után érhető el.
+
+Az ablak a csomópontot a hozzá csatlakozó minden rúd egy rövid csonkjával rajzolja meg, közvetlenül a csomópont után elvágva, a rúd szaggatott alsószál-vonalával. Minden metszeten a rúd N, V és M igénybevétele hat; a csomópontban a rá ható terhek és a támasz támaszerői. Az ábra alatt a három egyensúlyi egyenlet, vagyis az egyes tengelyek menti erők és a nyomatékok összege, úgy szerepel, mint papíron: először jelölésekkel, majd a behelyettesített értékekkel, végül az eredmény, a nulla.
+
+A felül lévő két gomb választja ki, hogyan rajzolódnak az erők:
+
+- **Jelölések**: minden ismeretlen a pozitív irányába mutat, és a jelölése nevezi meg (N₁, V₁, M₁, R<sub>x</sub> …). Az N a metszetből kifelé mutat, a V és az M az [előjelszabályt](/hu/elements/conventions#internal-forces) követi, a támaszerők pedig a pozitív tengelyek irányába mutatnak. Az összegekbe behelyettesített számok így azok az előjeles értékek, amelyeket az ábrák mutatnak. Az ismert terhek úgy rajzolódnak, ahogy valóban hatnak, az értékükkel együtt.
+- **Értékek**: minden nyíl arra fordul, amerre az erő valóban hat, és az értékét viseli.
+
+A ferde rúd szöge a csomópontnál látható, és ha egy ferde erőre mutatsz, megjelenik a vízszintes és a függőleges összetevője. [Felfelé mutató y tengellyel](/hu/elements/conventions#y-up-axes) csak a betűk és a függőleges összetevők előjelei változnak.
+
+Így ellenőrizheted a támaszerőket és a rúdvégi erőket, rácsos tartón pedig bemutathatod a csomóponti módszert: minden csomópontban nulla az összeg.
 
 ## Az Eredmények fül {#results-tab}
 
@@ -141,6 +156,24 @@ A rajzon lévő feliratok (az ábrák értékei és a támaszerők) a számform�
 - A lehajlások tartalmazzák a **nyírási alakváltozást**, statikailag határozatlan szerkezetben pedig ez az erőket is kissé módosítja. Karcsú rudaknál egy százaléknál kevesebbel növeli az Euler–Bernoulli-féle lehajlást; rövid, magas rudaknál elérheti a tíz százalékot vagy többet is. Az [Eredmények ellenőrzése kézi számítással](/hu/guide/verification#shear-deformation) oldal megmutatja, mekkora a hatása, és hogyan kapcsolhatod ki a tankönyvi képletekkel való összevetéshez.
 
 ## Eredmények a jegyzőkönyvben {#results-in-a-report}
+
+A rajz fölötti **Jelentés** fül, a *Szerkezet* és a *Beállítások* között, papírlapokra rendezi az eredményeket, ahogy egy megoldást beadnak: először a szerkezetet a terheivel, majd minden eredményhez újra ugyanazt a szerkezetet, mindegyiket külön ábrán. Az ábrák léptéke és kerete közös, így a tartó egy adott pontja minden ábrán ugyanott van. A jegyzőkönyv követi a modellt: ha a *Szerkezet* fülön módosítod, visszatérve már az új eredményeket mutatja.
+
+Az oldalak fölötti sáv:
+
+| Vezérlő | Mire való |
+| --- | --- |
+| **Egymás alatt** / **Egymás mellett** | Az ábrákat az oldalon egymás alá rendezi, mint egy feladatlapon, vagy egymás mellé, ahány csak elfér. |
+| **Terhek**, **Támaszerők**, **N**, **V**, **M**, **Deformált alak** | A jegyzőkönyvbe kerülő ábrák. Kezdetben a támaszerők kivételével mind be van kapcsolva. Minden ábra címe megadja az értékei mértékegységét. |
+| Papírméret, álló / fekvő | A4, A3, Letter vagy Legal (amerikai mértékegységekkel kezdetben Letter, egyébként A4), álló vagy fekvő tájolásban. A képernyőn látható oldalak pontosan azok, amelyek kinyomtatódnak. |
+| **Nyomtatás** | A böngésző nyomtatási párbeszédablakával nyomtatja ki az oldalakat; ennek *Mentés PDF-ként* lehetősége PDF-et készít. |
+| **Segédvonalak** | Vékony vonalak az összes ábrán át minden rúdvégnél, a nyíróerő minden ugrásánál és, szaggatottan, a nyomaték minden szélsőértékénél, így az ábrák egymással összevetve olvashatók, mint egy kézzel rajzolt lapon. Kezdetben be van kapcsolva. |
+
+Egy oldalra annyi ábra kerül, amennyi mellett a szerkezet még olvasható méretű marad: egy vízszintes tartóból öt is elfér egy oldalon, egy magas keretből talán kettő. A terhek alatt méretvonalak adják meg a csomópontok és a koncentrált terhek közötti távolságokat és a teljes hosszt; az M alatt a vízszintes rúd bal végének távolságát a nyomaték egyes szélsőértékeitől, ahol a nyíróerő nulla. Az oldalak sötét témában is fehérek maradnak.
+
+A [modális analízisben](/hu/essentials/modal-analysis#report-and-export) a jegyzőkönyv a modellt a tömegeivel mutatja, majd legfeljebb hat rezgésalakot, mindegyiket a frekvenciájával és a periódusidejével a címében.
+
+Az eredményeket más módon is dokumentumba teheted:
 
 - A **☰ → Kép exportálása** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) PNG vagy SVG formátumban menti a rajzot a választott ábrákkal. Lásd: [Kép exportálása](/hu/essentials/import-export#export-an-image).
 - Az Eredmények fül **CSV exportálása** vagy **Másolás** gombja a számokat adja.

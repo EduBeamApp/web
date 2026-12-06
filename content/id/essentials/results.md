@@ -1,5 +1,5 @@
 ---
-description: "Membaca hasil EduBeam: diagram N, V, dan M, bentuk deformasi dan reaksi, tandanya, tooltip, tabel hasil, ekspor CSV, matriks kekakuan, dan format angka."
+description: "Membaca hasil EduBeam: diagram N, V, dan M, bentuk deformasi dan reaksi, tandanya, tooltip, tabel hasil, ekspor CSV, matriks kekakuan, format angka, keseimbangan joint, dan laporan siap cetak."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Secara bawaan, momen lentur digambar di **sisi tarik**, sedangkan gaya normal da
 Arahkan kursor ke sebuah objek untuk membaca nilainya:
 
 - **Joint**: perpindahan $u_x$, $u_z$ (dalam satuan perpindahan) dan rotasi $\varphi_y$ (dalam radian).
-- **Elemen**: label, penampang, dan materialnya.
+- **Elemen**: label, penampang, dan materialnya. Dengan [perender baru](/id/essentials/units-settings#viewer-settings), gambar juga menuliskan N, V, M, dan lendutan di posisi kursor di samping diagram.
 - **Beban**: komponennya.
 
 Di layar sentuh, ketuk objeknya: panelnya menampilkan detail yang sama.
 
 ![Mengarahkan kursor ke joint 2 pada balok dari Mulai cepat](/screenshots/id/ui-hover.webp){.shot-sm}
+
+## Keseimbangan joint {#node-equilibrium}
+
+Klik joint, atau ketuk, → **Keseimbangan joint** untuk membebaskan joint, seperti dalam perhitungan manual. Fitur ini terbuka di [jendela mengambang](/id/essentials/user-interface#floating-windows) dan tersedia setelah model diselesaikan, dalam analisis statis.
+
+Jendela ini menggambar joint beserta potongan pendek setiap batang yang bertemu di sana, dipotong tepat setelah sambungan, lengkap dengan garis putus-putus serat bawah batang. Pada setiap muka potongan bekerja gaya dalam N, V, dan M batang itu; di joint, beban yang bekerja padanya dan reaksi tumpuan. Di bawah gambar, ketiga persamaan keseimbangan, yaitu jumlah gaya searah setiap sumbu dan jumlah momen, dituliskan seperti di atas kertas: dalam simbol, lalu dengan nilai yang dimasukkan, lalu hasilnya, nol.
+
+Dua tombol di atas memilih cara menggambar gaya:
+
+- **Simbol**: setiap besaran yang belum diketahui menunjuk ke arah positifnya dan diberi nama dengan simbolnya (N₁, V₁, M₁, R<sub>x</sub> …). N mengarah keluar dari potongan, V dan M mengikuti [konvensi tanda](/id/elements/conventions#internal-forces), dan reaksi mengarah ke sumbu positif. Angka yang dimasukkan ke dalam penjumlahan adalah nilai bertanda yang ditunjukkan diagram. Beban, yang sudah diketahui, digambar sesuai arah kerjanya, dengan nilainya.
+- **Nilai**: setiap panah berbalik ke arah kerja gaya yang sebenarnya dan memuat nilainya.
+
+Sudut batang miring digambar di joint, dan mengarahkan kursor ke gaya miring menampilkan komponen horizontal dan vertikalnya. Dengan [sumbu y ke atas](/id/elements/conventions#y-up-axes), hanya huruf dan tanda komponen vertikal yang berubah.
+
+Ini cara untuk memeriksa reaksi dan gaya ujung, serta untuk menunjukkan metode titik buhul pada rangka batang: di setiap joint, jumlahnya nol.
 
 ## Tab Hasil {#results-tab}
 
@@ -141,6 +156,24 @@ Label pada gambar (nilai diagram dan reaksi) selalu memiliki dua angka desimal, 
 - Lendutan mencakup **deformasi geser**, dan pada struktur statis tak tentu deformasi geser juga sedikit mengubah gaya dalam. Pada batang langsing, tambahannya hanya sepersekian persen dari lendutan Euler–Bernoulli; pada batang pendek dan tinggi, tambahannya dapat mencapai sepuluh persen atau lebih. [Memeriksa hasil secara manual](/id/guide/verification#shear-deformation) menunjukkan seberapa besar pengaruhnya, dan cara menonaktifkannya untuk membandingkan dengan rumus buku teks.
 
 ## Hasil dalam laporan {#results-in-a-report}
+
+Tab **Laporan**, di antara *Tampilan* dan *Pengaturan* di atas gambar, menyusun hasil pada lembar kertas, seperti penyelesaian soal yang dikumpulkan: struktur dengan bebannya, lalu struktur yang sama lagi untuk setiap hasil, masing-masing satu gambar. Semua gambar memakai satu skala dan satu bingkai, sehingga sebuah titik pada balok berada di tempat yang sama di setiap gambar. Laporan mengikuti model: ubah model di tab *Tampilan*, dan saat Anda kembali, laporan menampilkan hasil yang baru.
+
+Bilah di atas halaman:
+
+| Kontrol | Fungsinya |
+| --- | --- |
+| **Bersusun** / **Berjajar** | Menyusun gambar dari atas ke bawah halaman, seperti pada lembar soal, atau menjajarkannya, sebanyak yang muat ke samping. |
+| **Beban**, **Reaksi**, **N**, **V**, **M**, **Bentuk deformasi** | Gambar yang disertakan. Semua kecuali reaksi aktif sejak awal. Judul setiap gambar memuat satuan nilainya. |
+| Ukuran kertas, potret / lanskap | A4, A3, Letter, atau Legal (pada awalnya Letter dengan satuan AS, selain itu A4), tegak atau mendatar. Halaman di layar adalah halaman yang dicetak. |
+| **Cetak** | Mencetak halaman melalui dialog cetak peramban, yang pilihan *Simpan sebagai PDF*-nya menghasilkan PDF. |
+| **Garis bantu** | Garis tipis yang melintasi setiap gambar melalui setiap ujung batang, setiap lompatan gaya geser, dan, putus-putus, setiap nilai ekstrem momen, sehingga gambar-gambar dapat dibaca satu terhadap yang lain seperti pada lembar yang digambar tangan. Aktif sejak awal. |
+
+Satu halaman memuat sebanyak mungkin gambar selama struktur tetap berukuran mudah dibaca: balok datar muat lima per halaman, portal tinggi mungkin dua. Di bawah gambar beban, garis ukuran memberikan jarak antara joint dan beban terpusat serta panjang totalnya; di bawah M, jarak dari ujung kiri batang horizontal ke setiap nilai ekstrem momen, tempat gaya geser bernilai nol. Halaman tetap putih dalam tema gelap.
+
+Dalam [analisis modal](/id/essentials/modal-analysis#report-and-export), laporan menampilkan model dengan massanya, lalu setiap mode, hingga enam, dengan frekuensi dan periodenya di judulnya.
+
+Cara lain memasukkan hasil ke dalam dokumen:
 
 - **☰ → Ekspor gambar** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) menyimpan gambar sebagai PNG atau SVG dengan diagram yang Anda pilih. Lihat [Mengekspor gambar](/id/essentials/import-export#export-an-image).
 - **Ekspor CSV** atau **Salin** di tab Hasil memberikan angkanya.

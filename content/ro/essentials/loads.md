@@ -235,6 +235,7 @@ Calcul manual: curbura liberă este $\kappa = \alpha\,\Delta T/h = 12 \times 10^
 | --- | --- |
 | Schimbi rapid valorile | Editează componentele (și caseta LCS) direct în fila *Încărcări*. |
 | Deschizi fereastra de editare | Dă dublu clic pe încărcare în zona de desen sau clic pe ea → **Editează încărcarea**. Încărcările apar și ca etichete în tabelele *Noduri* și *Elemente*; dă clic pe una ca s-o editezi. |
+| O muți | Trage-o cu mouse-ul: o încărcare nodală pe alt nod, o încărcare pe element pe alt element, iar o forță concentrată și de-a lungul propriului element. O copie gri arată unde va ajunge; las-o acolo sau apasă <kbd>Esc</kbd> ca s-o lași unde era. Pe ecran tactil, ține degetul pe încărcare până când se ridică, apoi trage-o. |
 | O ștergi | Selecteaz-o și apasă <kbd>Delete</kbd>, dă clic pe ea → **Șterge** sau folosește × din fila *Încărcări*. |
 
 Încărcările aparțin nodului sau elementului lor: dacă ștergi nodul sau elementul, ele se șterg, iar dacă îl copiezi având selectate și încărcările, se copiază și ele.

@@ -29,8 +29,9 @@ source: site
 - **Compartir modelo** abre el [diálogo de compartir](/es/essentials/import-export#share-a-link) con un enlace que contiene todo el modelo.
 - **¿Qué hay de nuevo?** muestra las notas de versión. También se abren solas una vez después de cada actualización.
 - **Documentación** abre esta guía, y el icono de GitHub, el código fuente.
+- La **luna** cambia al tema oscuro y el **sol** vuelve al claro. Para seguir en su lugar el ajuste de tu dispositivo, elige *Sistema* en la [configuración](/es/essentials/units-settings#viewer-settings).
 
-En un teléfono solo caben ☰ y **Documentación**; **Limpiar estructura** y **Compartir modelo** están en el menú.
+En un teléfono solo caben ☰, **Documentación** y la luna o el sol; **Limpiar estructura** y **Compartir modelo** están en el menú.
 
 ### El menú ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Todos los campos numéricos, en las tablas y en los diálogos, funcionan igual:
 
 ## Pestañas sobre el visor {#tabs-above-the-viewer}
 
-**Visor** muestra el lienzo. **Configuración** muestra en su lugar la [configuración](/es/essentials/units-settings) a tamaño completo, para que puedas cambiar colores o unidades y volver al visor para ver el efecto. El botón de unidades y *Más ajustes* abren la misma configuración como un diálogo sobre el modelo.
+**Visor** muestra el lienzo. **Informe** distribuye los resultados en páginas imprimibles; consulta [Resultados en un informe](/es/essentials/results#results-in-a-report). **Configuración** muestra en su lugar la [configuración](/es/essentials/units-settings) a tamaño completo, para que puedas cambiar colores o unidades y volver al visor para ver el efecto. El botón de unidades y *Más ajustes* abren la misma configuración como un diálogo sobre el modelo.
 
 ## Ventanas flotantes {#floating-windows}
 
-**Matriz de rigidez** (desde el panel de un elemento o desde la tabla *Elementos*) abre una ventana con la matriz de rigidez 6 × 6 del elemento en ejes globales. **Editar** en el menú del lienzo abre una tabla con la selección actual. Mueve una ventana arrastrando su barra de título y ciérrala con la ×.
+**Matriz de rigidez** (desde el panel de un elemento o desde la tabla *Elementos*) abre una ventana con la matriz de rigidez 6 × 6 del elemento en ejes globales. **Editar** en el menú del lienzo abre una tabla con la selección actual. **Equilibrio del nodo** (desde el menú de un nodo) abre el nodo aislado, con sus fuerzas y sus sumas; consulta [Equilibrio del nodo](/es/essentials/results#node-equilibrium). Mueve una ventana arrastrando su barra de título y ciérrala con la ×.

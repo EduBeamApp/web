@@ -235,6 +235,7 @@ A mano: la curvatura libre es $\kappa = \alpha\,\Delta T/h = 12 \times 10^{-6} \
 | --- | --- |
 | Cambiar valores rápidamente | Edita las componentes (y la casilla LCS) directamente en la pestaña *Cargas*. |
 | Abrir el diálogo de edición | Haz doble clic en la carga en el visor, o haz clic en ella → **Editar carga**. Las cargas aparecen también como botones en las tablas *Nodos* y *Elementos*; haz clic en uno para editar esa carga. |
+| Moverla | Arrástrala con el ratón: una carga nodal a otro nodo, una carga de elemento a otro elemento, y una carga concentrada también a lo largo de su propio elemento. Una copia gris muestra dónde quedará; suéltala ahí, o pulsa <kbd>Esc</kbd> para dejarla donde estaba. En una pantalla táctil, mantén el dedo sobre la carga hasta que se levante y luego arrástrala. |
 | Eliminarla | Selecciónala y pulsa <kbd>Supr</kbd>, haz clic en ella → **Eliminar**, o usa la × de la pestaña *Cargas*. |
 
 Las cargas pertenecen a su nodo o elemento: al eliminar el nodo o el elemento se eliminan con él, y al copiarlo con sus cargas seleccionadas se copian también.

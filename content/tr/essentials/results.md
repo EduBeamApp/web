@@ -1,5 +1,5 @@
 ---
-description: "EduBeam sonuçlarını okuyun: N, V, M diyagramları, deforme şekil, mesnet tepkileri ve işaretleri, bilgi kutuları, tablolar, CSV, rijitlik matrisi ve sayı biçimi."
+description: "EduBeam sonuçlarını okuyun: N, V, M diyagramları, deforme şekil, mesnet tepkileri ve işaretleri, bilgi kutuları, tablolar, CSV, rijitlik matrisi, sayı biçimi, düğüm dengesi ve yazdırılabilir rapor."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Varsayılan olarak eğilme momenti **çekme tarafına**, pozitif normal ve kesme
 Bir nesnenin değerlerini okumak için imleci üzerine getirin:
 
 - **Düğüm**: $u_x$, $u_z$ yer değiştirmeleri (yer değiştirme biriminde) ve $\varphi_y$ dönmesi (radyan cinsinden).
-- **Eleman**: etiketi, kesiti ve malzemesi.
+- **Eleman**: etiketi, kesiti ve malzemesi. [Yeni çizim motoruyla](/tr/essentials/units-settings#viewer-settings) çizim, imlecin bulunduğu noktadaki N, V, M değerlerini ve sehimi de diyagramların yanına yazar.
 - **Yük**: bileşenleri.
 
 Dokunmatik ekranda nesneye dokunun: nesnenin paneli aynı bilgileri gösterir.
 
 ![İmleç, Hızlı başlangıç kirişinin 2 numaralı düğümünün üzerinde](/screenshots/tr/ui-hover.webp){.shot-sm}
+
+## Düğüm dengesi {#node-equilibrium}
+
+Düğümü bir el hesabındaki gibi serbest bırakmak için düğüme tıklayın ya da dokunun → **Düğüm dengesi**. [Kayan bir pencerede](/tr/essentials/user-interface#floating-windows) açılır ve statik analizde, model çözüldükten sonra kullanılabilir.
+
+Pencere düğümü, ona birleşen her çubuğun düğümün hemen ötesinden kesilmiş kısa bir parçasıyla ve çubuğun kesikli alt lif çizgisiyle birlikte çizer. Her kesit yüzüne çubuğun N, V ve M iç kuvvetleri etkir; düğümde ise düğüme etkiyen yükler ve mesnet tepkileri. Şeklin altında üç denge denklemi, yani her eksen doğrultusundaki kuvvetlerin ve momentlerin toplamları, kâğıt üzerindeki gibi yazılır: önce sembollerle, sonra değerler yerine konarak, en sonda da sonuç, yani sıfır.
+
+Üstteki iki düğme kuvvetlerin nasıl çizileceğini seçer:
+
+- **Semboller**: her bilinmeyen pozitif yönünü gösterir ve sembolüyle adlandırılır (N₁, V₁, M₁, R<sub>x</sub> …). N kesitten dışarı doğru bakar, V ve M [işaret kabulüne](/tr/elements/conventions#internal-forces) uyar, mesnet tepkileri ise pozitif eksenler yönündedir. Böylece toplamlara konan sayılar, diyagramların gösterdiği işaretli değerlerdir. Bilinen yükler gerçekte etkidikleri yönde, değerleriyle çizilir.
+- **Değerler**: her ok, kuvvetin gerçekte etkidiği yöne döner ve değerini taşır.
+
+Eğik bir çubuğun açısı düğümde çizilir; imleci eğik bir kuvvetin üzerine getirdiğinizde yatay ve düşey bileşenleri görünür. [Yukarı bakan y ekseniyle](/tr/elements/conventions#y-up-axes) yalnızca harfler ve düşey bileşenlerin işaretleri değişir.
+
+Bu pencere, mesnet tepkilerini ve çubuk uç kuvvetlerini kontrol etmenin ve bir kafes sistemde düğüm noktaları yöntemini göstermenin bir yoludur: her düğümde toplamlar sıfırdır.
 
 ## Sonuçlar sekmesi {#results-tab}
 
@@ -141,6 +156,24 @@ Tablolar ve bilgi kutuları sonuçları beş anlamlı basamakla gösterir. Nası
 - Sehimler **kayma şekil değiştirmesini** içerir; hiperstatik bir yapıda bu, kuvvetleri de biraz değiştirir. Narin çubuklarda Euler–Bernoulli sehimine %1'in altında bir katkı yapar; kısa ve yüksek çubuklarda %10'a, hatta daha fazlasına ulaşabilir. Etkinin ne kadar büyük olduğunu ve ders kitabı formülleriyle karşılaştırmak için nasıl kapatılacağını [Sonuçların elle kontrolü](/tr/guide/verification#shear-deformation) sayfası gösterir.
 
 ## Sonuçları rapora aktarma {#results-in-a-report}
+
+Çizimin üstünde, *Görüntüleyici* ile *Ayarlar* arasındaki **Rapor** sekmesi, sonuçları bir çözüm teslim edilir gibi kâğıt sayfalara yerleştirir: önce yükleriyle birlikte yapı, ardından her sonuç için aynı yapı yeniden, her biri ayrı bir şekilde. Bütün şekiller aynı ölçeği ve aynı çerçeveyi paylaşır; böylece kirişin bir noktası her şekilde aynı yerdedir. Rapor modeli izler: modeli *Görüntüleyici* sekmesinde değiştirdiğinizde, geri döndüğünüzde rapor yeni sonuçları gösterir.
+
+Sayfaların üstündeki çubuk:
+
+| Denetim | Ne yapar |
+| --- | --- |
+| **Alt alta** / **Yan yana** | Şekilleri bir alıştırma föyündeki gibi sayfada alt alta dizer ya da genişliğe sığdığı kadar yan yana yerleştirir. |
+| **Yükler**, **Mesnet tepkileri**, **N**, **V**, **M**, **Deforme şekil** | Rapora girecek şekiller. Mesnet tepkileri dışında hepsi başlangıçta açıktır. Her şeklin başlığı, değerlerinin birimini verir. |
+| Kâğıt boyutu, dikey / yatay | A4, A3, Letter veya Legal (başlangıçta ABD birimlerinde Letter, diğer durumlarda A4), dikey ya da yatay. Ekranda gördüğünüz sayfalar, yazdırılacak sayfaların aynısıdır. |
+| **Yazdır** | Sayfaları tarayıcının yazdırma penceresiyle yazdırır; bu penceredeki *PDF olarak kaydet* seçeneği bir PDF oluşturur. |
+| **Kılavuz çizgileri** | Her çubuk ucundan, kesme kuvvetinin her sıçramasından ve, kesikli olarak, momentin her ekstremumundan bütün şekiller boyunca geçen ince çizgiler; böylece şekiller, elle çizilmiş bir sayfadaki gibi birbirleriyle karşılaştırılarak okunabilir. Başlangıçta açıktır. |
+
+Bir sayfaya, yapının okunabilir boyutta kalmasına izin verdiği kadar şekil sığar: yatay bir kirişten bir sayfaya beş tane sığar, yüksek bir çerçeveden belki iki. Yüklerin altındaki ölçü çizgileri düğümler ile tekil yükler arasındaki mesafeleri ve toplam uzunluğu verir; M'nin altındakiler ise yatay bir çubuğun sol ucundan momentin her ekstremumuna, yani kesme kuvvetinin sıfır olduğu noktaya kadar olan mesafeyi. Sayfalar koyu temada da beyaz kalır.
+
+[Modal analizde](/tr/essentials/modal-analysis#report-and-export) rapor önce modeli kütleleriyle, ardından her modu, en fazla altı tane, başlığında frekansı ve periyoduyla gösterir.
+
+Sonuçları bir belgeye aktarmanın diğer yolları:
 
 - **☰ → Görüntüyü dışa aktar** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) çizimi, seçtiğiniz diyagramlarla birlikte PNG veya SVG olarak kaydeder. Bkz. [Görüntüyü dışa aktarma](/tr/essentials/import-export#export-an-image).
 - Sayılar için Sonuçlar sekmesindeki **CSV olarak dışa aktar** veya **Kopyala** düğmesini kullanın.

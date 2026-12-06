@@ -1,5 +1,5 @@
 ---
-description: "Výsledky v EduBeamu: průběhy N, V a M, deformovaný tvar a reakce, jejich znaménka, hodnoty po najetí myší, tabulky výsledků, export CSV a matice tuhosti."
+description: "Výsledky v EduBeamu: průběhy N, V a M, deformovaný tvar a reakce, jejich znaménka, hodnoty po najetí myší, tabulky výsledků, export CSV, matice tuhosti, rovnováha uzlu a protokol k tisku."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Ve výchozím stavu se ohybový moment kreslí na **tažené straně** a kladn�
 Když na objekt najedete myší, zobrazí se jeho hodnoty:
 
 - **Uzel**: posuny $u_x$, $u_z$ (v jednotce posunu) a pootočení $\varphi_y$ (v radiánech).
-- **Prvek**: označení, průřez a materiál.
+- **Prvek**: označení, průřez a materiál. S [novým vykreslováním](/cs/essentials/units-settings#viewer-settings) výkres navíc vedle průběhů vypíše N, V, M a průhyb v místě ukazatele.
 - **Zatížení**: jeho složky.
 
 Na dotykové obrazovce na objekt klepněte: stejné údaje uvidíte v jeho panelu.
 
 ![Najetí myší na uzel 2 nosníku z Rychlého startu](/screenshots/cs/ui-hover.webp){.shot-sm}
+
+## Rovnováha uzlu {#node-equilibrium}
+
+Klikněte na uzel nebo na něj klepněte → **Rovnováha uzlu** a uzel se uvolní jako při ručním výpočtu. Otevře se v [plovoucím okně](/cs/essentials/user-interface#floating-windows) a je k dispozici ve statické analýze, jakmile je model vyřešen.
+
+Okno nakreslí uzel s krátkým pahýlem každého prvku, který se v něm stýká, odříznutým kousek za styčníkem, i s čárkovanou čarou dolních vláken prvku. Na každém řezu působí vnitřní síly prvku N, V a M; v uzlu zatížení, které na něj působí, a reakce podpory. Pod obrázkem jsou rozepsané tři podmínky rovnováhy, tedy součty sil ve směru každé osy a součet momentů, stejně jako na papíře: v symbolech, pak s dosazenými hodnotami a nakonec výsledek, nula.
+
+Dvě tlačítka nahoře určují, jak se síly kreslí:
+
+- **Symboly**: každá neznámá míří svým kladným směrem a je označená svým symbolem (N₁, V₁, M₁, R<sub>x</sub> …). N míří ven z řezu, V a M se řídí [znaménkovou konvencí](/cs/elements/conventions#internal-forces) a reakce míří v kladném směru os. Do součtů se pak dosazují hodnoty se znaménkem, jaké ukazují průběhy. Zatížení jsou známá, a proto se kreslí tak, jak působí, i se svými hodnotami.
+- **Hodnoty**: každá šipka se otočí tak, jak síla skutečně působí, a nese svou hodnotu.
+
+U šikmého prvku se v uzlu vykreslí jeho úhel a po najetí myší na šikmou sílu se zobrazí její vodorovná a svislá složka. S [osami s y nahoru](/cs/elements/conventions#y-up-axes) se změní jen písmena a znaménka svislých složek.
+
+Okno poslouží ke kontrole reakcí a koncových sil a k ukázce styčníkové metody na příhradové konstrukci: v každém uzlu jsou součty nulové.
 
 ## Záložka Výsledky {#results-tab}
 
@@ -141,6 +156,24 @@ Popisky ve výkresu (hodnoty průběhů a reakce) mají vždy dvě desetinná m
 - Průhyby zahrnují **smykovou deformaci**, která ve staticky neurčité konstrukci mírně posune i vnitřní síly. U štíhlých prvků přidá k průhybu podle Bernoulliho–Navierovy teorie zlomek procenta, u krátkých a vysokých prvků může dosáhnout deseti i více procent. Kapitola [Ověření výsledků ručně](/cs/guide/verification#shear-deformation) ukazuje, jak je velká a jak ji vypnout, když chcete výsledky porovnat se vzorci z učebnice.
 
 ## Výsledky ve zprávě {#results-in-a-report}
+
+Záložka **Protokol** nad výkresem, mezi *Konstrukce* a *Nastavení*, rozloží výsledky na listy papíru, tak jak se odevzdává řešení: konstrukci se zatížením a pak tutéž konstrukci znovu pro každý výsledek, každý na samostatném obrázku. Všechny obrázky mají stejné měřítko i výřez, takže bod nosníku leží v každém obrázku na stejném místě. Protokol sleduje model: když ho změníte na záložce *Konstrukce*, protokol po návratu ukáže nové výsledky.
+
+Lišta nad stránkami:
+
+| Ovládací prvek | Co dělá |
+| --- | --- |
+| **Pod sebou** / **Vedle sebe** | Skládá obrázky pod sebe dolů po stránce jako na listu se zadáním cvičení, nebo je řadí vedle sebe, kolik se jich vejde na šířku. |
+| **Zatížení**, **Reakce**, **N**, **V**, **M**, **Deformovaný tvar** | Obrázky, které protokol obsahuje. Na začátku jsou zapnuté všechny kromě reakcí. Nadpis každého obrázku uvádí jednotku jeho hodnot. |
+| Formát papíru, na výšku / na šířku | A4, A3, Letter nebo Legal (na začátku Letter s americkými jednotkami, jinak A4), na výšku nebo na šířku. Stránky na obrazovce jsou přesně ty, které se vytisknou. |
+| **Tisk** | Vytiskne stránky přes tiskový dialog prohlížeče; jeho volba *Uložit jako PDF* vytvoří PDF. |
+| **Pomocné čáry** | Tenké čáry přes všechny obrázky, vedené každým koncem prvku, každým skokem posouvající síly a čárkovaně každým extrémem momentu, takže obrázky lze číst jeden proti druhému jako na ručně kresleném listu. Na začátku zapnuté. |
+
+Na stránku se vejde tolik obrázků, kolik dovolí čitelná velikost konstrukce: vodorovný nosník pětkrát, vysoký rám třeba dvakrát. Pod zatížením udávají kóty vzdálenosti mezi uzly a osamělými silami a celkovou délku; pod M vzdálenost od levého konce vodorovného prvku ke každému extrému momentu, kde je posouvající síla nulová. V tmavém motivu zůstávají stránky bílé.
+
+V [modální analýze](/cs/essentials/modal-analysis#report-and-export) ukazuje protokol model s jeho hmotami a pak jednotlivé vlastní tvary, nejvýše šest, každý s frekvencí a periodou v nadpisu.
+
+Další způsoby, jak dostat výsledky do dokumentu:
 
 - **☰ → Exportovat obrázek** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) uloží výkres se zvolenými průběhy jako PNG nebo SVG. Viz [Export obrázku](/cs/essentials/import-export#export-an-image).
 - Čísla získáte tlačítkem **Exportovat CSV** nebo **Kopírovat** v záložce Výsledky.

@@ -235,6 +235,7 @@ Ruční výpočet: volná křivost je $\kappa = \alpha\,\Delta T/h = 12 \times 1
 | --- | --- |
 | Rychle změnit hodnoty | Upravte složky (i políčko LCS) přímo na záložce *Zatížení*. |
 | Otevřít dialog úprav | Dvakrát klikněte na zatížení v zobrazení, nebo na něj klikněte → **Upravit zatížení**. Zatížení se zobrazují také jako štítky v tabulkách *Uzly* a *Prvky*; kliknutím na štítek zatížení upravíte. |
+| Přesunout ho | Přetáhněte ho myší: uzlové zatížení na jiný uzel, zatížení prvku na jiný prvek a osamělou sílu také podél jejího prvku. Šedá kopie ukazuje, kam se přesune; tam ho pusťte, nebo stiskněte <kbd>Esc</kbd> a zůstane, kde bylo. Na dotykové obrazovce podržte prst na zatížení, dokud se nezvedne, a pak ho přetáhněte. |
 | Smazat ho | Vyberte ho a stiskněte <kbd>Delete</kbd>, klikněte na něj → **Smazat**, nebo použijte × na záložce *Zatížení*. |
 
 Zatížení patří ke svému uzlu nebo prvku: se smazáním uzlu nebo prvku se smažou i ona, a když uzel nebo prvek zkopírujete i s vybranými zatíženími, zkopírují se také.

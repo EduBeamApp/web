@@ -235,6 +235,7 @@ Von Hand: Die freie Krümmung ist $\kappa = \alpha\,\Delta T/h = 12 \times 10^{-
 | --- | --- |
 | Werte schnell ändern | Bearbeiten Sie die Komponenten (und das Kästchen LCS) direkt im Reiter *Lasten*. |
 | Bearbeitungsdialog öffnen | Doppelklicken Sie in der Ansicht auf die Last oder klicken Sie auf sie → **Last bearbeiten**. Die Lasten erscheinen auch als Chips in den Tabellen *Knoten* und *Elemente*; ein Klick auf einen Chip öffnet die Last zum Bearbeiten. |
+| Verschieben | Ziehen Sie die Last mit der Maus: eine Knotenlast auf einen anderen Knoten, eine Elementlast auf ein anderes Element und eine Einzellast auch entlang ihres eigenen Elements. Eine graue Kopie zeigt, wohin sie kommt; lassen Sie sie dort los oder drücken Sie <kbd>Esc</kbd>, damit sie bleibt, wo sie war. Auf einem Touchscreen halten Sie den Finger auf der Last, bis sie sich anhebt, und ziehen sie dann. |
 | Löschen | Last auswählen und <kbd>Entf</kbd> drücken, auf sie klicken → **Löschen** oder das × im Reiter *Lasten* nutzen. |
 
 Lasten gehören zu ihrem Knoten oder Element: Löschen Sie den Knoten oder das Element, verschwinden auch die Lasten; kopieren Sie Knoten oder Element samt den ausgewählten Lasten, werden die Lasten mitkopiert.

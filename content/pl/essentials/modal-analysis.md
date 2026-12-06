@@ -35,7 +35,7 @@ Przełącznik w prawym górnym rogu widoku, obok przycisków dopasowania, wyśr
 Masę można umieścić na trzy sposoby, wszystkie w analizie modalnej:
 
 - **narzędziem obciążeń** na pasku narzędzi po lewej, które w analizie modalnej pokazuje odważnik: jego menu oferuje **Masa węzłowa** i **Masa elementu**. Wpisz wartość, a potem klikaj węzły lub elementy, na których ma się znaleźć;
-- kliknij węzeł lub element, kliknij go prawym przyciskiem albo stuknij → **Dodaj masę węzłową** lub **Dodaj masę elementu**;
+- kliknij węzeł, kliknij go prawym przyciskiem albo stuknij → **Dodaj masę węzłową**, a w przypadku elementu → **Dodaj masę elementu**;
 - przyciskiem **+** w wierszu węzła lub elementu w zakładkach *Węzły* i *Elementy*.
 
 W analizie modalnej zakładka *Obciążenia* wyświetla masy. Węzeł lub element masy i jej wartość zmienisz bezpośrednio w tabeli, tak jak w przypadku obciążeń statycznych; kosz ją usuwa. Masy są rysowane na pomarańczowo, każda ze swoją wartością. Przełącznik **Masy** w opcjach wyświetlania je ukrywa.

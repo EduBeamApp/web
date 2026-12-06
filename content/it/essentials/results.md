@@ -1,5 +1,5 @@
 ---
-description: "Leggere i risultati di EduBeam: diagrammi di N, V e M, deformata, reazioni e segni, tooltip, tabelle, CSV, matrice di rigidezza e formato dei numeri."
+description: "Leggere i risultati di EduBeam: diagrammi di N, V e M, deformata, reazioni e segni, tooltip, tabelle, CSV, matrice di rigidezza, formato dei numeri, equilibrio dei nodi e relazione stampabile."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Per impostazione predefinita il momento flettente è disegnato dal **lato teso**
 Passa il mouse su un oggetto per leggerne i valori:
 
 - **Nodo**: gli spostamenti $u_x$, $u_z$ (nell’unità di spostamento) e la rotazione $\varphi_y$ (in radianti).
-- **Elemento**: la sua etichetta, la sezione e il materiale.
+- **Elemento**: la sua etichetta, la sezione e il materiale. Con il [nuovo motore di rendering](/it/essentials/units-settings#viewer-settings), il disegno scrive anche N, V, M e la freccia nel punto del puntatore, accanto ai diagrammi.
 - **Carico**: le sue componenti.
 
 Sullo schermo touch tocca invece l’oggetto: il suo pannello mostra gli stessi dati.
 
 ![Il puntatore sul nodo 2 della trave dell’Avvio rapido](/screenshots/it/ui-hover.webp){.shot-sm}
+
+## Equilibrio del nodo {#node-equilibrium}
+
+Fai clic su un nodo, oppure toccalo, → **Equilibrio del nodo** per isolare il nodo, come in un calcolo a mano. Si apre in una [finestra mobile](/it/essentials/user-interface#floating-windows) ed è disponibile appena il modello è risolto, nell’analisi statica.
+
+La finestra disegna il nodo con un breve tratto di ogni asta che vi converge, tagliato appena oltre il nodo, con la linea tratteggiata delle fibre inferiori dell’asta. Su ogni sezione di taglio agiscono le forze interne N, V e M dell’asta; nel nodo, i carichi applicati e le reazioni del vincolo. Sotto la figura, le tre equazioni di equilibrio, le somme delle forze lungo ciascun asse e dei momenti, sono scritte per esteso come su carta: in simboli, poi con i valori sostituiti, poi il risultato, zero.
+
+I due pulsanti in alto scelgono come disegnare le forze:
+
+- **Simboli**: ogni incognita punta nel suo verso positivo ed è indicata con il suo simbolo (N₁, V₁, M₁, R<sub>x</sub> …). N esce dalla sezione, V e M seguono la [convenzione dei segni](/it/elements/conventions#internal-forces), e le reazioni puntano lungo gli assi positivi. I numeri sostituiti nelle somme sono allora i valori con segno mostrati dai diagrammi. I carichi, che sono noti, sono disegnati come agiscono, con i loro valori.
+- **Valori**: ogni freccia è orientata nel verso in cui la forza agisce davvero e riporta il suo valore.
+
+L’angolo di un’asta inclinata è disegnato nel nodo, e passando il mouse su una forza obliqua se ne vedono le componenti orizzontale e verticale. Con gli [assi con y verso l’alto](/it/elements/conventions#y-up-axes) cambiano solo le lettere e i segni delle componenti verticali.
+
+È un modo per verificare le reazioni e le forze di estremità, e per mostrare il metodo dei nodi su una travatura reticolare: in ogni nodo le somme sono nulle.
 
 ## Scheda Risultati {#results-tab}
 
@@ -141,6 +156,24 @@ Le etichette sul disegno (valori dei diagrammi e reazioni) hanno sempre due deci
 - Le frecce includono la **deformazione a taglio**, che in una struttura iperstatica modifica leggermente anche le forze. Per aste snelle aggiunge una frazione di punto percentuale alla freccia di Eulero–Bernoulli; per aste corte e tozze può arrivare al dieci per cento o più. [Verificare i risultati a mano](/it/guide/verification#shear-deformation) mostra quanto vale e come escluderla per confrontare i risultati con le formule dei testi.
 
 ## Risultati in una relazione {#results-in-a-report}
+
+La scheda **Relazione**, tra *Vista* e *Impostazioni* sopra il disegno, impagina i risultati su fogli di carta, come quando si consegna un esercizio svolto: la struttura con i suoi carichi, poi di nuovo la stessa struttura per ogni risultato, una figura ciascuno. Tutte le figure hanno la stessa scala e la stessa inquadratura, quindi un punto della trave si trova nello stesso posto in ogni figura. La relazione segue il modello: modificalo nella scheda *Vista* e, quando torni, la relazione mostra i nuovi risultati.
+
+La barra sopra le pagine:
+
+| Comando | Che cosa fa |
+| --- | --- |
+| **In colonna** / **In riga** | Impila le figure lungo la pagina, come in un foglio di esercizi, oppure le affianca, quante ne stanno in larghezza. |
+| **Carichi**, **Reazioni**, **N**, **V**, **M**, **Deformata** | Le figure da includere. All’inizio sono attive tutte tranne le reazioni. Il titolo di ogni figura indica l’unità dei suoi valori. |
+| Formato della carta, verticale / orizzontale | A4, A3, Letter o Legal (all’inizio Letter con le unità USA, altrimenti A4), in verticale o in orizzontale. Le pagine sullo schermo sono quelle che vengono stampate. |
+| **Stampa** | Stampa le pagine tramite la finestra di stampa del browser, la cui opzione *Salva come PDF* crea un PDF. |
+| **Linee guida** | Linee sottili che attraversano tutte le figure in corrispondenza di ogni estremità delle aste, di ogni salto del taglio e, tratteggiate, di ogni estremo del momento, così che le figure si leggano l’una rispetto all’altra come su un foglio disegnato a mano. Attive all’inizio. |
+
+In una pagina stanno tante figure quante ne permette una dimensione leggibile della struttura: una trave orizzontale ci sta cinque volte, un telaio alto forse due. Sotto i carichi, le quote danno le distanze tra i nodi e i carichi concentrati e la lunghezza totale; sotto M, la distanza dall’estremità sinistra di un’asta orizzontale a ogni estremo del momento, dove il taglio è nullo. Con il tema scuro le pagine restano bianche.
+
+Nell’[analisi modale](/it/essentials/modal-analysis#report-and-export) la relazione mostra il modello con le sue masse, poi ogni modo, fino a sei, con la frequenza e il periodo nel titolo.
+
+Altri modi per inserire i risultati in un documento:
 
 - **☰ → Esporta immagine** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) salva il disegno in PNG o SVG con i diagrammi che scegli. Vedi [Esportare un’immagine](/it/essentials/import-export#export-an-image).
 - **Esporta CSV** o **Copia** nella scheda *Risultati* forniscono i numeri.

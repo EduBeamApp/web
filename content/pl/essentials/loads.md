@@ -235,6 +235,7 @@ Ręcznie: swobodna krzywizna wynosi $\kappa = \alpha\,\Delta T/h = 12 \times 10^
 | --- | --- |
 | Szybko zmienić wartości | Edytuj składowe (i pole LCS) bezpośrednio w zakładce *Obciążenia*. |
 | Otworzyć okno edycji | Kliknij dwukrotnie obciążenie w widoku albo kliknij je → **Edytuj obciążenie**. Obciążenia pojawiają się też jako plakietki w tabelach *Węzły* i *Elementy*; kliknij plakietkę, aby je edytować. |
+| Przenieść je | Przeciągnij je myszą: obciążenie węzłowe na inny węzeł, obciążenie elementu na inny element, a obciążenie skupione także wzdłuż jego własnego elementu. Szara kopia pokazuje, gdzie trafi; upuść je tam albo naciśnij <kbd>Esc</kbd>, aby zostało na miejscu. Na ekranie dotykowym przytrzymaj palec na obciążeniu, aż się uniesie, a potem je przeciągnij. |
 | Usunąć je | Zaznacz je i naciśnij <kbd>Delete</kbd>, kliknij je → **Usuń** albo użyj × w zakładce *Obciążenia*. |
 
 Obciążenia należą do swojego węzła lub elementu: usunięcie węzła lub elementu usuwa je, a gdy kopiujesz węzeł lub element razem z zaznaczonymi obciążeniami, kopiują się także one.

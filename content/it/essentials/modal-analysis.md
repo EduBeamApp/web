@@ -35,7 +35,7 @@ Un [link condiviso](/it/essentials/import-export) creato in Modale si apre in Mo
 Ci sono tre modi per applicarne una, tutti in Modale:
 
 - lo **strumento dei carichi** nella barra degli strumenti a sinistra, che in Modale mostra un peso: il suo menu offre **Massa nodale** e **Massa dell’elemento**. Digita il valore, poi fai clic sui nodi o sugli elementi a cui applicarla;
-- fai clic o clic destro su un nodo o un elemento, oppure toccalo, → **Aggiungi massa nodale** o **Aggiungi massa dell’elemento**;
+- fai clic o clic destro su un nodo, oppure toccalo, → **Aggiungi massa nodale**, oppure su un elemento → **Aggiungi massa dell’elemento**;
 - il **+** nella riga di un nodo o di un elemento nelle schede *Nodi* ed *Elementi*.
 
 In Modale la scheda *Carichi* elenca le masse. Il nodo o l’elemento di una massa e il suo valore si modificano direttamente nella tabella, come per i carichi statici; il cestino la elimina. Le masse sono disegnate in arancione, ciascuna con il suo valore. L’interruttore **Masse** nelle opzioni di visualizzazione le nasconde.

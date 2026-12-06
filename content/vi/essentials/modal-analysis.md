@@ -35,7 +35,7 @@ Bộ chọn ở góc trên bên phải vùng hiển thị, cạnh các nút vừ
 Có ba cách đặt khối lượng, tất cả đều trong chế độ Dao động riêng:
 
 - **công cụ tải trọng** trên thanh công cụ bên trái, ở chế độ Dao động riêng hiện hình quả cân: menu của nó có **Khối lượng nút** và **Khối lượng phần tử**. Nhập giá trị, rồi nhấp vào các nút hoặc phần tử cần đặt;
-- nhấp, nhấp chuột phải hoặc chạm vào một nút hay phần tử → **Thêm khối lượng nút** hoặc **Thêm khối lượng phần tử**;
+- nhấp, nhấp chuột phải hoặc chạm vào một nút → **Thêm khối lượng nút**, hoặc vào một phần tử → **Thêm khối lượng phần tử**;
 - dấu **+** trên hàng của nút hoặc phần tử trong thẻ *Nút* và *Phần tử*.
 
 Ở chế độ Dao động riêng, thẻ *Tải trọng* liệt kê các khối lượng. Đổi nút hoặc phần tử và giá trị của một khối lượng ngay trong bảng, như với tải trọng tĩnh; biểu tượng thùng rác xóa nó. Khối lượng được vẽ màu cam, mỗi khối lượng kèm giá trị. Công tắc **Khối lượng** trong tùy chọn hiển thị ẩn chúng đi.

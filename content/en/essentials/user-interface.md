@@ -29,8 +29,9 @@ source: site
 - **Share model** opens the [share dialog](/essentials/import-export#share-a-link) with a link that carries the whole model.
 - **What’s New?** shows the release notes. They also open by themselves once after an update.
 - **Documentation** opens this guide, and the GitHub icon the source code.
+- The **moon** switches to the dark theme, and the **sun** back to the light one. To follow your device's setting instead, choose *System* in the [settings](/essentials/units-settings#viewer-settings).
 
-On a phone, only ☰ and **Documentation** fit; **Clear mesh** and **Share model** are in the menu.
+On a phone, only ☰, **Documentation** and the moon or sun fit; **Clear mesh** and **Share model** are in the menu.
 
 ### The ☰ menu
 
@@ -153,8 +154,8 @@ Every number field, in the tables and in the dialogs, works the same way:
 
 ## Tabs above the viewer {#tabs-above-the-viewer}
 
-**Viewer** shows the canvas. **Settings** shows the [settings](/essentials/units-settings) full-size in its place, so you can change colours or units and switch back to see the effect. The units chip and *More settings* open the same settings as a dialog over the model.
+**Viewer** shows the canvas. **Report** lays the results out on printable pages; see [Results in a report](/essentials/results#results-in-a-report). **Settings** shows the [settings](/essentials/units-settings) full-size in its place, so you can change colours or units and switch back to see the effect. The units chip and *More settings* open the same settings as a dialog over the model.
 
 ## Floating windows {#floating-windows}
 
-**Stiffness matrix** (from an element's panel or the *Elements* table) opens a window with the element's 6 × 6 stiffness matrix in global axes. **Edit** in the canvas menu opens a table of the current selection. Move a window by dragging its title bar, and close it with the ×.
+**Stiffness matrix** (from an element's panel or the *Elements* table) opens a window with the element's 6 × 6 stiffness matrix in global axes. **Edit** in the canvas menu opens a table of the current selection. **Node equilibrium** (from a node's menu) opens the node cut free, with its forces and their sums; see [Node equilibrium](/essentials/results#node-equilibrium). Move a window by dragging its title bar, and close it with the ×.

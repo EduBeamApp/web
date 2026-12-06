@@ -1,5 +1,5 @@
 ---
-description: "Ergebnisse in EduBeam ablesen: N-, V- und M-Verläufe, Verformungsfigur, Auflagerreaktionen, Vorzeichen, Tooltips, Tabellen, CSV-Export und Steifigkeitsmatrix."
+description: "Ergebnisse in EduBeam ablesen: N-, V- und M-Verläufe, Verformungsfigur, Auflagerreaktionen, Vorzeichen, Tooltips, Tabellen, CSV-Export, Steifigkeitsmatrix, Knotengleichgewicht und der druckbare Bericht."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Standardmäßig wird das Biegemoment auf der **Zugseite** gezeichnet, positive N
 Zeigen Sie mit der Maus auf ein Objekt, um seine Werte abzulesen:
 
 - **Knoten**: die Verschiebungen $u_x$, $u_z$ (in der Verschiebungseinheit) und die Verdrehung $\varphi_y$ (in Radiant).
-- **Element**: seine Bezeichnung, sein Querschnitt und sein Material.
+- **Element**: seine Bezeichnung, sein Querschnitt und sein Material. Mit dem [neuen Renderer](/de/essentials/units-settings#viewer-settings) schreibt die Zeichnung außerdem N, V, M und die Durchbiegung an der Stelle des Mauszeigers neben die Verläufe.
 - **Last**: ihre Komponenten.
 
 Auf einem Touchscreen tippen Sie stattdessen auf das Objekt: Sein Panel zeigt dieselben Details.
 
 ![Tooltip an Knoten 2 des Trägers aus dem Schnellstart](/screenshots/de/ui-hover.webp){.shot-sm}
+
+## Knotengleichgewicht {#node-equilibrium}
+
+Klicken oder tippen Sie auf einen Knoten → **Knotengleichgewicht**, um den Knoten wie bei einer Handrechnung freizuschneiden. Das Knotengleichgewicht öffnet sich in einem [schwebenden Fenster](/de/essentials/user-interface#floating-windows) und steht zur Verfügung, sobald das Modell berechnet ist, in der statischen Berechnung.
+
+Das Fenster zeichnet den Knoten mit einem kurzen Stück jedes Stabs, der dort anschließt, knapp hinter dem Knoten abgeschnitten und mit der gestrichelten Linie der unteren Faser des Stabs. An jeder Schnittfläche wirken die Schnittgrößen N, V und M des Stabs, am Knoten die Lasten auf ihn und die Auflagerreaktionen. Unter der Abbildung stehen die drei Gleichgewichtsbedingungen, die Summen der Kräfte in Richtung jeder Achse und der Momente, ausgeschrieben wie auf Papier: in Symbolen, dann mit eingesetzten Werten, dann das Ergebnis, null.
+
+Die beiden Schaltflächen oben legen fest, wie die Kräfte gezeichnet werden:
+
+- **Symbole**: Jede Unbekannte zeigt in ihre positive Richtung und ist mit ihrem Symbol bezeichnet (N₁, V₁, M₁, R<sub>x</sub> …). N zeigt aus dem Schnitt heraus, V und M folgen der [Vorzeichenkonvention](/de/elements/conventions#internal-forces), und die Auflagerreaktionen zeigen in Richtung der positiven Achsen. Die Zahlen, die in die Summen eingesetzt werden, sind dann die vorzeichenbehafteten Werte, die auch die Verläufe zeigen. Die Lasten, die ja bekannt sind, werden so gezeichnet, wie sie wirken, mit ihren Werten.
+- **Werte**: Jeder Pfeil zeigt in die Richtung, in der die Kraft tatsächlich wirkt, und trägt ihren Wert.
+
+Der Winkel eines geneigten Stabs wird am Knoten eingezeichnet, und wenn Sie auf eine schräge Kraft zeigen, sehen Sie ihre horizontale und vertikale Komponente. Mit [Achsen mit y nach oben](/de/elements/conventions#y-up-axes) ändern sich nur die Buchstaben und die Vorzeichen der vertikalen Komponenten.
+
+So lassen sich die Auflagerreaktionen und die Stabendkräfte prüfen und an einem Fachwerk das Knotenpunktverfahren zeigen: An jedem Knoten sind die Summen null.
 
 ## Reiter Ergebnisse {#results-tab}
 
@@ -141,6 +156,24 @@ Die Beschriftungen in der Zeichnung (Werte der Verläufe und Auflagerreaktionen)
 - Durchbiegungen enthalten die **Schubverformung**, und in einem statisch unbestimmten Tragwerk verschiebt sie auch die Kräfte geringfügig. Bei schlanken Stäben erhöht sie die Durchbiegung nach Euler-Bernoulli um einen Bruchteil eines Prozents, bei kurzen, hohen Stäben können es zehn Prozent und mehr sein. Die Seite [Ergebnisse von Hand prüfen](/de/guide/verification#shear-deformation) zeigt, wie groß sie ist und wie Sie sie für einen Vergleich mit Lehrbuchformeln abschalten.
 
 ## Ergebnisse in einem Bericht {#results-in-a-report}
+
+Der Reiter **Bericht** zwischen *Ansicht* und *Einstellungen* über der Zeichnung ordnet die Ergebnisse auf Papierseiten an, so wie man eine Lösung abgibt: das Tragwerk mit seinen Lasten, dann für jedes Ergebnis noch einmal dasselbe Tragwerk, jeweils eine Abbildung. Alle Abbildungen haben denselben Maßstab und denselben Ausschnitt, ein Punkt des Trägers liegt also in jeder Abbildung an derselben Stelle. Der Bericht folgt dem Modell: Ändern Sie es im Reiter *Ansicht*, zeigt der Bericht die neuen Ergebnisse, sobald Sie zurückkehren.
+
+Die Leiste über den Seiten:
+
+| Bedienelement | Funktion |
+| --- | --- |
+| **Untereinander** / **Nebeneinander** | Stapelt die Abbildungen auf der Seite untereinander, wie auf einem Übungsblatt, oder setzt so viele nebeneinander, wie in die Breite passen. |
+| **Lasten**, **Auflagerreaktionen**, **N**, **V**, **M**, **Verformte Form** | Die Abbildungen, die der Bericht enthält. Alle außer den Auflagerreaktionen sind zu Beginn eingeschaltet. Der Titel jeder Abbildung nennt die Einheit ihrer Werte. |
+| Papierformat, Hochformat / Querformat | A4, A3, Letter oder Legal (zu Beginn Letter bei US-Einheiten, sonst A4), hochkant oder quer. Die Seiten auf dem Bildschirm sind die Seiten, die gedruckt werden. |
+| **Drucken** | Druckt die Seiten über den Druckdialog des Browsers; dessen Option *Als PDF speichern* erzeugt ein PDF. |
+| **Hilfslinien** | Dünne Linien quer durch alle Abbildungen, durch jedes Stabende, jeden Sprung der Querkraft und, gestrichelt, jeden Extremwert des Moments, sodass sich die Abbildungen wie auf einem von Hand gezeichneten Blatt aneinander ablesen lassen. Zu Beginn eingeschaltet. |
+
+Auf eine Seite kommen so viele Abbildungen, wie es eine gut lesbare Größe des Tragwerks erlaubt: Ein flacher Träger passt fünfmal auf eine Seite, ein hoher Rahmen vielleicht zweimal. Unter den Lasten geben Maßlinien die Abstände zwischen den Knoten und den Einzellasten sowie die Gesamtlänge an, unter M den Abstand vom linken Ende eines waagerechten Stabs zu jedem Extremwert des Moments, wo die Querkraft null ist. Im dunklen Design bleiben die Seiten weiß.
+
+In der [Modalanalyse](/de/essentials/modal-analysis#report-and-export) zeigt der Bericht das Modell mit seinen Massen und dann jede Eigenform, bis zu sechs, mit ihrer Frequenz und Periode im Titel.
+
+Weitere Wege, Ergebnisse in ein Dokument zu bringen:
 
 - **☰ → Bild exportieren** (<kbd>Strg</kbd>+<kbd>P</kbd>) speichert die Zeichnung mit den gewählten Verläufen als PNG oder SVG. Siehe [Bild exportieren](/de/essentials/import-export#export-an-image).
 - **CSV exportieren** oder **Kopieren** im Reiter Ergebnisse liefert die Zahlen.

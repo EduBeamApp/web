@@ -29,8 +29,9 @@ source: site
 - **Chia sẻ mô hình** mở [hộp thoại chia sẻ](/vi/essentials/import-export#share-a-link) với một liên kết chứa toàn bộ mô hình.
 - **Có gì mới?** hiện ghi chú phát hành. Sau mỗi lần cập nhật, chúng tự mở một lần.
 - **Tài liệu** mở tài liệu hướng dẫn này, còn biểu tượng GitHub mở mã nguồn.
+- **Mặt trăng** chuyển sang giao diện tối, còn **mặt trời** chuyển lại giao diện sáng. Để theo thiết lập của thiết bị, hãy chọn *Theo hệ thống* trong [cài đặt](/vi/essentials/units-settings#viewer-settings).
 
-Trên điện thoại, thanh chỉ đủ chỗ cho ☰ và **Tài liệu**; **Xóa kết cấu** và **Chia sẻ mô hình** nằm trong menu.
+Trên điện thoại, thanh chỉ đủ chỗ cho ☰, **Tài liệu** và mặt trăng hoặc mặt trời; **Xóa kết cấu** và **Chia sẻ mô hình** nằm trong menu.
 
 ### Menu ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Mọi ô nhập số, trong bảng cũng như trong hộp thoại, đều hoạt
 
 ## Các thẻ phía trên vùng hiển thị {#tabs-above-the-viewer}
 
-**Mô hình** hiện khung vẽ. **Cài đặt** hiện [phần cài đặt](/vi/essentials/units-settings) toàn khổ ngay tại chỗ đó, để bạn đổi màu hoặc đơn vị rồi chuyển lại xem tác dụng. Ô đơn vị và *Thêm cài đặt* mở cùng phần cài đặt ấy dưới dạng hộp thoại nằm đè lên mô hình.
+**Mô hình** hiện khung vẽ. **Báo cáo** trình bày kết quả trên các trang có thể in; xem [Kết quả trong báo cáo](/vi/essentials/results#results-in-a-report). **Cài đặt** hiện [phần cài đặt](/vi/essentials/units-settings) toàn khổ ngay tại chỗ đó, để bạn đổi màu hoặc đơn vị rồi chuyển lại xem tác dụng. Ô đơn vị và *Thêm cài đặt* mở cùng phần cài đặt ấy dưới dạng hộp thoại nằm đè lên mô hình.
 
 ## Cửa sổ nổi {#floating-windows}
 
-**Ma trận độ cứng** (từ bảng thao tác của một phần tử hoặc từ bảng ở thẻ *Phần tử*) mở một cửa sổ chứa ma trận độ cứng 6 × 6 của phần tử trong hệ trục tổng thể. **Sửa** trong menu khung vẽ mở một bảng gồm các đối tượng đang chọn. Kéo thanh tiêu đề để di chuyển cửa sổ và đóng nó bằng dấu ×.
+**Ma trận độ cứng** (từ bảng thao tác của một phần tử hoặc từ bảng ở thẻ *Phần tử*) mở một cửa sổ chứa ma trận độ cứng 6 × 6 của phần tử trong hệ trục tổng thể. **Sửa** trong menu khung vẽ mở một bảng gồm các đối tượng đang chọn. **Cân bằng nút** (từ menu của một nút) mở nút đã được tách ra, cùng các lực và tổng của chúng; xem [Cân bằng nút](/vi/essentials/results#node-equilibrium). Kéo thanh tiêu đề để di chuyển cửa sổ và đóng nó bằng dấu ×.

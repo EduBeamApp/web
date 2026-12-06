@@ -1,5 +1,5 @@
 ---
-description: "Resultados do EduBeam: diagramas N, V e M, deformada, reações e seus sinais, valores ao apontar, tabelas, exportação CSV, matriz de rigidez e formato numérico."
+description: "Resultados do EduBeam: diagramas N, V e M, deformada, reações e seus sinais, valores ao apontar, tabelas, exportação CSV, matriz de rigidez, equilíbrio do nó e relatório para impressão."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Por padrão, o momento fletor é desenhado do **lado tracionado**, e os esforço
 Aponte para um objeto para ler seus valores:
 
 - **Nó**: os deslocamentos $u_x$, $u_z$ (na unidade de deslocamento) e a rotação $\varphi_y$ (em radianos).
-- **Elemento**: seu rótulo, sua seção e seu material.
+- **Elemento**: seu rótulo, sua seção e seu material. Com o [novo renderizador](/pt/essentials/units-settings#viewer-settings), o desenho também escreve N, V, M e a flecha no ponto do ponteiro, ao lado dos diagramas.
 - **Carga**: suas componentes.
 
 Numa tela sensível ao toque, toque no objeto: o painel dele mostra os mesmos detalhes.
 
 ![Apontando para o nó 2 da viga do Início rápido](/screenshots/pt/ui-hover.webp){.shot-sm}
+
+## Equilíbrio do nó {#node-equilibrium}
+
+Clique num nó, ou toque nele, → **Equilíbrio do nó** para isolar o nó, como num cálculo à mão. Ele abre numa [janela flutuante](/pt/essentials/user-interface#floating-windows) e fica disponível depois que o modelo é resolvido, na análise estática.
+
+A janela desenha o nó com um trecho curto de cada barra que chega a ele, cortado logo depois da ligação, com a linha tracejada das fibras inferiores da barra. Em cada face do corte atuam os esforços internos N, V e M da barra; no nó, as cargas aplicadas nele e as reações do apoio. Abaixo da figura, as três equações de equilíbrio, as somas das forças em cada eixo e dos momentos, são escritas como no papel: em símbolos, depois com os valores substituídos e, por fim, o resultado, zero.
+
+Os dois botões no topo escolhem como as forças são desenhadas:
+
+- **Símbolos**: cada incógnita aponta no seu sentido positivo e é indicada pelo seu símbolo (N₁, V₁, M₁, R<sub>x</sub> …). N sai da seção, V e M seguem a [convenção de sinais](/pt/elements/conventions#internal-forces), e as reações apontam no sentido positivo dos eixos. Os números substituídos nas somas são então os valores com sinal que os diagramas mostram. As cargas, que são conhecidas, são desenhadas como atuam, com os seus valores.
+- **Valores**: cada seta se vira para o sentido em que a força realmente atua e traz o seu valor.
+
+O ângulo de uma barra inclinada é desenhado no nó, e apontar para uma força inclinada mostra as suas componentes horizontal e vertical. Com os [eixos com y para cima](/pt/elements/conventions#y-up-axes), mudam apenas as letras e os sinais das componentes verticais.
+
+Serve para conferir as reações e os esforços de extremidade, e para mostrar o método dos nós numa treliça: em cada nó, as somas são zero.
 
 ## Aba Resultados {#results-tab}
 
@@ -141,6 +156,24 @@ Os rótulos no desenho (valores dos diagramas e reações) têm sempre duas casa
 - As flechas incluem a **deformação por cisalhamento**, que numa estrutura hiperestática também altera ligeiramente os esforços. Em barras esbeltas, ela acrescenta uma fração de um por cento à flecha de Euler–Bernoulli; em barras curtas e altas, pode chegar a dez por cento ou mais. A página [Conferir resultados à mão](/pt/guide/verification#shear-deformation) mostra o tamanho do efeito e como desligá-lo para comparar com as fórmulas dos livros.
 
 ## Resultados em um relatório {#results-in-a-report}
+
+A aba **Relatório**, entre *Estrutura* e *Configurações* acima do desenho, organiza os resultados em folhas de papel, como se entrega uma resolução: a estrutura com as suas cargas e, depois, a mesma estrutura de novo para cada resultado, uma figura para cada um. Todas as figuras têm a mesma escala e o mesmo enquadramento, então um ponto da viga fica no mesmo lugar em todas elas. O relatório acompanha o modelo: altere-o na aba *Estrutura* e, quando você voltar, o relatório mostrará os novos resultados.
+
+A barra acima das páginas:
+
+| Controle | O que faz |
+| --- | --- |
+| **Em coluna** / **Em linha** | Empilha as figuras de cima para baixo na página, como numa lista de exercícios, ou as coloca lado a lado, quantas couberem na largura. |
+| **Cargas**, **Reações**, **N**, **V**, **M**, **Forma deformada** | As figuras incluídas. Todas, menos as reações, vêm ligadas. O título de cada figura indica a unidade dos seus valores. |
+| Tamanho do papel, retrato / paisagem | A4, A3, Letter ou Legal (Letter inicialmente com unidades americanas, A4 nos outros casos), em pé ou deitado. As páginas na tela são as páginas impressas. |
+| **Imprimir** | Imprime as páginas pelo diálogo de impressão do navegador, cuja opção *Salvar como PDF* gera um PDF. |
+| **Linhas de guia** | Linhas finas que atravessam todas as figuras em cada extremidade de barra, em cada salto do esforço cortante e, tracejadas, em cada extremo do momento, para que as figuras possam ser lidas umas contra as outras como numa folha desenhada à mão. Vêm ligadas. |
+
+Cabem numa página tantas figuras quanto possível sem que a estrutura fique pequena demais para ler: uma viga horizontal cabe cinco vezes numa página; um pórtico alto, talvez duas. Abaixo das cargas, linhas de cota dão as distâncias entre os nós e as cargas concentradas e o comprimento total; abaixo de M, a distância da extremidade esquerda de uma barra horizontal até cada extremo do momento, onde o esforço cortante é zero. As páginas continuam brancas no tema escuro.
+
+Na [análise modal](/pt/essentials/modal-analysis#report-and-export), o relatório mostra o modelo com as suas massas e depois cada modo, até seis, com a frequência e o período no título.
+
+Outras formas de levar os resultados para um documento:
 
 - **☰ → Exportar imagem** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) salva o desenho em PNG ou SVG com os diagramas que você escolher. Veja [Exportar uma imagem](/pt/essentials/import-export#export-an-image).
 - **Exportar CSV** ou **Copiar**, na aba Resultados, fornecem os números.

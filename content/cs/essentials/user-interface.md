@@ -29,8 +29,9 @@ Volba **☰ → Provést aplikací** vám tyto části postupně ukáže přímo
 - **Sdílet konstrukci** otevře [dialog sdílení](/cs/essentials/import-export#share-a-link) s odkazem, který nese celý model.
 - **Co je nového?** ukáže poznámky k vydání. Po aktualizaci se jednou otevřou samy.
 - **Dokumentace** otevře tuto příručku, ikona GitHubu zdrojový kód.
+- **Měsíc** přepne na tmavý motiv a **slunce** zpět na světlý. Chcete-li se místo toho řídit nastavením zařízení, zvolte *Podle systému* v [nastavení](/cs/essentials/units-settings#viewer-settings).
 
-Na telefonu se do lišty vejde jen ☰ a **Dokumentace**; **Smazat konstrukci** a **Sdílet konstrukci** najdete v nabídce.
+Na telefonu se do lišty vejde jen ☰, **Dokumentace** a měsíc nebo slunce; **Smazat konstrukci** a **Sdílet konstrukci** najdete v nabídce.
 
 ### Nabídka ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Všechna číselná pole, v tabulkách i v dialozích, fungují stejně:
 
 ## Záložky nad zobrazením {#tabs-above-the-viewer}
 
-Záložka **Konstrukce** zobrazuje plátno. **Nastavení** zobrazí na jeho místě [nastavení](/cs/essentials/units-settings) přes celou plochu, takže můžete změnit barvy nebo jednotky a po přepnutí zpět hned vidět výsledek. Štítek jednotek a *Všechna nastavení* otevírají totéž nastavení jako dialog nad modelem.
+Záložka **Konstrukce** zobrazuje plátno. **Protokol** rozloží výsledky na stránky k tisku; viz [Výsledky ve zprávě](/cs/essentials/results#results-in-a-report). **Nastavení** zobrazí na jeho místě [nastavení](/cs/essentials/units-settings) přes celou plochu, takže můžete změnit barvy nebo jednotky a po přepnutí zpět hned vidět výsledek. Štítek jednotek a *Všechna nastavení* otevírají totéž nastavení jako dialog nad modelem.
 
 ## Plovoucí okna {#floating-windows}
 
-**Matice tuhosti** (z panelu prvku nebo z tabulky *Prvky*) otevře okno s maticí tuhosti prvku (6 × 6) v globálních osách. **Upravit** v nabídce plátna otevře tabulku s aktuálním výběrem. Okno přesunete tažením za záhlaví a zavřete křížkem ×.
+**Matice tuhosti** (z panelu prvku nebo z tabulky *Prvky*) otevře okno s maticí tuhosti prvku (6 × 6) v globálních osách. **Upravit** v nabídce plátna otevře tabulku s aktuálním výběrem. **Rovnováha uzlu** (z nabídky uzlu) otevře uvolněný uzel s jeho silami a jejich součty; viz [Rovnováha uzlu](/cs/essentials/results#node-equilibrium). Okno přesunete tažením za záhlaví a zavřete křížkem ×.

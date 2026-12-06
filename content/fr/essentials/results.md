@@ -1,5 +1,5 @@
 ---
-description: "Lire les résultats d’EduBeam : diagrammes N, V, M, déformée, réactions et leurs signes, infobulles, tableaux, export CSV, matrice de rigidité."
+description: "Lire les résultats d’EduBeam : diagrammes N, V, M, déformée, réactions et leurs signes, infobulles, tableaux, export CSV, matrice de rigidité, équilibre des nœuds et rapport imprimable."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Par défaut, le moment fléchissant est dessiné du **côté tendu**, et les eff
 Pointez un objet pour lire ses valeurs :
 
 - **Nœud** : les déplacements $u_x$, $u_z$ (dans l’unité de déplacement) et la rotation $\varphi_y$ (en radians).
-- **Élément** : son étiquette, sa section et son matériau.
+- **Élément** : son étiquette, sa section et son matériau. Avec le [nouveau moteur de rendu](/fr/essentials/units-settings#viewer-settings), le dessin écrit aussi N, V, M et la flèche au niveau du pointeur, à côté des diagrammes.
 - **Charge** : ses composantes.
 
 Sur un écran tactile, touchez plutôt l’objet : son panneau affiche les mêmes détails.
 
 ![Pointer le nœud 2 de la poutre du Démarrage rapide](/screenshots/fr/ui-hover.webp){.shot-sm}
+
+## Équilibre du nœud {#node-equilibrium}
+
+Cliquez sur un nœud, ou touchez-le, → **Équilibre du nœud** pour isoler le nœud, comme dans un calcul à la main. Il s’affiche dans une [fenêtre flottante](/fr/essentials/user-interface#floating-windows) et est disponible dès que le modèle est calculé, en analyse statique.
+
+La fenêtre dessine le nœud avec un court tronçon de chaque barre qui y aboutit, coupé juste après l’assemblage, avec la ligne en pointillés de la fibre inférieure de la barre. Sur chaque face de coupure agissent les efforts internes N, V et M de la barre ; au nœud, les charges qui lui sont appliquées et les réactions de l’appui. Sous la figure, les trois équations d’équilibre, les sommes des forces selon chaque axe et des moments, sont écrites comme sur papier : en symboles, puis avec les valeurs, puis le résultat, zéro.
+
+Les deux boutons en haut choisissent la façon de dessiner les forces :
+
+- **Symboles** : chaque inconnue pointe dans son sens positif et porte son symbole (N₁, V₁, M₁, R<sub>x</sub> …). N sort de la section, V et M suivent la [convention de signes](/fr/elements/conventions#internal-forces), et les réactions pointent selon les axes positifs. Les nombres introduits dans les sommes sont alors les valeurs signées que montrent les diagrammes. Les charges, qui sont connues, sont dessinées telles qu’elles agissent, avec leurs valeurs.
+- **Valeurs** : chaque flèche est orientée dans le sens où la force agit réellement et porte sa valeur.
+
+L’angle d’une barre inclinée est dessiné au nœud, et pointer une force oblique affiche ses composantes horizontale et verticale. Avec les [axes y vers le haut](/fr/elements/conventions#y-up-axes), seules les lettres et les signes des composantes verticales changent.
+
+C’est un moyen de vérifier les réactions et les efforts d’extrémité, et de montrer la méthode des nœuds sur un treillis : à chaque nœud, les sommes sont nulles.
 
 ## Onglet Résultats {#results-tab}
 
@@ -141,6 +156,24 @@ Les étiquettes du dessin (valeurs des diagrammes et réactions) ont toujours de
 - Les flèches incluent la **déformation d’effort tranchant**, qui, dans une structure hyperstatique, modifie aussi légèrement les efforts. Pour les barres élancées, elle ajoute une fraction de pour cent à la flèche d’Euler–Bernoulli ; pour les barres courtes et hautes, elle peut atteindre dix pour cent ou plus. La page [Vérifier les résultats à la main](/fr/guide/verification#shear-deformation) montre son ampleur, et comment la supprimer pour comparer avec les formules des manuels.
 
 ## Résultats dans un rapport {#results-in-a-report}
+
+L’onglet **Rapport**, entre *Structure* et *Paramètres* au-dessus du dessin, met les résultats en page sur des feuilles de papier, comme on rend une solution : la structure avec ses charges, puis la même structure pour chaque résultat, une figure chacun. Toutes les figures partagent la même échelle et le même cadrage : un point de la poutre se trouve donc au même endroit sur chaque figure. Le rapport suit le modèle : modifiez-le dans l’onglet *Structure*, et le rapport affiche les nouveaux résultats quand vous y revenez.
+
+La barre au-dessus des pages :
+
+| Commande | Rôle |
+| --- | --- |
+| **En colonne** / **En ligne** | Empile les figures sur la hauteur de la page, comme sur une feuille d’exercices, ou les place côte à côte, autant qu’il en tient en largeur. |
+| **Charges**, **Réactions**, **N**, **V**, **M**, **Déformée** | Les figures à inclure. Toutes sauf les réactions sont activées au départ. Le titre de chaque figure indique l’unité de ses valeurs. |
+| Format du papier, portrait / paysage | A4, A3, Letter ou Legal (au départ Letter en unités américaines, A4 sinon), à la verticale ou à l’horizontale. Les pages à l’écran sont celles qui s’impriment. |
+| **Imprimer** | Imprime les pages via la boîte de dialogue d’impression du navigateur, dont l’option *Enregistrer au format PDF* produit un PDF. |
+| **Lignes de repère** | Lignes fines qui traversent toutes les figures à chaque extrémité de barre, à chaque saut de l’effort tranchant et, en pointillés, à chaque extremum du moment, pour lire les figures les unes par rapport aux autres comme sur une feuille dessinée à la main. Activées au départ. |
+
+Une page reçoit autant de figures que le permet une taille lisible de la structure : une poutre horizontale y tient cinq fois, un portique élevé peut-être deux. Sous les charges, des lignes de cote donnent les distances entre les nœuds et les charges ponctuelles, ainsi que la longueur totale ; sous M, la distance entre l’extrémité gauche d’une barre horizontale et chaque extremum du moment, là où l’effort tranchant est nul. Les pages restent blanches avec le thème sombre.
+
+En [analyse modale](/fr/essentials/modal-analysis#report-and-export), le rapport montre le modèle avec ses masses, puis chaque mode, jusqu’à six, avec sa fréquence et sa période dans son titre.
+
+Autres façons de mettre les résultats dans un document :
 
 - **☰ → Exporter une image** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) enregistre le dessin en PNG ou en SVG avec les diagrammes de votre choix. Voir [Exporter une image](/fr/essentials/import-export#export-an-image).
 - **Exporter en CSV** ou **Copier**, dans l’onglet Résultats, fournit les valeurs.

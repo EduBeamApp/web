@@ -235,6 +235,7 @@ A mano: la curvatura libera vale $\kappa = \alpha\,\Delta T/h = 12 \times 10^{-6
 | --- | --- |
 | Cambiare rapidamente i valori | Modifica le componenti (e la casella LCS) direttamente nella scheda *Carichi*. |
 | Aprire la finestra di modifica | Fai doppio clic sul carico nella vista, oppure fai clic su di esso → **Modifica carico**. I carichi compaiono anche come etichette nelle tabelle *Nodi* ed *Elementi*: fai clic su una di esse per modificare il carico. |
+| Spostarlo | Trascinalo con il mouse: un carico nodale su un altro nodo, un carico su elemento su un altro elemento, e un carico concentrato anche lungo il proprio elemento. Una copia grigia mostra dove andrà; rilascialo lì, oppure premi <kbd>Esc</kbd> per lasciarlo dov’era. Su uno schermo touch tieni il dito sul carico finché non si solleva, poi trascinalo. |
 | Eliminarlo | Selezionalo e premi <kbd>Canc</kbd>, fai clic su di esso → **Elimina**, oppure usa la × nella scheda *Carichi*. |
 
 I carichi appartengono al loro nodo o elemento: se elimini il nodo o l’elemento, spariscono anche loro, e se lo copi con i carichi selezionati, li copi insieme.

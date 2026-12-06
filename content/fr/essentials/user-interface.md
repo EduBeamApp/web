@@ -29,8 +29,9 @@ source: site
 - **Partager le modèle** ouvre la [boîte de dialogue de partage](/fr/essentials/import-export#share-a-link), avec un lien qui contient tout le modèle.
 - **Quoi de neuf ?** affiche les notes de version. Elles s’ouvrent aussi d’elles-mêmes une fois après chaque mise à jour.
 - **Documentation** ouvre ce guide, et l’icône GitHub le code source.
+- La **lune** passe au thème sombre, et le **soleil** revient au thème clair. Pour suivre plutôt le réglage de votre appareil, choisissez *Système* dans les [paramètres](/fr/essentials/units-settings#viewer-settings).
 
-Sur un téléphone, seuls ☰ et **Documentation** tiennent dans la barre ; **Effacer la structure** et **Partager le modèle** se trouvent dans le menu.
+Sur un téléphone, seuls ☰, **Documentation** et la lune ou le soleil tiennent dans la barre ; **Effacer la structure** et **Partager le modèle** se trouvent dans le menu.
 
 ### Le menu ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Tous les champs numériques, dans les tableaux comme dans les boîtes de dialogu
 
 ## Onglets au-dessus de la vue {#tabs-above-the-viewer}
 
-**Structure** affiche la zone de dessin. **Paramètres** affiche à sa place les [paramètres](/fr/essentials/units-settings) en pleine taille : vous pouvez changer des couleurs ou des unités, puis revenir voir l’effet. La pastille des unités et *Plus de paramètres* ouvrent les mêmes paramètres dans une boîte de dialogue par-dessus le modèle.
+**Structure** affiche la zone de dessin. **Rapport** met les résultats en page sur des feuilles imprimables ; voir [Résultats dans un rapport](/fr/essentials/results#results-in-a-report). **Paramètres** affiche à sa place les [paramètres](/fr/essentials/units-settings) en pleine taille : vous pouvez changer des couleurs ou des unités, puis revenir voir l’effet. La pastille des unités et *Plus de paramètres* ouvrent les mêmes paramètres dans une boîte de dialogue par-dessus le modèle.
 
 ## Fenêtres flottantes {#floating-windows}
 
-**Matrice de rigidité** (depuis le panneau d’un élément ou le tableau *Éléments*) ouvre une fenêtre avec la matrice de rigidité 6 × 6 de l’élément en axes globaux. **Modifier**, dans le menu contextuel, ouvre un tableau de la sélection courante. Déplacez une fenêtre en faisant glisser sa barre de titre, et fermez-la avec le ×.
+**Matrice de rigidité** (depuis le panneau d’un élément ou le tableau *Éléments*) ouvre une fenêtre avec la matrice de rigidité 6 × 6 de l’élément en axes globaux. **Modifier**, dans le menu contextuel, ouvre un tableau de la sélection courante. **Équilibre du nœud** (depuis le menu d’un nœud) ouvre le nœud isolé, avec ses forces et leurs sommes ; voir [Équilibre du nœud](/fr/essentials/results#node-equilibrium). Déplacez une fenêtre en faisant glisser sa barre de titre, et fermez-la avec le ×.

@@ -35,7 +35,7 @@ Un [enlace para compartir](/es/essentials/import-export) creado en Modal se abre
 Hay tres formas de colocar una, todas en Modal:
 
 - la **herramienta de cargas** de la barra de herramientas de la izquierda, que en Modal muestra una pesa: su menú ofrece **Masa nodal** y **Masa de elemento**. Escribe el valor y haz clic en los nodos o elementos donde quieras colocarla;
-- haz clic, clic derecho o toca un nodo o un elemento → **Añadir masa nodal** o **Añadir masa de elemento**;
+- haz clic, clic derecho o toca un nodo → **Añadir masa nodal**, o un elemento → **Añadir masa de elemento**;
 - el **+** de la fila de un nodo o de un elemento en las pestañas *Nodos* y *Elementos*.
 
 En Modal, la pestaña *Cargas* lista las masas. Cambia el nodo o el elemento de una masa y su valor directamente en la tabla, como con las cargas estáticas; la papelera la elimina. Las masas se dibujan en naranja, cada una con su valor. El interruptor **Masas** de las opciones de visualización las oculta.

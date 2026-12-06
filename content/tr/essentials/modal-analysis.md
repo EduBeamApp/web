@@ -35,7 +35,7 @@ Modal analizdeyken oluşturulan bir [paylaşım bağlantısı](/tr/essentials/im
 Kütle üç yoldan yerleştirilir, hepsi Modal analizde:
 
 - soldaki araç çubuğunda, Modal analizde bir ağırlık simgesi gösteren **yük aracı**: açılır menüsünde **Düğüm kütlesi** ve **Eleman kütlesi** bulunur. Değeri yazın, ardından kütleyi yerleştirmek istediğiniz düğümlere veya elemanlara tıklayın;
-- bir düğüme veya elemana tıklayın, sağ tıklayın ya da dokunun → **Düğüm kütlesi ekle** veya **Eleman kütlesi ekle**;
+- bir düğüme tıklayın, sağ tıklayın ya da dokunun → **Düğüm kütlesi ekle**; bir elemana → **Eleman kütlesi ekle**;
 - *Düğümler* ve *Elemanlar* sekmelerinde düğümün veya elemanın satırındaki **+** düğmesi.
 
 Modal analizde *Yükler* sekmesi kütleleri listeler. Bir kütlenin düğümünü veya elemanını ve değerini, statik yüklerde olduğu gibi doğrudan tabloda değiştirin; çöp kutusu simgesi kütleyi siler. Kütleler turuncu renkte, her biri değeriyle birlikte çizilir. Görünüm seçeneklerindeki **Kütleler** anahtarı onları gizler.

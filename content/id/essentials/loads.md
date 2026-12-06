@@ -235,6 +235,7 @@ Perhitungan manual: kelengkungan bebasnya $\kappa = \alpha\,\Delta T/h = 12 \tim
 | --- | --- |
 | Mengubah nilai dengan cepat | Edit komponennya (dan kotak LCS) langsung di tab *Beban*. |
 | Membuka dialog edit | Klik ganda beban di tampilan, atau klik beban → **Edit beban**. Beban juga muncul sebagai label di tabel *Joint* dan *Elemen*; klik salah satunya untuk mengeditnya. |
+| Memindahkannya | Seret dengan mouse: beban joint ke joint lain, beban elemen ke elemen lain, dan beban terpusat juga di sepanjang elemennya sendiri. Salinan abu-abu menunjukkan tempat tujuannya; lepaskan di sana, atau tekan <kbd>Esc</kbd> untuk membiarkannya di tempat semula. Di layar sentuh, tahan jari pada beban sampai beban terangkat, lalu seret. |
 | Menghapusnya | Pilih beban lalu tekan <kbd>Delete</kbd>, klik beban → **Hapus**, atau gunakan tombol × di tab *Beban*. |
 
 Beban selalu melekat pada joint atau elemennya: jika joint atau elemen dihapus, bebannya ikut terhapus, dan jika joint atau elemen disalin bersama bebannya yang ikut terpilih, beban itu ikut tersalin.

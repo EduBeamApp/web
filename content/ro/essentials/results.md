@@ -1,5 +1,5 @@
 ---
-description: "Rezultatele în EduBeam: diagramele N, V și M, deformata și reacțiunile, semnele lor, valorile la cursor, tabelele de rezultate, exportul CSV și matricea de rigiditate."
+description: "Rezultatele în EduBeam: diagramele N, V și M, deformata și reacțiunile, semnele lor, valorile la cursor, tabelele de rezultate, exportul CSV, matricea de rigiditate, echilibrul nodului și raportul de tipărit."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Implicit, momentul încovoietor este desenat pe **fibra întinsă**, iar forțel
 Ține cursorul deasupra unui obiect ca să-i citești valorile:
 
 - **Nod**: deplasările $u_x$, $u_z$ (în unitatea pentru deplasări) și rotirea $\varphi_y$ (în radiani).
-- **Element**: eticheta, secțiunea transversală și materialul.
+- **Element**: eticheta, secțiunea transversală și materialul. Cu [desenarea nouă](/ro/essentials/units-settings#viewer-settings), desenul scrie și N, V, M și săgeata din punctul de sub cursor, lângă diagrame.
 - **Încărcare**: componentele ei.
 
 Pe ecran tactil, atinge obiectul: panoul lui arată aceleași detalii.
 
 ![Cursorul deasupra nodului 2 al grinzii din Ghidul de început](/screenshots/ro/ui-hover.webp){.shot-sm}
+
+## Echilibrul nodului {#node-equilibrium}
+
+Dă clic pe un nod sau atinge-l → **Echilibrul nodului** ca să izolezi nodul, ca la un calcul de mână. Se deschide într-o [fereastră flotantă](/ro/essentials/user-interface#floating-windows) și este disponibil după ce modelul a fost calculat, în analiza statică.
+
+Fereastra desenează nodul împreună cu un capăt scurt din fiecare bară care se întâlnește în el, secționat imediat după nod, cu linia punctată a fibrei inferioare a barei. Pe fiecare față a secțiunii acționează eforturile N, V și M din bară; în nod, încărcările aplicate pe el și reacțiunile reazemului. Sub figură, cele trei ecuații de echilibru, sumele forțelor pe fiecare axă și a momentelor, sunt scrise ca pe hârtie: cu simboluri, apoi cu valorile înlocuite și, la sfârșit, rezultatul, zero.
+
+Cele două butoane de sus aleg cum sunt desenate forțele:
+
+- **Simboluri**: fiecare necunoscută este orientată în sensul ei pozitiv și este notată cu simbolul ei (N₁, V₁, M₁, R<sub>x</sub> …). N iese din secțiune, V și M urmează [convenția de semne](/ro/elements/conventions#internal-forces), iar reacțiunile sunt orientate în sensul pozitiv al axelor. Numerele înlocuite în sume sunt atunci valorile cu semn pe care le arată diagramele. Încărcările, care sunt cunoscute, sunt desenate așa cum acționează, cu valorile lor.
+- **Valori**: fiecare săgeată este întoarsă în sensul în care acționează de fapt forța și poartă valoarea ei.
+
+Unghiul unei bare înclinate este desenat în nod, iar cursorul ținut deasupra unei forțe înclinate arată componentele ei orizontală și verticală. Cu [axele cu y în sus](/ro/elements/conventions#y-up-axes) se schimbă doar literele și semnele componentelor verticale.
+
+Este un mod de a verifica reacțiunile și forțele de la capete și de a arăta metoda izolării nodurilor la o grindă cu zăbrele: în fiecare nod, sumele sunt zero.
 
 ## Fila Rezultate {#results-tab}
 
@@ -141,6 +156,24 @@ Etichetele de pe desen (valorile diagramelor și reacțiunile) au întotdeauna d
 - Deplasările includ **deformația din forfecare**, iar la o structură static nedeterminată aceasta modifică ușor și eforturile. La barele zvelte adaugă o fracțiune de procent la săgeata Euler–Bernoulli; la barele scurte și înalte poate ajunge la zece procente sau mai mult. [Verificarea rezultatelor prin calcul manual](/ro/guide/verification#shear-deformation) arată cât de mare este și cum o dezactivezi pentru comparația cu formulele din manuale.
 
 ## Rezultatele într-un raport {#results-in-a-report}
+
+Fila **Raport**, între *Vizualizare* și *Setări*, deasupra desenului, așază rezultatele pe foi de hârtie, așa cum se predă o rezolvare: structura cu încărcările ei, apoi aceeași structură din nou pentru fiecare rezultat, câte o figură pentru fiecare. Toate figurile au aceeași scară și același cadru, așa că un punct al grinzii se află în același loc în fiecare figură. Raportul urmează modelul: modifică-l în fila *Vizualizare*, iar când revii, raportul arată noile rezultate.
+
+Bara de deasupra paginilor:
+
+| Comandă | Ce face |
+| --- | --- |
+| **Coloană** / **Rând** | Așază figurile una sub alta pe pagină, ca pe o fișă de exerciții, sau una lângă alta, câte încap pe lățime. |
+| **Încărcări**, **Reacțiuni**, **N**, **V**, **M**, **Deformata** | Figurile incluse. Toate în afară de reacțiuni sunt pornite la început. Titlul fiecărei figuri arată unitatea valorilor ei. |
+| Formatul hârtiei, portret / peisaj | A4, A3, Letter sau Legal (Letter la început cu unități americane, altfel A4), în picioare sau culcat. Paginile de pe ecran sunt paginile care se tipăresc. |
+| **Tipărește** | Tipărește paginile prin fereastra de tipărire a browserului, a cărei opțiune *Salvează ca PDF* creează un PDF. |
+| **Linii ajutătoare** | Linii subțiri peste toate figurile prin fiecare capăt de bară, prin fiecare salt al forței tăietoare și, punctate, prin fiecare extrem al momentului, ca figurile să poată fi citite una față de alta, ca pe o planșă desenată de mână. Pornite la început. |
+
+Pe o pagină încap atâtea figuri câte permit o mărime lizibilă a structurii: o grindă orizontală încape de cinci ori pe pagină, un cadru înalt poate de două ori. Sub încărcări, liniile de cotă dau distanțele dintre noduri și forțele concentrate, precum și lungimea totală; sub M, distanța de la capătul din stânga al unei bare orizontale până la fiecare extrem al momentului, acolo unde forța tăietoare este zero. Paginile rămân albe și în tema întunecată.
+
+În [analiza modală](/ro/essentials/modal-analysis#report-and-export), raportul arată modelul cu masele lui, apoi fiecare mod propriu, până la șase, cu frecvența și perioada în titlu.
+
+Alte moduri de a pune rezultatele într-un document:
 
 - **☰ → Exportă imaginea** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) salvează desenul ca PNG sau SVG, cu diagramele pe care le alegi. Vezi [Exportul unei imagini](/ro/essentials/import-export#export-an-image).
 - **Exportă CSV** sau **Copiază** din fila Rezultate îți dau valorile numerice.

@@ -235,6 +235,7 @@ Tính tay: độ cong tự do là $\kappa = \alpha\,\Delta T/h = 12 \times 10^{-
 | --- | --- |
 | Đổi giá trị nhanh | Sửa các thành phần (và ô LCS) ngay tại chỗ trong thẻ *Tải trọng*. |
 | Mở hộp thoại sửa | Nhấp đúp vào tải trọng trong vùng hiển thị, hoặc nhấp vào nó → **Sửa tải trọng**. Tải trọng cũng hiện dưới dạng nhãn trong các bảng *Nút* và *Phần tử*; nhấp vào nhãn để sửa. |
+| Di chuyển | Kéo bằng chuột: tải trọng nút sang nút khác, tải trọng phần tử sang phần tử khác, còn tải tập trung cũng có thể kéo dọc theo chính phần tử của nó. Một bản sao màu xám cho thấy vị trí mới; thả nó ở đó, hoặc nhấn <kbd>Esc</kbd> để giữ nguyên chỗ cũ. Trên màn hình cảm ứng, giữ ngón tay trên tải trọng cho đến khi nó được nhấc lên, rồi kéo. |
 | Xóa | Chọn tải trọng rồi nhấn <kbd>Delete</kbd>, nhấp vào nó → **Xóa**, hoặc dùng dấu × trong thẻ *Tải trọng*. |
 
 Tải trọng thuộc về nút hoặc phần tử của nó: xóa nút hay phần tử thì tải trọng bị xóa theo, còn sao chép nút hay phần tử khi đang chọn cả tải trọng thì tải trọng cũng được sao chép.

@@ -235,6 +235,7 @@ Kézi számítással: a szabad görbület $\kappa = \alpha\,\Delta T/h = 12 \tim
 | --- | --- |
 | Értékek gyors módosítása | Szerkeszd az összetevőket (és az LCS mezőt) közvetlenül a *Terhek* fülön. |
 | A szerkesztő párbeszédablak megnyitása | Kattints duplán a teherre a nézetben, vagy kattints rá → **Teher szerkesztése**. A terhek címkeként a *Csomópontok* és az *Elemek* táblázatban is megjelennek; a szerkesztéshez kattints a címkére. |
+| Áthelyezés | Húzd el egérrel: a csomóponti terhet egy másik csomópontra, a rúdterhet egy másik elemre, a koncentrált terhet a saját eleme mentén is. Egy szürke másolat mutatja, hová kerül; ott engedd el, vagy nyomd meg az <kbd>Esc</kbd> billentyűt, és a helyén marad. Érintőképernyőn tartsd az ujjad a terhen, amíg fel nem emelkedik, majd húzd el. |
 | Törlés | Jelöld ki, és nyomd meg a <kbd>Delete</kbd> billentyűt, kattints rá → **Törlés**, vagy használd a × gombot a *Terhek* fülön. |
 
 A terhek a csomópontjukhoz vagy elemükhöz tartoznak: ha a csomópontot vagy az elemet törlöd, velük együtt törlődnek, ha pedig a terheivel együtt kijelölve másolod, azok is másolódnak.

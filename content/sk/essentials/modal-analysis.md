@@ -35,7 +35,7 @@ Výber vpravo hore v zobrazení, vedľa tlačidiel prispôsobenia, vycentrovania
 Hmotu zadáte tromi spôsobmi, všetkými v modálnej analýze:
 
 - **nástrojom zaťaženia** v paneli nástrojov vľavo, ktorý v modálnej analýze ukazuje závažie: jeho ponuka obsahuje **Uzlovú hmotu** a **Hmotu na prvku**. Zadajte hodnotu a potom kliknite na uzly alebo prvky, na ktoré ju chcete umiestniť;
-- kliknutím alebo ťuknutím na uzol či prvok, prípadne pravým tlačidlom, → **Pridať uzlovú hmotu** alebo **Pridať hmotu na prvok**;
+- kliknutím alebo ťuknutím na uzol, prípadne pravým tlačidlom, → **Pridať uzlovú hmotu**, alebo na prvok → **Pridať hmotu na prvok**;
 - tlačidlom **+** v riadku uzla alebo prvku na kartách *Uzly* a *Prvky*.
 
 V modálnej analýze vypisuje karta *Zaťaženie* hmoty. Uzol alebo prvok hmoty aj jej hodnotu zmeníte priamo v tabuľke, rovnako ako pri statickom zaťažení; ikonou koša hmotu zmažete. Hmoty sa kreslia oranžovou farbou, každá so svojou hodnotou. Prepínač **Hmoty** v možnostiach zobrazenia ich skryje.

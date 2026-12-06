@@ -35,7 +35,7 @@ Ein [Link zum Teilen](/de/essentials/import-export), der in der Modalanalyse ers
 Es gibt drei Wege, eine Masse zu setzen, alle in der Modalanalyse:
 
 - das **Lastwerkzeug** in der Werkzeugleiste links, das in der Modalanalyse ein Gewicht zeigt: Sein Menü bietet **Knotenmasse** und **Elementmasse**. Geben Sie den Wert ein und klicken Sie dann auf die Knoten oder Elemente, auf die er gesetzt werden soll;
-- Klick, Rechtsklick oder Tippen auf einen Knoten oder ein Element → **Knotenmasse hinzufügen** bzw. **Elementmasse hinzufügen**;
+- Klick, Rechtsklick oder Tippen auf einen Knoten → **Knotenmasse hinzufügen** oder auf ein Element → **Elementmasse hinzufügen**;
 - das **+** in der Zeile eines Knotens oder Elements in den Tabellen *Knoten* und *Elemente*.
 
 In der Modalanalyse listet der Reiter *Lasten* die Massen auf. Knoten oder Element und Wert einer Masse ändern Sie direkt in der Tabelle, wie bei den statischen Lasten; der Papierkorb löscht sie. Massen werden orange mit ihrem Wert gezeichnet. Der Schalter **Massen** in den Anzeigeoptionen blendet sie aus.

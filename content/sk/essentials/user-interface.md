@@ -29,8 +29,9 @@ Voľba **☰ → Prehliadka aplikácie** vám tieto časti postupne ukáže pria
 - **Zdieľať konštrukciu** otvorí [dialóg zdieľania](/sk/essentials/import-export#share-a-link) s odkazom, ktorý obsahuje celý model.
 - **Čo je nové?** zobrazí poznámky k vydaniu. Po aktualizácii sa raz otvoria samy.
 - **Dokumentácia** otvorí túto príručku a ikona GitHubu zdrojový kód.
+- **Mesiac** prepne na tmavý motív a **slnko** späť na svetlý. Ak sa chcete namiesto toho riadiť nastavením zariadenia, zvoľte *Podľa systému* v [nastaveniach](/sk/essentials/units-settings#viewer-settings).
 
-Na telefóne sa do lišty zmestí len ☰ a **Dokumentácia**; **Vymazať konštrukciu** a **Zdieľať konštrukciu** nájdete v ponuke.
+Na telefóne sa do lišty zmestí len ☰, **Dokumentácia** a mesiac alebo slnko; **Vymazať konštrukciu** a **Zdieľať konštrukciu** nájdete v ponuke.
 
 ### Ponuka ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Všetky číselné polia, v tabuľkách aj v dialógoch, fungujú rovnako:
 
 ## Karty nad zobrazením {#tabs-above-the-viewer}
 
-Karta **Konštrukcia** zobrazuje plátno. **Nastavenia** zobrazia na jeho mieste [nastavenia](/sk/essentials/units-settings) na celej ploche, takže môžete zmeniť farby alebo jednotky a po prepnutí späť hneď vidieť výsledok. Štítok jednotiek a *Všetky nastavenia* otvárajú tie isté nastavenia ako dialóg nad modelom.
+Karta **Konštrukcia** zobrazuje plátno. **Protokol** rozloží výsledky na stránky na tlač; pozrite [Výsledky v správe](/sk/essentials/results#results-in-a-report). **Nastavenia** zobrazia na jeho mieste [nastavenia](/sk/essentials/units-settings) na celej ploche, takže môžete zmeniť farby alebo jednotky a po prepnutí späť hneď vidieť výsledok. Štítok jednotiek a *Všetky nastavenia* otvárajú tie isté nastavenia ako dialóg nad modelom.
 
 ## Plávajúce okná {#floating-windows}
 
-**Matica tuhosti** (z panela prvku alebo z tabuľky *Prvky*) otvorí okno s maticou tuhosti prvku (6 × 6) v globálnych osiach. **Upraviť** v ponuke plátna otvorí tabuľku s aktuálnym výberom. Okno presuniete ťahaním za záhlavie a zatvoríte krížikom ×.
+**Matica tuhosti** (z panela prvku alebo z tabuľky *Prvky*) otvorí okno s maticou tuhosti prvku (6 × 6) v globálnych osiach. **Upraviť** v ponuke plátna otvorí tabuľku s aktuálnym výberom. **Rovnováha uzla** (z ponuky uzla) otvorí uvoľnený uzol s jeho silami a ich súčtami; pozrite [Rovnováha uzla](/sk/essentials/results#node-equilibrium). Okno presuniete ťahaním za záhlavie a zatvoríte krížikom ×.

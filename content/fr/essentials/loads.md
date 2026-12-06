@@ -235,6 +235,7 @@ results: [M, w]
 | --- | --- |
 | Changer rapidement les valeurs | Modifiez les composantes (et la case LCS) directement dans l’onglet *Charges*. |
 | Ouvrir la boîte de dialogue de modification | Double-cliquez sur la charge dans la vue, ou cliquez dessus → **Modifier la charge**. Les charges apparaissent aussi sous forme de pastilles dans les tableaux *Nœuds* et *Éléments* ; cliquez sur l’une d’elles pour la modifier. |
+| La déplacer | Faites-la glisser avec la souris : une charge nodale sur un autre nœud, une charge d’élément sur un autre élément, et une charge ponctuelle aussi le long de son propre élément. Une copie grise montre où elle ira ; déposez-la à cet endroit, ou appuyez sur <kbd>Échap</kbd> pour la laisser où elle était. Sur un écran tactile, maintenez le doigt sur la charge jusqu’à ce qu’elle se soulève, puis faites-la glisser. |
 | La supprimer | Sélectionnez-la et appuyez sur <kbd>Suppr</kbd>, cliquez dessus → **Supprimer**, ou utilisez le × de l’onglet *Charges*. |
 
 Les charges appartiennent à leur nœud ou à leur élément : supprimer le nœud ou l’élément les supprime, et le copier avec ses charges sélectionnées les copie aussi.

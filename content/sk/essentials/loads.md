@@ -235,6 +235,7 @@ Ručný výpočet: voľná krivosť je $\kappa = \alpha\,\Delta T/h = 12 \times 
 | --- | --- |
 | Rýchlo zmeniť hodnoty | Upravte zložky (aj políčko LCS) priamo na karte *Zaťaženie*. |
 | Otvoriť dialóg úprav | Dvakrát kliknite na zaťaženie v zobrazení alebo naň kliknite → **Upraviť zaťaženie**. Zaťaženia sa zobrazujú aj ako štítky v tabuľkách *Uzly* a *Prvky*; kliknutím na štítok zaťaženie upravíte. |
+| Presunúť ho | Presuňte ho myšou: uzlové zaťaženie na iný uzol, zaťaženie prvku na iný prvok a osamelú silu aj pozdĺž jej prvku. Sivá kópia ukazuje, kam sa presunie; tam ho pustite, alebo stlačte <kbd>Esc</kbd> a zostane, kde bolo. Na dotykovej obrazovke podržte prst na zaťažení, kým sa nezdvihne, a potom ho presuňte. |
 | Vymazať ho | Vyberte ho a stlačte <kbd>Delete</kbd>, kliknite naň → **Vymazať** alebo použite × na karte *Zaťaženie*. |
 
 Zaťaženie patrí k svojmu uzlu alebo prvku: pri vymazaní uzla alebo prvku sa vymaže aj ono, a keď uzol alebo prvok skopírujete aj s vybranými zaťaženiami, skopírujú sa tiež.

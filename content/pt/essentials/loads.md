@@ -235,6 +235,7 @@ results: [M, w]
 | --- | --- |
 | Mudar valores rapidamente | Edite as componentes (e a caixa LCS) no lugar, na aba *Cargas*. |
 | Abrir o diálogo de edição | Clique duas vezes na carga na visualização, ou clique nela → **Editar carga**. As cargas também aparecem como etiquetas nas tabelas *Nós* e *Elementos*; clique em uma para editá-la. |
+| Movê-la | Arraste-a com o mouse: uma carga nodal para outro nó, uma carga de elemento para outro elemento, e uma carga concentrada também ao longo do seu próprio elemento. Uma cópia cinza mostra para onde ela vai; solte-a ali, ou pressione <kbd>Esc</kbd> para deixá-la onde estava. Numa tela sensível ao toque, mantenha o dedo sobre a carga até ela se destacar e depois arraste-a. |
 | Excluí-la | Selecione-a e pressione <kbd>Delete</kbd>, clique nela → **Excluir**, ou use o × na aba *Cargas*. |
 
 As cargas pertencem ao seu nó ou elemento: excluir o nó ou o elemento as exclui, e copiá-lo com as cargas selecionadas as copia também.

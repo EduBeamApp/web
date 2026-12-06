@@ -35,7 +35,7 @@ Un [lien de partage](/fr/essentials/import-export) créé en analyse modale s’
 Il y a trois façons d’en placer une, toutes en analyse modale :
 
 - l’**outil de charge** de la barre d’outils à gauche, qui affiche un poids en analyse modale : son menu propose **Masse nodale** et **Masse d’élément**. Saisissez la valeur, puis cliquez sur les nœuds ou les éléments où la placer ;
-- cliquez sur un nœud ou un élément, faites un clic droit ou touchez-le → **Ajouter une masse nodale** ou **Ajouter une masse d’élément** ;
+- cliquez sur un nœud, faites un clic droit dessus ou touchez-le → **Ajouter une masse nodale**, ou faites de même sur un élément → **Ajouter une masse d’élément** ;
 - le **+** sur la ligne d’un nœud ou d’un élément, dans les onglets *Nœuds* et *Éléments*.
 
 En analyse modale, l’onglet *Charges* liste les masses. Modifiez le nœud ou l’élément d’une masse et sa valeur directement dans le tableau, comme pour les charges statiques ; la corbeille la supprime. Les masses sont dessinées en orange, chacune avec sa valeur. L’interrupteur **Masses** des options d’affichage les masque.

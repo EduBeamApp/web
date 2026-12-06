@@ -29,8 +29,9 @@ O [EduBeam]{.edubeam} tem três áreas: a **barra superior**, no topo; a **visua
 - **Compartilhar modelo** abre o [diálogo de compartilhamento](/pt/essentials/import-export#share-a-link) com um link que contém o modelo inteiro.
 - **O que há de novo?** mostra as notas de versão. Elas também se abrem sozinhas uma vez depois de cada atualização.
 - **Documentação** abre este guia, e o ícone do GitHub, o código-fonte.
+- A **lua** muda para o tema escuro, e o **sol** volta para o claro. Para seguir a configuração do seu dispositivo, escolha *Sistema* nas [configurações](/pt/essentials/units-settings#viewer-settings).
 
-No celular só cabem o ☰ e **Documentação**; **Limpar estrutura** e **Compartilhar modelo** ficam no menu.
+No celular só cabem o ☰, **Documentação** e a lua ou o sol; **Limpar estrutura** e **Compartilhar modelo** ficam no menu.
 
 ### O menu ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Todos os campos numéricos, nas tabelas e nos diálogos, funcionam do mesmo jeit
 
 ## Abas acima da visualização {#tabs-above-the-viewer}
 
-**Estrutura** mostra a tela. **Configurações** mostra as [configurações](/pt/essentials/units-settings) em tamanho inteiro no lugar dela, para que você mude cores ou unidades e volte para ver o efeito. O indicador de unidades e *Mais configurações* abrem as mesmas configurações como um diálogo sobre o modelo.
+**Estrutura** mostra a tela. **Relatório** organiza os resultados em páginas para impressão; veja [Resultados em um relatório](/pt/essentials/results#results-in-a-report). **Configurações** mostra as [configurações](/pt/essentials/units-settings) em tamanho inteiro no lugar dela, para que você mude cores ou unidades e volte para ver o efeito. O indicador de unidades e *Mais configurações* abrem as mesmas configurações como um diálogo sobre o modelo.
 
 ## Janelas flutuantes {#floating-windows}
 
-**Matriz de rigidez** (no painel de um elemento ou na tabela *Elementos*) abre uma janela com a matriz de rigidez 6 × 6 do elemento em eixos globais. **Editar**, no menu da tela, abre uma tabela com a seleção atual. Mova uma janela arrastando a barra de título e feche-a com o ×.
+**Matriz de rigidez** (no painel de um elemento ou na tabela *Elementos*) abre uma janela com a matriz de rigidez 6 × 6 do elemento em eixos globais. **Editar**, no menu da tela, abre uma tabela com a seleção atual. **Equilíbrio do nó** (no menu de um nó) abre o nó isolado, com as suas forças e as somas delas; veja [Equilíbrio do nó](/pt/essentials/results#node-equilibrium). Mova uma janela arrastando a barra de título e feche-a com o ×.

@@ -1,5 +1,5 @@
 ---
-description: "Resultados en EduBeam: diagramas de axiles, cortantes y momentos, deformada, reacciones y sus signos, valores al pasar el ratón, tablas, CSV, matriz de rigidez."
+description: "Resultados en EduBeam: diagramas de axiles, cortantes y momentos, deformada, reacciones y sus signos, valores al pasar el ratón, tablas, CSV, matriz de rigidez, equilibrio del nodo e informe imprimible."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Por defecto, el momento flector se dibuja en el **lado traccionado**, y los axil
 Pasa el ratón por encima de un objeto para leer sus valores:
 
 - **Nodo**: los desplazamientos $u_x$, $u_z$ (en la unidad de desplazamiento) y el giro $\varphi_y$ (en radianes).
-- **Elemento**: su etiqueta, su sección y su material.
+- **Elemento**: su etiqueta, su sección y su material. Con el [nuevo motor de renderizado](/es/essentials/units-settings#viewer-settings), el dibujo escribe además N, V, M y la flecha en el punto del puntero, junto a los diagramas.
 - **Carga**: sus componentes.
 
 En una pantalla táctil, toca el objeto: su panel muestra los mismos datos.
 
 ![Con el ratón sobre el nodo 2 de la viga del Inicio rápido](/screenshots/es/ui-hover.webp){.shot-sm}
+
+## Equilibrio del nodo {#node-equilibrium}
+
+Haz clic en un nodo, o tócalo, → **Equilibrio del nodo** para aislar el nodo, como en un cálculo a mano. Se abre en una [ventana flotante](/es/essentials/user-interface#floating-windows) y está disponible una vez resuelto el modelo, en el análisis estático.
+
+La ventana dibuja el nodo con un tramo corto de cada barra que concurre en él, cortado justo después de la unión, con la línea discontinua de la fibra inferior de la barra. En cada cara del corte actúan los esfuerzos internos N, V y M de la barra; en el nodo, las cargas que actúan sobre él y las reacciones del apoyo. Bajo la figura, las tres ecuaciones de equilibrio, las sumas de las fuerzas según cada eje y de los momentos, se escriben como en papel: en símbolos, después con los valores sustituidos y, por último, el resultado, cero.
+
+Los dos botones de arriba eligen cómo se dibujan las fuerzas:
+
+- **Símbolos**: cada incógnita apunta en su sentido positivo y se nombra con su símbolo (N₁, V₁, M₁, R<sub>x</sub> …). N sale de la sección, V y M siguen la [convención de signos](/es/elements/conventions#internal-forces) y las reacciones apuntan según los ejes positivos. Los números que se sustituyen en las sumas son entonces los valores con signo que muestran los diagramas. Las cargas, que son conocidas, se dibujan tal como actúan, con sus valores.
+- **Valores**: cada flecha se orienta como actúa realmente la fuerza y lleva su valor.
+
+El ángulo de una barra inclinada se dibuja en el nodo, y al pasar el ratón sobre una fuerza oblicua se ven sus componentes horizontal y vertical. Con los [ejes con y hacia arriba](/es/elements/conventions#y-up-axes), solo cambian las letras y los signos de las componentes verticales.
+
+Sirve para comprobar las reacciones y las fuerzas de extremo, y para mostrar el método de los nudos en una celosía: en cada nodo, las sumas son cero.
 
 ## Pestaña Resultados {#results-tab}
 
@@ -141,6 +156,24 @@ Las etiquetas del dibujo (valores de los diagramas y reacciones) tienen siempre 
 - Las flechas incluyen la **deformación por cortante**, que en una estructura hiperestática también modifica ligeramente los esfuerzos. En barras esbeltas añade a la flecha de Euler–Bernoulli menos de un 1 %; en barras cortas y de gran canto puede llegar al 10 % o más. En [Comprobar resultados a mano](/es/guide/verification#shear-deformation) se ve cuánto vale y cómo desactivarla para comparar con las fórmulas de los libros.
 
 ## Resultados en un informe {#results-in-a-report}
+
+La pestaña **Informe**, entre *Visor* y *Configuración* encima del dibujo, distribuye los resultados en hojas de papel, como se entrega una solución: la estructura con sus cargas y, después, la misma estructura otra vez para cada resultado, una figura para cada uno. Todas las figuras comparten la misma escala y el mismo encuadre, así que un punto de la viga queda en el mismo sitio en todas ellas. El informe sigue al modelo: cámbialo en la pestaña *Visor* y, al volver, el informe mostrará los nuevos resultados.
+
+La barra sobre las páginas:
+
+| Control | Qué hace |
+| --- | --- |
+| **En columna** / **En fila** | Apila las figuras de arriba abajo, como en una hoja de ejercicios, o las coloca una junto a otra, tantas como quepan a lo ancho. |
+| **Cargas**, **Reacciones**, **N**, **V**, **M**, **Forma deformada** | Las figuras que se incluyen. Todas menos las reacciones están activadas al principio. El título de cada figura indica la unidad de sus valores. |
+| Tamaño del papel, vertical / horizontal | A4, A3, Letter o Legal (Letter al principio con unidades estadounidenses, A4 en los demás casos), en vertical o apaisado. Las páginas de la pantalla son las que se imprimen. |
+| **Imprimir** | Imprime las páginas con el diálogo de impresión del navegador, cuya opción *Guardar como PDF* genera un PDF. |
+| **Líneas guía** | Líneas finas que cruzan todas las figuras por cada extremo de barra, por cada salto del cortante y, discontinuas, por cada máximo o mínimo del momento, para leer unas figuras frente a otras como en una hoja dibujada a mano. Activadas al principio. |
+
+En una página caben tantas figuras como permite un tamaño legible de la estructura: una viga horizontal cabe cinco veces por página; un pórtico alto, quizá dos. Bajo las cargas, unas líneas de cota dan las distancias entre los nodos y las cargas puntuales, y la longitud total; bajo M, la distancia desde el extremo izquierdo de una barra horizontal hasta cada máximo o mínimo del momento, donde el cortante es nulo. Con el tema oscuro, las páginas siguen siendo blancas.
+
+En el [análisis modal](/es/essentials/modal-analysis#report-and-export), el informe muestra el modelo con sus masas y después cada modo, hasta seis, con su frecuencia y su período en el título.
+
+Otras formas de llevar los resultados a un documento:
 
 - **☰ → Exportar imagen** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) guarda el dibujo en PNG o SVG con los diagramas que elijas. Consulta [Exportar una imagen](/es/essentials/import-export#export-an-image).
 - **Exportar CSV** o **Copiar**, en la pestaña Resultados, te dan los números.

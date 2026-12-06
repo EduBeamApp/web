@@ -29,8 +29,9 @@ source: site
 - **Udostępnij model** otwiera [okno udostępniania](/pl/essentials/import-export#share-a-link) z linkiem, który zawiera cały model.
 - **Co nowego?** pokazuje informacje o wydaniu. Po aktualizacji otwierają się też same, jeden raz.
 - **Dokumentacja** otwiera ten przewodnik, a ikona GitHuba – kod źródłowy.
+- **Księżyc** przełącza na ciemny motyw, a **słońce** z powrotem na jasny. Aby zamiast tego stosować ustawienie urządzenia, wybierz *Systemowy* w [ustawieniach](/pl/essentials/units-settings#viewer-settings).
 
-Na telefonie mieszczą się tylko ☰ i **Dokumentacja**; **Wyczyść model** i **Udostępnij model** znajdziesz w menu.
+Na telefonie mieszczą się tylko ☰, **Dokumentacja** oraz księżyc lub słońce; **Wyczyść model** i **Udostępnij model** znajdziesz w menu.
 
 ### Menu ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Każde pole liczbowe, w tabelach i w oknach dialogowych, działa tak samo:
 
 ## Zakładki nad widokiem {#tabs-above-the-viewer}
 
-**Widok** pokazuje płótno. **Ustawienia** wyświetlają w jego miejscu [ustawienia](/pl/essentials/units-settings) na całej powierzchni, więc możesz zmienić kolory lub jednostki i przełączyć się z powrotem, aby zobaczyć efekt. Plakietka jednostek i *Więcej ustawień* otwierają te same ustawienia jako okno dialogowe nad modelem.
+**Widok** pokazuje płótno. **Raport** układa wyniki na stronach do druku; zob. [Wyniki w sprawozdaniu](/pl/essentials/results#results-in-a-report). **Ustawienia** wyświetlają w jego miejscu [ustawienia](/pl/essentials/units-settings) na całej powierzchni, więc możesz zmienić kolory lub jednostki i przełączyć się z powrotem, aby zobaczyć efekt. Plakietka jednostek i *Więcej ustawień* otwierają te same ustawienia jako okno dialogowe nad modelem.
 
 ## Okna pływające {#floating-windows}
 
-**Macierz sztywności** (z panelu elementu lub z tabeli *Elementy*) otwiera okno z macierzą sztywności elementu 6 × 6 w osiach globalnych. **Edytuj** w menu płótna otwiera tabelę bieżącego zaznaczenia. Okno przesuniesz, przeciągając jego pasek tytułu, a zamkniesz krzyżykiem ×.
+**Macierz sztywności** (z panelu elementu lub z tabeli *Elementy*) otwiera okno z macierzą sztywności elementu 6 × 6 w osiach globalnych. **Edytuj** w menu płótna otwiera tabelę bieżącego zaznaczenia. **Równowaga węzła** (z menu węzła) otwiera wycięty węzeł z działającymi na niego siłami i ich sumami; zob. [Równowaga węzła](/pl/essentials/results#node-equilibrium). Okno przesuniesz, przeciągając jego pasek tytułu, a zamkniesz krzyżykiem ×.

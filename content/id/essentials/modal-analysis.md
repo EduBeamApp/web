@@ -35,7 +35,7 @@ Pemilih di kanan atas tampilan, di sebelah tombol sesuaikan, pusatkan, dan ⚙, 
 Ada tiga cara meletakkannya, semuanya dalam Modal:
 
 - **alat beban** di bilah alat sebelah kiri, yang dalam Modal menampilkan ikon pemberat: menu lipatnya menawarkan **Massa nodal** dan **Massa elemen**. Ketik nilainya, lalu klik joint atau elemen tempat massa itu diletakkan;
-- klik atau klik kanan joint atau elemen, atau ketuk, → **Tambah massa nodal** atau **Tambah massa elemen**;
+- klik atau klik kanan joint, atau ketuk, → **Tambah massa nodal**, atau elemen → **Tambah massa elemen**;
 - tombol **+** di baris joint atau elemen pada tab *Joint* dan *Elemen*.
 
 Dalam Modal, tab *Beban* mencantumkan massa. Ubah joint atau elemen sebuah massa dan nilainya langsung di tabel, seperti pada beban statis; ikon tempat sampah menghapusnya. Massa digambar dengan warna oranye, masing-masing dengan nilainya. Sakelar **Massa** di opsi tampilan menyembunyikannya.

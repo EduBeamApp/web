@@ -29,8 +29,9 @@ source: site
 - **Bagikan model** membuka [dialog berbagi](/id/essentials/import-export#share-a-link) dengan tautan yang memuat seluruh model.
 - **Apa yang baru?** menampilkan catatan rilis. Catatan ini juga muncul sendiri satu kali setelah aplikasi diperbarui.
 - **Dokumentasi** membuka panduan ini, dan ikon GitHub membuka kode sumbernya.
+- **Bulan** beralih ke tema gelap, dan **matahari** kembali ke tema terang. Untuk mengikuti pengaturan perangkat Anda, pilih *Sistem* di [pengaturan](/id/essentials/units-settings#viewer-settings).
 
-Di ponsel, hanya ☰ dan **Dokumentasi** yang muat; **Hapus model** dan **Bagikan model** ada di menu.
+Di ponsel, hanya ☰, **Dokumentasi**, dan bulan atau matahari yang muat; **Hapus model** dan **Bagikan model** ada di menu.
 
 ### Menu ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Setiap kolom angka, di tabel maupun di dialog, bekerja dengan cara yang sama:
 
 ## Tab di atas tampilan {#tabs-above-the-viewer}
 
-**Tampilan** menampilkan kanvas. **Pengaturan** menampilkan [pengaturan](/id/essentials/units-settings) dalam ukuran penuh di tempat kanvas, sehingga Anda dapat mengubah warna atau satuan lalu kembali untuk melihat hasilnya. Label satuan dan *Pengaturan lain* membuka pengaturan yang sama sebagai dialog di atas model.
+**Tampilan** menampilkan kanvas. **Laporan** menyusun hasil pada halaman yang dapat dicetak; lihat [Hasil dalam laporan](/id/essentials/results#results-in-a-report). **Pengaturan** menampilkan [pengaturan](/id/essentials/units-settings) dalam ukuran penuh di tempat kanvas, sehingga Anda dapat mengubah warna atau satuan lalu kembali untuk melihat hasilnya. Label satuan dan *Pengaturan lain* membuka pengaturan yang sama sebagai dialog di atas model.
 
 ## Jendela mengambang {#floating-windows}
 
-**Matriks kekakuan** (dari panel elemen atau tabel *Elemen*) membuka jendela berisi matriks kekakuan elemen berukuran 6 × 6 dalam sumbu global. **Edit** di menu kanvas membuka tabel berisi objek yang sedang terpilih. Pindahkan jendela dengan menyeret bilah judulnya, dan tutup dengan tombol ×.
+**Matriks kekakuan** (dari panel elemen atau tabel *Elemen*) membuka jendela berisi matriks kekakuan elemen berukuran 6 × 6 dalam sumbu global. **Edit** di menu kanvas membuka tabel berisi objek yang sedang terpilih. **Keseimbangan joint** (dari menu joint) membuka joint yang dibebaskan, dengan gaya-gayanya dan jumlahnya; lihat [Keseimbangan joint](/id/essentials/results#node-equilibrium). Pindahkan jendela dengan menyeret bilah judulnya, dan tutup dengan tombol ×.

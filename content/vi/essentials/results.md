@@ -1,5 +1,5 @@
 ---
-description: "Đọc kết quả EduBeam: biểu đồ N, V, M, sơ đồ biến dạng, phản lực và dấu của chúng, chú thích, bảng kết quả, xuất CSV, ma trận độ cứng và định dạng số."
+description: "Đọc kết quả EduBeam: biểu đồ N, V, M, sơ đồ biến dạng, phản lực và dấu của chúng, chú thích, bảng kết quả, xuất CSV, ma trận độ cứng, định dạng số, cân bằng nút và báo cáo để in."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Mặc định, mô men uốn được vẽ ở **phía thớ chịu kéo**, còn
 Di chuột lên một đối tượng để đọc giá trị của nó:
 
 - **Nút**: chuyển vị $u_x$, $u_z$ (theo đơn vị chuyển vị) và góc xoay $\varphi_y$ (tính bằng radian).
-- **Phần tử**: nhãn, tiết diện và vật liệu.
+- **Phần tử**: nhãn, tiết diện và vật liệu. Với [bộ kết xuất mới](/vi/essentials/units-settings#viewer-settings), hình vẽ còn ghi N, V, M và độ võng tại vị trí con trỏ bên cạnh các biểu đồ.
 - **Tải trọng**: các thành phần của nó.
 
 Trên màn hình cảm ứng, hãy chạm vào đối tượng: bảng thao tác của nó hiện đúng các thông tin ấy.
 
 ![Di chuột lên nút 2 của dầm trong bài Bắt đầu nhanh](/screenshots/vi/ui-hover.webp){.shot-sm}
+
+## Cân bằng nút {#node-equilibrium}
+
+Nhấp hoặc chạm vào một nút → **Cân bằng nút** để tách nút ra, như khi tính tay. Nó mở trong một [cửa sổ nổi](/vi/essentials/user-interface#floating-windows) và có sẵn khi mô hình đã được giải, trong phân tích tĩnh.
+
+Cửa sổ vẽ nút cùng một đoạn ngắn của mỗi thanh quy tụ tại nút, cắt ngay sau mối nối, kèm nét đứt thớ dưới của thanh. Trên mỗi mặt cắt có nội lực N, V và M của thanh; tại nút có các tải trọng đặt lên nút và phản lực của gối tựa. Dưới hình, ba phương trình cân bằng, tức tổng các lực theo mỗi trục và tổng mô men, được viết ra như trên giấy: dạng ký hiệu, rồi thay số, rồi kết quả bằng không.
+
+Hai nút bấm ở trên cùng chọn cách vẽ các lực:
+
+- **Ký hiệu**: mỗi ẩn số hướng theo chiều dương của nó và được gọi bằng ký hiệu (N₁, V₁, M₁, R<sub>x</sub> …). N hướng ra khỏi mặt cắt, V và M theo [quy ước dấu](/vi/elements/conventions#internal-forces), còn phản lực hướng theo chiều dương của các trục. Khi đó các số thay vào tổng chính là các giá trị có dấu mà biểu đồ hiển thị. Tải trọng, vốn đã biết, được vẽ theo chiều tác dụng thực, kèm giá trị.
+- **Giá trị**: mọi mũi tên quay theo chiều lực thực sự tác dụng và ghi giá trị của nó.
+
+Góc của thanh xiên được vẽ tại nút, và di chuột lên một lực xiên sẽ hiện các thành phần ngang và đứng của nó. Với [hệ trục y hướng lên](/vi/elements/conventions#y-up-axes), chỉ các chữ cái và dấu của thành phần đứng thay đổi.
+
+Đây là cách để kiểm tra phản lực và nội lực đầu phần tử, và để minh họa phương pháp tách nút trên một dàn: tại mọi nút, các tổng đều bằng không.
 
 ## Thẻ Kết quả {#results-tab}
 
@@ -141,6 +156,24 @@ Nhãn trên hình vẽ (giá trị biểu đồ và phản lực) luôn có hai 
 - Độ võng có kể đến **biến dạng trượt**, và trong hệ siêu tĩnh, biến dạng trượt cũng làm nội lực thay đổi chút ít. Với thanh mảnh, nó chỉ làm độ võng Euler–Bernoulli tăng thêm chưa đến một phần trăm; với thanh ngắn và cao, mức tăng có thể đạt mười phần trăm hoặc hơn. Trang [Kiểm tra kết quả bằng tính tay](/vi/guide/verification#shear-deformation) cho thấy ảnh hưởng này lớn đến đâu, và cách tắt nó để so sánh với công thức trong giáo trình.
 
 ## Kết quả trong báo cáo {#results-in-a-report}
+
+Thẻ **Báo cáo**, nằm giữa *Mô hình* và *Cài đặt* phía trên hình vẽ, trình bày kết quả trên các trang giấy như một bài giải được nộp: kết cấu cùng tải trọng, rồi lại chính kết cấu đó cho từng kết quả, mỗi kết quả một hình. Mọi hình dùng chung một tỷ lệ và một khung, nên một điểm trên dầm nằm ở cùng vị trí trong mọi hình. Báo cáo đi theo mô hình: sửa mô hình trong thẻ *Mô hình*, và khi bạn quay lại, báo cáo hiện kết quả mới.
+
+Thanh phía trên các trang:
+
+| Điều khiển | Tác dụng |
+| --- | --- |
+| **Theo cột** / **Theo hàng** | Xếp các hình từ trên xuống dưới trang, như trên phiếu bài tập, hoặc đặt chúng cạnh nhau, càng nhiều càng tốt theo chiều ngang. |
+| **Tải trọng**, **Phản lực**, **N**, **V**, **M**, **Biến dạng** | Các hình được đưa vào. Lúc đầu tất cả đều bật, trừ phản lực. Tiêu đề mỗi hình ghi đơn vị của các giá trị trong hình. |
+| Khổ giấy, dọc / ngang | A4, A3, Letter hoặc Legal (lúc đầu là Letter với đơn vị Mỹ, còn lại là A4), đặt dọc hoặc ngang. Các trang trên màn hình chính là các trang được in. |
+| **In** | In các trang qua hộp thoại in của trình duyệt, trong đó *Lưu dưới dạng PDF* tạo tệp PDF. |
+| **Đường gióng** | Các đường mảnh cắt ngang mọi hình tại mỗi đầu thanh, mỗi bước nhảy của lực cắt và, bằng nét đứt, mỗi cực trị của mô men, để có thể đối chiếu các hình với nhau như trên bản vẽ tay. Lúc đầu bật. |
+
+Mỗi trang chứa nhiều hình nhất mà kết cấu vẫn đủ lớn để đọc được: một dầm nằm ngang vừa năm hình một trang, một khung cao có lẽ chỉ hai. Dưới hình tải trọng, các đường kích thước ghi khoảng cách giữa các nút và các lực tập trung cùng tổng chiều dài; dưới hình M là khoảng cách từ đầu trái của thanh nằm ngang đến mỗi cực trị của mô men, nơi lực cắt bằng không. Các trang vẫn giữ màu trắng ở giao diện tối.
+
+Trong [phân tích dao động riêng](/vi/essentials/modal-analysis#report-and-export), báo cáo hiện mô hình cùng các khối lượng, sau đó là từng dạng dao động, tối đa sáu dạng, với tần số và chu kỳ ghi trong tiêu đề.
+
+Những cách khác để đưa kết quả vào tài liệu:
 
 - **☰ → Xuất hình ảnh** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) lưu hình vẽ thành PNG hoặc SVG với các biểu đồ bạn chọn. Xem [Xuất hình ảnh](/vi/essentials/import-export#export-an-image).
 - **Xuất CSV** hoặc **Sao chép** trong thẻ Kết quả cho bạn các con số.

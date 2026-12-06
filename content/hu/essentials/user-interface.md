@@ -29,8 +29,9 @@ A **☰ → Mutasd be az alkalmazást** sorra megmutatja ezeket a részeket, kö
 - A **Szerkezet megosztása** megnyitja a [megosztási párbeszédablakot](/hu/essentials/import-export#share-a-link) egy linkkel, amely a teljes modellt tartalmazza.
 - Az **Újdonságok** a kiadási megjegyzéseket mutatja. Frissítés után ezek egyszer maguktól is megjelennek.
 - A **Dokumentáció** ezt az útmutatót nyitja meg, a GitHub ikon pedig a forráskódot.
+- A **hold** sötét témára vált, a **nap** vissza a világosra. Ha inkább az eszközöd beállítását követnéd, válaszd a *Rendszer szerint* lehetőséget a [beállításokban](/hu/essentials/units-settings#viewer-settings).
 
-Telefonon csak a ☰ és a **Dokumentáció** fér el; a **Szerkezet törlése** és a **Szerkezet megosztása** a menüben található.
+Telefonon csak a ☰, a **Dokumentáció** és a hold vagy a nap fér el; a **Szerkezet törlése** és a **Szerkezet megosztása** a menüben található.
 
 ### A ☰ menü {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Minden számmező, a táblázatokban és a párbeszédablakokban is, ugyanúgy m
 
 ## Fülek a nézet fölött {#tabs-above-the-viewer}
 
-A **Szerkezet** fül a rajzfelületet mutatja. A **Beállítások** fül a helyén, teljes méretben jeleníti meg a [beállításokat](/hu/essentials/units-settings), így módosíthatod a színeket vagy a mértékegységeket, majd visszaválthatsz, hogy lásd a hatásukat. A mértékegységek gombja és a *További beállítások* ugyanezeket a beállításokat a modell fölötti párbeszédablakban nyitják meg.
+A **Szerkezet** fül a rajzfelületet mutatja. A **Jelentés** fül nyomtatható oldalakra rendezi az eredményeket; lásd: [Eredmények a jegyzőkönyvben](/hu/essentials/results#results-in-a-report). A **Beállítások** fül a helyén, teljes méretben jeleníti meg a [beállításokat](/hu/essentials/units-settings), így módosíthatod a színeket vagy a mértékegységeket, majd visszaválthatsz, hogy lásd a hatásukat. A mértékegységek gombja és a *További beállítások* ugyanezeket a beállításokat a modell fölötti párbeszédablakban nyitják meg.
 
 ## Lebegő ablakok {#floating-windows}
 
-A **Merevségi mátrix** (az elem paneljéről vagy az *Elemek* táblázatból) egy ablakot nyit meg az elem 6 × 6-os, globális tengelyekben felírt merevségi mátrixával. A rajzfelület menüjének **Szerkesztés** pontja az aktuális kijelölés táblázatát nyitja meg. Az ablakot a címsoránál fogva mozgathatod, és a × gombbal zárhatod be.
+A **Merevségi mátrix** (az elem paneljéről vagy az *Elemek* táblázatból) egy ablakot nyit meg az elem 6 × 6-os, globális tengelyekben felírt merevségi mátrixával. A rajzfelület menüjének **Szerkesztés** pontja az aktuális kijelölés táblázatát nyitja meg. A **Csomópont egyensúlya** (a csomópont menüjéből) a kimetszett csomópontot nyitja meg az erőivel és azok összegeivel; lásd: [Csomópont egyensúlya](/hu/essentials/results#node-equilibrium). Az ablakot a címsoránál fogva mozgathatod, és a × gombbal zárhatod be.

@@ -29,8 +29,9 @@ source: site
 - **Modeli paylaş**, tüm modeli içeren bir bağlantıyla [paylaşım penceresini](/tr/essentials/import-export#share-a-link) açar.
 - **Yenilikler** sürüm notlarını gösterir. Notlar bir güncellemeden sonra bir kez kendiliğinden de açılır.
 - **Dokümantasyon** bu kılavuzu, GitHub simgesi ise kaynak kodu açar.
+- **Ay** simgesi koyu temaya geçirir, **güneş** simgesi açık temaya geri döndürür. Bunun yerine cihazınızın ayarını izlemek için [ayarlarda](/tr/essentials/units-settings#viewer-settings) *Sistem* seçeneğini seçin.
 
-Telefonda yalnızca ☰ ve **Dokümantasyon** sığar; **Modeli temizle** ile **Modeli paylaş** menüdedir.
+Telefonda yalnızca ☰, **Dokümantasyon** ve ay ya da güneş sığar; **Modeli temizle** ile **Modeli paylaş** menüdedir.
 
 ### ☰ menüsü {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Tablolardaki ve pencerelerdeki her sayı alanı aynı şekilde çalışır:
 
 ## Görüntüleyicinin üstündeki sekmeler {#tabs-above-the-viewer}
 
-**Görüntüleyici** tuvali gösterir. **Ayarlar**, tuvalin yerine [ayarları](/tr/essentials/units-settings) tam boyutta açar; böylece renkleri veya birimleri değiştirip etkisini görmek için geri dönebilirsiniz. Birim göstergesi ve *Diğer ayarlar*, aynı ayarları modelin üzerinde bir pencere olarak açar.
+**Görüntüleyici** tuvali gösterir. **Rapor**, sonuçları yazdırılabilir sayfalara yerleştirir; bkz. [Sonuçları rapora aktarma](/tr/essentials/results#results-in-a-report). **Ayarlar**, tuvalin yerine [ayarları](/tr/essentials/units-settings) tam boyutta açar; böylece renkleri veya birimleri değiştirip etkisini görmek için geri dönebilirsiniz. Birim göstergesi ve *Diğer ayarlar*, aynı ayarları modelin üzerinde bir pencere olarak açar.
 
 ## Kayan pencereler {#floating-windows}
 
-**Rijitlik matrisi** (bir elemanın panelinden veya *Elemanlar* tablosundan), elemanın global eksenlerdeki 6 × 6 rijitlik matrisini bir pencerede açar. Tuval menüsündeki **Düzenle**, geçerli seçimin tablosunu açar. Bir pencereyi başlık çubuğundan sürükleyerek taşıyın ve × ile kapatın.
+**Rijitlik matrisi** (bir elemanın panelinden veya *Elemanlar* tablosundan), elemanın global eksenlerdeki 6 × 6 rijitlik matrisini bir pencerede açar. Tuval menüsündeki **Düzenle**, geçerli seçimin tablosunu açar. **Düğüm dengesi** (bir düğümün menüsünden), düğümü serbest cisim olarak kuvvetleri ve bunların toplamlarıyla birlikte açar; bkz. [Düğüm dengesi](/tr/essentials/results#node-equilibrium). Bir pencereyi başlık çubuğundan sürükleyerek taşıyın ve × ile kapatın.

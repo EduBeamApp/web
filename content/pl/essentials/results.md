@@ -1,5 +1,5 @@
 ---
-description: "Wyniki w EduBeamie: wykresy N, V i M, postać odkształcona i reakcje, ich znaki, podpowiedzi, tabele wyników, eksport CSV, macierz sztywności i format liczb."
+description: "Wyniki w EduBeamie: wykresy N, V i M, postać odkształcona i reakcje, ich znaki, podpowiedzi, tabele wyników, eksport CSV, macierz sztywności, format liczb, równowaga węzła i raport do druku."
 source: site
 ---
 
@@ -69,12 +69,27 @@ Domyślnie moment zginający jest rysowany po **stronie rozciąganej**, a dodat
 Najedź kursorem na obiekt, aby odczytać jego wartości:
 
 - **Węzeł**: przemieszczenia $u_x$, $u_z$ (w jednostce przemieszczenia) i obrót $\varphi_y$ (w radianach).
-- **Element**: etykieta, przekrój i materiał.
+- **Element**: etykieta, przekrój i materiał. Przy [nowym renderowaniu](/pl/essentials/units-settings#viewer-settings) rysunek wypisuje też obok wykresów N, V, M i ugięcie w miejscu kursora.
 - **Obciążenie**: składowe.
 
 Na ekranie dotykowym stuknij obiekt: te same szczegóły pokaże jego panel.
 
 ![Najechanie kursorem na węzeł 2 belki ze strony Szybki start](/screenshots/pl/ui-hover.webp){.shot-sm}
+
+## Równowaga węzła {#node-equilibrium}
+
+Kliknij węzeł lub go stuknij → **Równowaga węzła**, aby wyciąć węzeł jak w obliczeniach ręcznych. Otwiera się w [oknie pływającym](/pl/essentials/user-interface#floating-windows) i jest dostępna w analizie statycznej, gdy tylko model jest rozwiązany.
+
+Okno rysuje węzeł z krótkim fragmentem każdego pręta, który się w nim schodzi, uciętym tuż za węzłem, wraz z przerywaną linią włókien dolnych pręta. Na każdym przekroju działają siły wewnętrzne pręta N, V i M; w węźle obciążenia przyłożone do niego i reakcje podpory. Pod rysunkiem trzy równania równowagi, czyli sumy sił wzdłuż każdej osi i suma momentów, są rozpisane jak na papierze: symbolicznie, potem z podstawionymi wartościami, a na końcu wynik, zero.
+
+Dwa przyciski u góry wybierają sposób rysowania sił:
+
+- **Symbole**: każda niewiadoma jest skierowana w swoim dodatnim kierunku i opisana swoim symbolem (N₁, V₁, M₁, R<sub>x</sub> …). N jest skierowana od przekroju, V i M są zgodne z [konwencją znaków](/pl/elements/conventions#internal-forces), a reakcje działają wzdłuż dodatnich osi. Do sum podstawia się wtedy wartości ze znakiem, takie jak na wykresach. Obciążenia, które są znane, są rysowane tak, jak działają, wraz z wartościami.
+- **Wartości**: każda strzałka jest zwrócona tak, jak siła rzeczywiście działa, i ma przy sobie swoją wartość.
+
+Przy pręcie ukośnym w węźle jest zaznaczony jego kąt, a najechanie kursorem na ukośną siłę pokazuje jej składowe poziomą i pionową. Przy [osi y w górę](/pl/elements/conventions#y-up-axes) zmieniają się tylko litery i znaki składowych pionowych.
+
+To sposób na sprawdzenie reakcji i sił na końcach prętów, a także na pokazanie metody równoważenia węzłów na kratownicy: w każdym węźle sumy są równe zeru.
 
 ## Zakładka Wyniki {#results-tab}
 
@@ -141,6 +156,24 @@ Etykiety na rysunku (wartości na wykresach i reakcje) mają zawsze dwa miejsca
 - Ugięcia uwzględniają **odkształcenie postaciowe**, a w konstrukcji statycznie niewyznaczalnej nieznacznie zmienia ono także siły. Dla prętów smukłych dodaje ułamek procenta do ugięcia według teorii Eulera–Bernoulliego; dla prętów krótkich i wysokich może sięgać dziesięciu procent i więcej. Strona [Sprawdzanie wyników ręcznie](/pl/guide/verification#shear-deformation) pokazuje, jak duży jest ten wpływ i jak go wyłączyć przy porównaniu ze wzorami podręcznikowymi.
 
 ## Wyniki w sprawozdaniu {#results-in-a-report}
+
+Zakładka **Raport**, między *Widok* a *Ustawienia* nad rysunkiem, układa wyniki na arkuszach papieru, tak jak oddaje się rozwiązanie: konstrukcja z obciążeniami, a potem ta sama konstrukcja ponownie dla każdego wyniku, każdy na osobnym rysunku. Wszystkie rysunki mają tę samą skalę i ten sam kadr, więc punkt belki leży na każdym rysunku w tym samym miejscu. Raport podąża za modelem: zmień go w zakładce *Widok*, a po powrocie raport pokaże nowe wyniki.
+
+Pasek nad stronami:
+
+| Element sterujący | Co robi |
+| --- | --- |
+| **W kolumnie** / **W wierszu** | Układa rysunki jeden pod drugim w dół strony, jak na arkuszu z zadaniami, albo obok siebie, tyle, ile zmieści się na szerokość. |
+| **Obciążenia**, **Reakcje**, **N**, **V**, **M**, **Kształt odkształcony** | Rysunki, które zawiera raport. Na początku włączone są wszystkie oprócz reakcji. Tytuł każdego rysunku podaje jednostkę jego wartości. |
+| Format papieru, pionowo / poziomo | A4, A3, Letter lub Legal (na początku Letter przy jednostkach amerykańskich, w przeciwnym razie A4), w pionie lub w poziomie. Strony na ekranie to dokładnie te strony, które zostaną wydrukowane. |
+| **Drukuj** | Drukuje strony przez okno drukowania przeglądarki, w którym opcja *Zapisz jako PDF* tworzy plik PDF. |
+| **Linie pomocnicze** | Cienkie linie przez wszystkie rysunki, prowadzone przez każdy koniec pręta, każdy skok siły tnącej i, przerywane, przez każde ekstremum momentu, aby rysunki można było czytać jeden względem drugiego jak na arkuszu rysowanym ręcznie. Na początku włączone. |
+
+Na stronie mieści się tyle rysunków, ile pozwala zachować czytelną wielkość konstrukcji: płaska belka mieści się pięć razy na stronie, wysoka rama może dwa razy. Pod obciążeniami linie wymiarowe podają odległości między węzłami i siłami skupionymi oraz długość całkowitą; pod M odległość od lewego końca poziomego pręta do każdego ekstremum momentu, gdzie siła tnąca jest równa zeru. W ciemnym motywie strony pozostają białe.
+
+W [analizie modalnej](/pl/essentials/modal-analysis#report-and-export) raport pokazuje model z masami, a potem każdą postać, najwyżej sześć, z jej częstotliwością i okresem w tytule.
+
+Inne sposoby umieszczenia wyników w dokumencie:
 
 - **☰ → Eksportuj obraz** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) zapisuje rysunek jako PNG lub SVG z wybranymi wykresami. Zob. [Eksport obrazu](/pl/essentials/import-export#export-an-image).
 - **Eksportuj CSV** lub **Kopiuj** w zakładce Wyniki dają wartości liczbowe.

@@ -35,7 +35,7 @@ Un [link de partajare](/ro/essentials/import-export) creat în analiza modală s
 Există trei moduri de a introduce o masă, toate în analiza modală:
 
 - **instrumentul de încărcare** din bara de instrumente din stânga, care în analiza modală arată o greutate: meniul lui oferă **Masă nodală** și **Masă pe element**. Introdu valoarea, apoi dă clic pe nodurile sau elementele pe care vrei s-o pui;
-- clic, clic dreapta sau atingere pe un nod ori pe un element → **Adaugă masă nodală** sau **Adaugă masă pe element**;
+- clic, clic dreapta sau atingere pe un nod → **Adaugă masă nodală**, ori pe un element → **Adaugă masă pe element**;
 - butonul **+** din rândul unui nod sau al unui element din filele *Noduri* și *Elemente*.
 
 În analiza modală, fila *Încărcări* enumeră masele. Nodul sau elementul unei mase și valoarea ei se modifică direct în tabel, ca la încărcările statice; coșul o șterge. Masele sunt desenate cu portocaliu, fiecare cu valoarea ei. Comutatorul **Mase** din opțiunile de afișare le ascunde.

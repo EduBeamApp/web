@@ -235,6 +235,7 @@ El hesabıyla: serbest eğrilik $\kappa = \alpha\,\Delta T/h = 12 \times 10^{-6}
 | --- | --- |
 | Değerleri hızlıca değiştirmek | Bileşenleri (ve LCS kutusunu) *Yükler* sekmesinde yerinde düzenleyin. |
 | Düzenleme penceresini açmak | Görüntüleyicide yüke çift tıklayın ya da yüke tıklayın → **Yükü düzenle**. Yükler *Düğümler* ve *Elemanlar* tablolarında da gösterge olarak görünür; düzenlemek için birine tıklayın. |
+| Taşımak | Fareyle sürükleyin: düğüm yükünü başka bir düğüme, eleman yükünü başka bir elemana; tekil yükü ayrıca kendi elemanı boyunca. Gri bir kopya yükün nereye gideceğini gösterir; yükü oraya bırakın ya da yerinde kalması için <kbd>Esc</kbd> tuşuna basın. Dokunmatik ekranda parmağınızı yük kalkana kadar üzerinde tutun, sonra sürükleyin. |
 | Silmek | Yükü seçip <kbd>Delete</kbd> tuşuna basın, yüke tıklayın → **Sil** ya da *Yükler* sekmesindeki ×'i kullanın. |
 
 Yükler bağlı oldukları düğüme veya elemana aittir: düğümü veya elemanı silerseniz yükleri de silinir; düğümü veya elemanı yükleriyle birlikte seçip kopyalarsanız yükler de kopyalanır.

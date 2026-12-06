@@ -29,8 +29,9 @@ source: site
 - **Modell teilen** öffnet den [Teilen-Dialog](/de/essentials/import-export#share-a-link) mit einem Link, der das ganze Modell enthält.
 - **Was gibt's Neues?** zeigt die Versionshinweise. Nach einem Update öffnen sie sich auch einmal von selbst.
 - **Dokumentation** öffnet diese Anleitung, das GitHub-Symbol den Quellcode.
+- Der **Mond** schaltet auf das dunkle Design um, die **Sonne** zurück auf das helle. Soll stattdessen die Einstellung Ihres Geräts gelten, wählen Sie *System* in den [Einstellungen](/de/essentials/units-settings#viewer-settings).
 
-Auf einem Smartphone passen nur ☰ und **Dokumentation** in die Leiste; **Modell löschen** und **Modell teilen** finden Sie dann im Menü.
+Auf einem Smartphone passen nur ☰, **Dokumentation** und Mond bzw. Sonne in die Leiste; **Modell löschen** und **Modell teilen** finden Sie dann im Menü.
 
 ### Das Menü ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Alle Zahlenfelder, in den Tabellen wie in den Dialogen, funktionieren gleich:
 
 ## Reiter über der Ansicht {#tabs-above-the-viewer}
 
-**Ansicht** zeigt die Zeichenfläche. **Einstellungen** zeigt an ihrer Stelle die [Einstellungen](/de/essentials/units-settings) in voller Größe, sodass Sie Farben oder Einheiten ändern und zurückschalten können, um die Wirkung zu sehen. Der Einheiten-Chip und *Weitere Einstellungen* öffnen dieselben Einstellungen als Dialog über dem Modell.
+**Ansicht** zeigt die Zeichenfläche. **Bericht** ordnet die Ergebnisse auf druckbaren Seiten an; siehe [Ergebnisse in einem Bericht](/de/essentials/results#results-in-a-report). **Einstellungen** zeigt an ihrer Stelle die [Einstellungen](/de/essentials/units-settings) in voller Größe, sodass Sie Farben oder Einheiten ändern und zurückschalten können, um die Wirkung zu sehen. Der Einheiten-Chip und *Weitere Einstellungen* öffnen dieselben Einstellungen als Dialog über dem Modell.
 
 ## Schwebende Fenster {#floating-windows}
 
-**Steifigkeitsmatrix** (aus dem Panel eines Elements oder aus der Tabelle *Elemente*) öffnet ein Fenster mit der Steifigkeitsmatrix des Elements (6 × 6) in globalen Achsen. **Bearbeiten** im Menü der Zeichenfläche öffnet eine Tabelle der aktuellen Auswahl. Verschieben Sie ein Fenster an seiner Titelleiste und schließen Sie es mit dem ×.
+**Steifigkeitsmatrix** (aus dem Panel eines Elements oder aus der Tabelle *Elemente*) öffnet ein Fenster mit der Steifigkeitsmatrix des Elements (6 × 6) in globalen Achsen. **Bearbeiten** im Menü der Zeichenfläche öffnet eine Tabelle der aktuellen Auswahl. **Knotengleichgewicht** (aus dem Menü eines Knotens) öffnet den freigeschnittenen Knoten mit seinen Kräften und deren Summen; siehe [Knotengleichgewicht](/de/essentials/results#node-equilibrium). Verschieben Sie ein Fenster an seiner Titelleiste und schließen Sie es mit dem ×.

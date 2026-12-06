@@ -35,7 +35,7 @@ A [share link](/essentials/import-export) made in Modal opens in Modal. It ends 
 There are three ways to place one, all in Modal:
 
 - the **load tool** in the toolbar on the left, which shows a weight in Modal: its flyout offers **Nodal mass** and **Element mass**. Type the value, then click the nodes or elements to place it on;
-- click or right-click a node or an element, or tap it, → **Add mass**;
+- click or right-click a node, or tap it, → **Add nodal mass**, or an element → **Add element mass**;
 - the **+** in a node's or an element's row of the *Nodes* and *Elements* tabs.
 
 In Modal the *Loads* tab lists the masses. Change a mass's node or element and its value right in the table, as with the static loads; the bin deletes it. Masses are drawn in orange, each with its value. The **Masses** switch in the display options hides them.

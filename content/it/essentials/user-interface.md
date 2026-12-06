@@ -29,8 +29,9 @@ source: site
 - **Condividi modello** apre la [finestra di condivisione](/it/essentials/import-export#share-a-link) con un link che contiene l’intero modello.
 - **Novità** mostra le note di versione, che si aprono anche da sole, una volta, dopo ogni aggiornamento.
 - **Documentazione** apre questa guida; l’icona di GitHub apre il codice sorgente.
+- La **luna** passa al tema scuro e il **sole** torna a quello chiaro. Per seguire invece l’impostazione del dispositivo, scegli *Sistema* nelle [impostazioni](/it/essentials/units-settings#viewer-settings).
 
-Su uno smartphone c’è posto solo per ☰ e **Documentazione**: **Cancella struttura** e **Condividi modello** si trovano nel menu.
+Su uno smartphone c’è posto solo per ☰, **Documentazione** e la luna o il sole: **Cancella struttura** e **Condividi modello** si trovano nel menu.
 
 ### Il menu ☰ {#the-☰-menu}
 
@@ -153,8 +154,8 @@ Tutti i campi numerici, nelle tabelle e nelle finestre, funzionano allo stesso m
 
 ## Schede sopra la vista {#tabs-above-the-viewer}
 
-**Vista** mostra l’area di disegno. **Impostazioni** mostra al suo posto le [impostazioni](/it/essentials/units-settings) a piena grandezza, così puoi cambiare colori o unità e tornare indietro per vederne l’effetto. L’indicatore delle unità e *Altre impostazioni* aprono le stesse impostazioni in una finestra sopra il modello.
+**Vista** mostra l’area di disegno. **Relazione** impagina i risultati su pagine stampabili; vedi [Risultati in una relazione](/it/essentials/results#results-in-a-report). **Impostazioni** mostra al suo posto le [impostazioni](/it/essentials/units-settings) a piena grandezza, così puoi cambiare colori o unità e tornare indietro per vederne l’effetto. L’indicatore delle unità e *Altre impostazioni* aprono le stesse impostazioni in una finestra sopra il modello.
 
 ## Finestre mobili {#floating-windows}
 
-**Matrice di rigidezza** (dal pannello di un elemento o dalla tabella *Elementi*) apre una finestra con la matrice di rigidezza 6 × 6 dell’elemento negli assi globali. **Modifica** nel menu dell’area di disegno apre una tabella con la selezione corrente. Sposta una finestra trascinandone la barra del titolo e chiudila con la ×.
+**Matrice di rigidezza** (dal pannello di un elemento o dalla tabella *Elementi*) apre una finestra con la matrice di rigidezza 6 × 6 dell’elemento negli assi globali. **Modifica** nel menu dell’area di disegno apre una tabella con la selezione corrente. **Equilibrio del nodo** (dal menu di un nodo) apre il nodo isolato, con le sue forze e le loro somme; vedi [Equilibrio del nodo](/it/essentials/results#node-equilibrium). Sposta una finestra trascinandone la barra del titolo e chiudila con la ×.

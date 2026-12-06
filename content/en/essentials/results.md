@@ -1,5 +1,5 @@
 ---
-description: "Read EduBeam's results: N, V and M diagrams, the deformed shape and reactions, their signs, hover values, result tables, CSV export and the stiffness matrix."
+description: "Read EduBeam's results: N, V and M diagrams, the deformed shape and reactions, their signs, hover values, result tables, CSV export, the stiffness matrix, node equilibrium and the printable report."
 source: site
 ---
 
@@ -69,12 +69,27 @@ By default the bending moment is drawn on the **tension side**, and positive nor
 Point at an object to read its values:
 
 - **Node**: the displacements $u_x$, $u_z$ (in the displacement unit) and the rotation $\varphi_y$ (in radians).
-- **Element**: its label, cross section and material.
+- **Element**: its label, cross section and material. With the [new renderer](/essentials/units-settings#viewer-settings), the drawing also writes N, V, M and the deflection at the pointer beside the diagrams.
 - **Load**: its components.
 
 On a touch screen, tap the object instead: its panel shows the same details.
 
 ![Pointing at node 2 of the Quick start beam](/screenshots/ui-hover.webp){.shot-sm}
+
+## Node equilibrium {#node-equilibrium}
+
+Click a node, or tap it, → **Node equilibrium** to cut the node free, as in a hand calculation. It opens in a [floating window](/essentials/user-interface#floating-windows) and is there once the model is solved, in the static analysis.
+
+The window draws the node with a short stub of every member that meets it, cut off just past the joint, with the member's dashed bottom-fibre line. On each cut face act the member's internal forces N, V and M; at the node, the loads on it and the support's reactions. Under the figure, the three equilibrium equations, the sums of the forces along each axis and of the moments, are written out as on paper: in symbols, then with the values put in, then the result, zero.
+
+The two buttons at the top choose how the forces are drawn:
+
+- **Symbols**: each unknown points in its positive direction and is named by its symbol (N₁, V₁, M₁, R<sub>x</sub> …). N points out of the section, V and M follow the [sign convention](/elements/conventions#internal-forces), and the reactions point along the positive axes. The numbers put into the sums are then the signed values the diagrams show. The loads, which are known, are drawn the way they act, with their values.
+- **Values**: every arrow turns the way the force really acts and carries its value.
+
+An inclined member's angle is drawn at the node, and pointing at a slanted force shows its horizontal and vertical components. With [y-up axes](/elements/conventions#y-up-axes), only the letters and the signs of the vertical components change.
+
+It is a way to check the reactions and the end forces, and to show the method of joints on a truss: at every node, the sums are zero.
 
 ## Results tab
 
@@ -140,7 +155,25 @@ The labels on the drawing (diagram values and reactions) always have two decimal
 - The computation runs in double precision. A value smaller than a trillionth of the largest value of its kind is round-off, and the tables show it as 0.
 - Deflections include **shear deformation**, and in a statically indeterminate structure it shifts the forces slightly too. For slender members it adds a fraction of a percent to the Euler–Bernoulli deflection; for short, deep members it can reach ten percent or more. [Checking results by hand](/guide/verification#shear-deformation) shows how large it is, and how to switch it off for a comparison with textbook formulas.
 
-## Results in a report
+## Results in a report {#results-in-a-report}
+
+The **Report** tab, between *Viewer* and *Settings* above the drawing, lays the results out on sheets of paper, as a solution is handed in: the structure with its loads, then the same structure again for each result, one figure each. All the figures share one scale and one frame, so a point on the beam sits at the same place in every figure. The report follows the model: change it in the *Viewer* tab and the report shows the new results when you come back.
+
+The bar above the pages:
+
+| Control | What it does |
+| --- | --- |
+| **Column** / **Row** | Stacks the figures down the page, as on an exercise sheet, or sets them side by side, as many as fit across. |
+| **Loads**, **Reactions**, **N**, **V**, **M**, **Deformed shape** | The figures to include. All but the reactions are on at first. Each figure's title gives the unit of its values. |
+| Paper size, portrait / landscape | A4, A3, Letter or Legal (Letter at first with US units, A4 otherwise), upright or on its side. The pages on screen are the pages that print. |
+| **Print** | Prints the pages through the browser's print dialog, whose *Save as PDF* makes a PDF. |
+| **Guide lines** | Thin lines across every figure through each member end, each step in the shear force, and, dashed, each extreme of the moment, so the figures can be read against each other as on a hand-drawn sheet. On at first. |
+
+As many figures share a page as can keep the structure a readable size: a flat beam fits five to a page, a tall frame perhaps two. Under the loads, dimension lines give the distances between the nodes and the point loads and the overall length; under M, the distance from a horizontal member's left end to each extreme of the moment, where the shear force is zero. The pages stay white in the dark theme.
+
+In the [modal analysis](/essentials/modal-analysis#report-and-export) the report shows the model with its masses, then each mode, up to six, with its frequency and period in its title.
+
+Other ways to put results in a document:
 
 - **☰ → Export image** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) saves the drawing as PNG or SVG with the diagrams you choose. See [Export an image](/essentials/import-export#export-an-image).
 - **Export CSV** or **Copy** in the Results tab gives the numbers.

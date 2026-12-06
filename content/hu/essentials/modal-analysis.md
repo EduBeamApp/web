@@ -35,7 +35,7 @@ A Modális nézetben készített [megosztási link](/hu/essentials/import-export
 Háromféleképpen helyezheted el, mindegyiket Modális nézetben:
 
 - a bal oldali eszköztár **teher eszközével**, amely Modális nézetben súlyt mutat: a lenyíló menüje a **Csomóponti tömeg** és a **Rúdtömeg** lehetőséget kínálja. Írd be az értéket, majd kattints azokra a csomópontokra vagy elemekre, amelyekre el akarod helyezni;
-- kattints egy csomópontra vagy elemre (jobb gombbal is), vagy koppints rá, → **Csomóponti tömeg hozzáadása**, illetve **Rúdtömeg hozzáadása**;
+- kattints egy csomópontra (jobb gombbal is), vagy koppints rá, → **Csomóponti tömeg hozzáadása**, egy elemre pedig → **Rúdtömeg hozzáadása**;
 - a *Csomópontok* és az *Elemek* fül táblázatában a csomópont vagy az elem sorában lévő **+** gombbal.
 
 Modális nézetben a *Terhek* fül a tömegeket sorolja fel. A tömeg csomópontját vagy elemét és az értékét közvetlenül a táblázatban módosíthatod, ahogy a statikai terhekét; a kuka ikon törli. A tömegek narancssárgák, mindegyik mellett ott az értéke. A megjelenítési beállítások **Tömegek** kapcsolója elrejti őket.
