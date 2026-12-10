@@ -1,6 +1,7 @@
 ---
 description: "Ce este EduBeam: un program gratuit de calcul cu elemente finite pentru grinzi, cadre și grinzi cu zăbrele plane, în browser. Ce poate și ce nu poate face, cui se adresează și cum este organizat ghidul."
 source: site
+ads: false
 ---
 
 # Introducere

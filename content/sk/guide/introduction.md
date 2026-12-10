@@ -1,6 +1,7 @@
 ---
 description: "Čo je EduBeam: bezplatný program MKP v prehliadači na výpočet rovinných nosníkov, rámov a priehradových konštrukcií. Čo dokáže a čo nie, pre koho je a ako sa vyznať v príručke."
 source: site
+ads: false
 ---
 
 # Úvod

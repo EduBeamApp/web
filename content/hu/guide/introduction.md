@@ -1,6 +1,7 @@
 ---
 description: "Mi az EduBeam: ingyenes végeselemes program síkbeli tartókhoz, keretekhez és rácsos tartókhoz a böngészőben. Mire képes, mire nem, kinek szól, és hogyan épül fel az útmutató."
 source: site
+ads: false
 ---
 
 # Bevezetés

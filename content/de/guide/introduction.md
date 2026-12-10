@@ -1,6 +1,7 @@
 ---
 description: "EduBeam berechnet ebene Balken, Rahmen und Fachwerke kostenlos im Browser: Möglichkeiten und Grenzen, Zielgruppe und Aufbau der Anleitung."
 source: site
+ads: false
 ---
 
 # Einführung

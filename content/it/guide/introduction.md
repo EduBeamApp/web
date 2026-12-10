@@ -1,6 +1,7 @@
 ---
 description: "Che cos’è EduBeam: un solutore FEM gratuito nel browser per travi, telai e travature 2D. Cosa fa e cosa no, a chi serve, la guida e le librerie open source."
 source: site
+ads: false
 ---
 
 # Introduzione

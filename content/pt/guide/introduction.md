@@ -1,6 +1,7 @@
 ---
 description: "O EduBeam, programa gratuito de MEF no navegador para vigas, pórticos e treliças 2D: o que faz e não faz, para quem é, como usar o guia e as bibliotecas."
 source: site
+ads: false
 ---
 
 # Introdução

@@ -1,6 +1,7 @@
 ---
 description: "EduBeam is a free FEM solver for 2D beams, frames and trusses in your browser: what it can and cannot do, who it is for, and how this guide is organised."
 source: site
+ads: false
 ---
 
 # Introduction

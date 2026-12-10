@@ -1,6 +1,7 @@
 ---
 description: "EduBeam là gì: bộ giải phần tử hữu hạn miễn phí trên trình duyệt cho dầm, khung và dàn phẳng. Khả năng, giới hạn, đối tượng sử dụng và các thư viện mã nguồn mở."
 source: site
+ads: false
 ---
 
 # Giới thiệu

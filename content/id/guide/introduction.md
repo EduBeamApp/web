@@ -1,6 +1,7 @@
 ---
 description: "EduBeam adalah solver elemen hingga gratis di browser untuk balok, portal, dan rangka batang 2D: kemampuan dan batasnya, sasaran pengguna, dan susunan panduan."
 source: site
+ads: false
 ---
 
 # Pendahuluan

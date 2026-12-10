@@ -1,6 +1,7 @@
 ---
 description: "Czym jest EduBeam: darmowy program MES w przeglądarce do płaskich belek, ram i kratownic. Co potrafi, czego nie, dla kogo jest i jak czytać przewodnik."
 source: site
+ads: false
 ---
 
 # Wprowadzenie

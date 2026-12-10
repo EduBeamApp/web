@@ -1,6 +1,7 @@
 ---
 description: "Qué es EduBeam, un solver MEF gratuito para vigas, pórticos y celosías 2D en el navegador: qué hace y qué no, para quién es, la guía y sus bibliotecas."
 source: site
+ads: false
 ---
 
 # Introducción

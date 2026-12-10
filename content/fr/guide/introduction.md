@@ -1,6 +1,7 @@
 ---
 description: "EduBeam, solveur aux éléments finis gratuit pour poutres, portiques et treillis 2D : ce qu’il fait ou non, pour qui, le guide et les bibliothèques open source."
 source: site
+ads: false
 ---
 
 # Introduction
