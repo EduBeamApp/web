@@ -2,6 +2,7 @@
 description: "Analisis struktur 2D gratis di browser. Gambar balok, portal, atau rangka batang, beri beban, dan langsung dapatkan diagram N, V, M, reaksi, serta lendutan."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

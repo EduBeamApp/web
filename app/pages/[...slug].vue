@@ -18,6 +18,7 @@ const { data: page } = await useAsyncData(
 )
 
 if (!redirecting && !page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+usePageAds(page)
 
 useSeoMeta({
   title: () => `${page.value?.title} | EduBeam`,

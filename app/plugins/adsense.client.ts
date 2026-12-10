@@ -1,20 +1,25 @@
 /**
- * AdSense auto ads, as on the VitePress docs. Auto ads scan the page only once, when their script
- * loads. The home pages, in every language, are excluded in AdSense, so the script loads on the
- * first page the reader opens that is not a home page, whether by landing on it or by a client-side
- * navigation from a home page. It loads only once that page has rendered: the address changes about
- * a second before the new page replaces the old one, and a script added then could scan the home page.
+ * AdSense auto ads, as on the VitePress docs. A page turns ads off with `ads: false` in its Markdown
+ * front matter or, for a Vue page, `definePageMeta({ ads: false })` (`usePageAds`); this is checked
+ * on every navigation, once the new page has rendered: the address changes about a second before
+ * the new page replaces the old one, and acting then would act on the old page.
+ *
+ * - The script loads on the first page the reader opens that has ads, whether by landing on it or
+ *   by a client-side navigation. Auto ads scan the page only once, when their script loads.
+ * - On a page without ads, the ads already placed are hidden (`html[data-ads-off]` in main.css) and
+ *   ad requests pause; on the next page with ads they show and requests resume.
  */
+type AdsQueue = unknown[] & { pauseAdRequests?: 0 | 1 }
+
 export default defineNuxtPlugin((nuxtApp) => {
   const client = useRuntimeConfig().public.adsenseClient
   if (!client) return
 
   const router = useRouter()
-  const routeBaseName = useRouteBaseName()
+  const pageAds = usePageAdsState()
   let loaded = false
 
   const load = (): void => {
-    if (loaded || routeBaseName(router.currentRoute.value) === 'index') return
     loaded = true
     const script = document.createElement('script')
     script.async = true
@@ -23,6 +28,15 @@ export default defineNuxtPlugin((nuxtApp) => {
     document.head.appendChild(script)
   }
 
-  onNuxtReady(load)
-  nuxtApp.hook('page:finish', load)
+  const apply = (): void => {
+    const on = adsAllowed(router.currentRoute.value, pageAds.value)
+    document.documentElement.toggleAttribute('data-ads-off', !on)
+    const w = window as Window & { adsbygoogle?: AdsQueue }
+    const queue = (w.adsbygoogle ??= [] as AdsQueue)
+    queue.pauseAdRequests = on ? 0 : 1
+    if (on && !loaded) load()
+  }
+
+  onNuxtReady(apply)
+  nuxtApp.hook('page:finish', apply)
 })

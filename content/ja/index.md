@@ -2,6 +2,7 @@
 description: "ブラウザで使える無料の 2D 構造解析。梁、ラーメン、トラスを描いて荷重をかければ、N、V、M 図、反力、たわみがすぐに得られます。"
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

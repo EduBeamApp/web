@@ -5,6 +5,8 @@ import { createExampleLibrary } from '~/lib/examples'
 import { PLOT } from '~/data/products'
 import type { Result } from '~/components/live/ResultSwitch.vue'
 
+definePageMeta({ ads: false })
+
 /**
  * The drawing library's page: a live portal frame to switch between results and label styles,
  * with the code that draws it, kept in step. Its words are `plot.*` in the locale files; in a

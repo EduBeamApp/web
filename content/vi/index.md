@@ -2,6 +2,7 @@
 description: "Phân tích kết cấu 2D miễn phí ngay trên trình duyệt. Vẽ dầm, khung hoặc dàn, thêm tải trọng và xem ngay biểu đồ N, V, M, phản lực và độ võng."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

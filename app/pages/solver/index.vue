@@ -3,6 +3,8 @@ import { DofID, LinearStaticSolver } from '@edubeam/fem'
 import { StructurePlot } from '@edubeam/plot'
 import { PLOT, SOLVER } from '~/data/products'
 
+definePageMeta({ ads: false })
+
 /**
  * The solver's page: what it is, then the getting-started code beside what that very code gives
  * when this page runs it, and what the solver provides. Its words are `solver.*` in the locale

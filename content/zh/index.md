@@ -2,6 +2,7 @@
 description: "免费的在线二维结构分析，直接在浏览器中运行。绘制梁、刚架和桁架，施加荷载，立即得到 N、V、M 图、支反力和挠度。"
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

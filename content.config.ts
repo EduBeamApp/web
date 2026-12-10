@@ -16,6 +16,8 @@ export default defineContentConfig({
       })),
       schema: z.object({
         layout: z.string().optional(),
+        /** `false` keeps ads off the page (`usePageAds`) */
+        ads: z.boolean().default(true),
         hero: z
           .object({
             name: z.string().optional(),
@@ -43,7 +45,8 @@ export default defineContentConfig({
      * served at `/solver/…`, `content/libs/en/plot/*.md` at `/plot/…`, and a translation in
      * `content/libs/cs/solver/` at `/cs/solver/…`. A page not translated into a language redirects
      * to its English page there. `order` sorts a library's sidebar (a translation keeps the English
-     * page's), and `group` heads the run of pages it starts (pages without one join the group above them).
+     * page's), and `group` heads the run of pages it starts (pages without one join the group above them), and
+     * `ads: false` keeps ads off the page.
      */
     libs: defineCollection({
       type: 'page',
@@ -51,7 +54,7 @@ export default defineContentConfig({
         include: `libs/${code}/**/*.md`,
         prefix: code === 'en' ? '/' : `/${code}`,
       })),
-      schema: z.object({ order: z.number().optional(), group: z.string().optional() }),
+      schema: z.object({ order: z.number().optional(), group: z.string().optional(), ads: z.boolean().default(true) }),
     }),
   },
 })

@@ -2,6 +2,7 @@
 description: "브라우저에서 쓰는 무료 2D 구조 해석. 보, 라멘, 트러스를 그리고 하중을 가하면 N, V, M 다이어그램, 반력, 처짐을 바로 확인할 수 있습니다."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

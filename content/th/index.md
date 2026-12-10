@@ -2,6 +2,7 @@
 description: "วิเคราะห์โครงสร้าง 2 มิติฟรีบนเบราว์เซอร์ วาดคาน โครงข้อแข็ง และโครงถัก ใส่แรงกระทำ แล้วได้แผนภาพ N, V, M แรงปฏิกิริยา และการโก่งตัวทันที"
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

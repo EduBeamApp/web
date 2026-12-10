@@ -2,6 +2,7 @@
 description: "Kostenlose Stabwerksberechnung im Browser: Balken, Rahmen und Fachwerke zeichnen, belasten und sofort N, V, M, Auflagerreaktionen und Durchbiegungen sehen."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

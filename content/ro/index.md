@@ -2,6 +2,7 @@
 description: "Calcul structural 2D gratuit în browser. Desenează grinzi, cadre și grinzi cu zăbrele, adaugă încărcări și obține imediat diagramele N, V, M, reacțiunile și săgețile."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

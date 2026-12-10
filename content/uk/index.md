@@ -2,6 +2,7 @@
 description: "Безкоштовний розрахунок плоских конструкцій у браузері. Накресліть балку, раму чи ферму, задайте навантаження — і одразу маєте епюри N, V, M, реакції й прогини."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

@@ -2,6 +2,7 @@
 description: "Δωρεάν στατική ανάλυση επίπεδων φορέων στο πρόγραμμα περιήγησης. Σχεδιάστε δοκούς, πλαίσια και δικτυώματα, προσθέστε φορτία και δείτε αμέσως διαγράμματα N, V, M, αντιδράσεις και βέλη κάμψης."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

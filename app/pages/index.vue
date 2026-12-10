@@ -20,6 +20,7 @@ const { data: page } = await useAsyncData(`home:${path.value}`, () => queryColle
   watch: [path],
 })
 if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+usePageAds(page)
 
 useSeoMeta({
   title: () => t('home.seo.title'),

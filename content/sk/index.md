@@ -3,6 +3,7 @@ description: "Statický výpočet 2D konštrukcií zadarmo v prehliadači. Nakre
 source: site
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

@@ -22,6 +22,7 @@ const { data: page } = await useAsyncData(
   { watch: [path] }
 )
 if (!redirecting && !page.value) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+usePageAds(page)
 
 // The same key is the same data on every page (prerendering shares it between pages): the sidebar
 // of the library in this language, whether or not this page redirects

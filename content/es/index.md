@@ -2,6 +2,7 @@
 description: "Análisis estructural 2D gratuito en el navegador. Dibuja vigas, pórticos y celosías, añade cargas y obtén al instante N, V, M, las reacciones y las flechas."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

@@ -2,6 +2,7 @@
 description: "Analisi strutturale 2D gratuita nel browser. Disegna travi, telai e travature reticolari, aggiungi i carichi e ottieni subito N, V, M, reazioni e frecce."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

@@ -2,6 +2,7 @@
 description: "Ingyenes síkbeli statikai számítás a böngészőben. Rajzolj tartókat, kereteket és rácsos tartókat, add meg a terheket, és azonnal megkapod az N, V, M ábrákat, a támaszerőket és a lehajlásokat."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"

@@ -17,6 +17,8 @@ import {
 import { PLOT, SOLVER } from '~/data/products'
 import { SITE_URL } from '~/lib/site-urls'
 
+definePageMeta({ ads: false })
+
 /**
  * Statics practice: a problem from a seed, drawn as an exercise sheet, the student's answers
  * checked against the exact solution, then the diagrams. The problem's code is in the URL

@@ -2,6 +2,7 @@
 description: "Tarayıcınızda ücretsiz 2B yapı analizi. Kiriş, çerçeve ve kafes sistem çizin, yük ekleyin; N, V, M diyagramlarını, mesnet tepkilerini ve sehimleri anında görün."
 # https://vitepress.dev/reference/default-theme-home-page
 layout: home
+ads: false
 
 hero:
   name: "EduBeam"
