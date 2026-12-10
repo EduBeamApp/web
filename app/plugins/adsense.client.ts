@@ -6,11 +6,10 @@
  *
  * - The script loads on the first page the reader opens that has ads, whether by landing on it or
  *   by a client-side navigation. Auto ads scan the page only once, when their script loads.
- * - On a page without ads, the ads already placed are hidden (`html[data-ads-off]` in main.css) and
- *   ad requests pause; on the next page with ads they show and requests resume.
+ * - Once it has loaded, the script cannot be taken back, and the ads it placed, some pinned to the
+ *   window, outlive the page. So moving on to a page without ads reloads that page, which then opens
+ *   without the script; its ads are hidden until then (`html[data-ads-off]` in main.css).
  */
-type AdsQueue = unknown[] & { pauseAdRequests?: 0 | 1 }
-
 export default defineNuxtPlugin((nuxtApp) => {
   const client = useRuntimeConfig().public.adsenseClient
   if (!client) return
@@ -31,10 +30,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const apply = (): void => {
     const on = adsAllowed(router.currentRoute.value, pageAds.value)
     document.documentElement.toggleAttribute('data-ads-off', !on)
-    const w = window as Window & { adsbygoogle?: AdsQueue }
-    const queue = (w.adsbygoogle ??= [] as AdsQueue)
-    queue.pauseAdRequests = on ? 0 : 1
     if (on && !loaded) load()
+    else if (!on && loaded) window.location.reload()
   }
 
   onNuxtReady(apply)

@@ -949,7 +949,7 @@ input[type='range'] {
 
 /*
  * A page without ads (`plugins/adsense.client.ts`): the auto ads placed on an earlier page are
- * hidden, in the page and pinned to the window, and show again on the next page with ads.
+ * hidden, in the page and pinned to the window, while the page reloads without them.
  */
 html[data-ads-off] ins.adsbygoogle,
 html[data-ads-off] .google-auto-placed {
